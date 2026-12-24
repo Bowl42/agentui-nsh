@@ -1,0 +1,106 @@
+{
+  "source": "src/components/user-message.tsx",
+  "status": "partial",
+  "differences": [
+    "UserMessageText measures native lines, displays the full message below twice the limit and otherwise offers a fold. From icons and mention details accept slots."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/user-message.stories.tsx",
+    "stories": {
+      "OnTheGrid": {
+        "status": "test",
+        "test": "gallery/tests/user-details.test.tsx: OnTheGrid caps a short bubble at nine columns and aligns its end"
+      },
+      "Default": {
+        "status": "test",
+        "test": "gallery/tests/user-details.test.tsx: Default reveals the quiet footer on keyboard focus with no short-message fold"
+      },
+      "Mentions": {
+        "status": "test",
+        "test": "gallery/tests/user-stories.test.tsx: Mentions combines file name and detail and invokes its action"
+      },
+      "Command": {
+        "status": "test",
+        "test": "gallery/tests/user-stories.test.tsx: Command is a 28pt monospace line at the message end"
+      },
+      "CommandInText": {
+        "status": "test",
+        "test": "gallery/tests/user-details.test.tsx: CommandInText keeps monospace ink on the page surface inside the bubble"
+      },
+      "Links": {
+        "status": "gap",
+        "test": "gallery/tests/user-links.test.tsx: native message links preserve their name icon and app-owned destination",
+        "evidence": "gallery/tests/user-links.test.tsx checks the link name, icon and activation. A long address wrapping as one accessible link with an icon on its first line remains unverified."
+      },
+      "Long": {
+        "status": "test",
+        "test": "gallery/tests/user-stories.test.tsx: Long clips six visual lines and expands beyond twenty with a reader action"
+      },
+      "ScrolledPast": {
+        "status": "test",
+        "test": "crates/agentui/tests/clamp.rs: expanded_messages_show_progress_and_collapse",
+        "evidence": "The expanded message shows progress and offers collapse after scrolling past its start."
+      },
+      "Pasted": {
+        "status": "test",
+        "test": "gallery/tests/user-details.test.tsx: Pasted keeps its compact attachment geometry and keyboard opening action"
+      },
+      "Labels": {
+        "status": "test",
+        "test": "gallery/tests/user-stories.test.tsx: Labels preserves functional counts author heading and custom reader action"
+      },
+      "From": {
+        "status": "gap",
+        "test": "gallery/tests/user-details.test.tsx: From toggles its first-line disclosure with Enter and Space",
+        "evidence": "gallery/tests/user-details.test.tsx covers Enter and Space. The controls relationship is outside the snapshot (nsh-testing 0.8.1 src/screen.rs:425-457)."
+      },
+      "FromControlled": {
+        "status": "test",
+        "test": "gallery/tests/user-stories.test.tsx: FromControlled emits each requested state and reveals the full report"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/user_message.rs",
+    "exports": [
+      "MessageCommand",
+      "MessageLink",
+      "MessageMention",
+      "MessageMentionLabel",
+      "UserMessage",
+      "UserMessageAction",
+      "UserMessageCommand",
+      "UserMessageFooter",
+      "UserMessageHeader",
+      "UserMessageText"
+    ],
+    "face": [
+      "MessageLink",
+      "MessageMention",
+      "UserMessage",
+      "UserMessageText"
+    ],
+    "evidence": [
+      "gallery/tests/user-details.test.tsx",
+      "gallery/tests/user-stories.test.tsx",
+      "gallery/tests/user-message.test.tsx",
+      "gallery/tests/user-links.test.tsx",
+      "gallery/tests/user-grid.test.tsx",
+      "gallery/tests/turn-steering.test.tsx",
+      "gallery/tests/skeleton-message.test.tsx",
+      "gallery/tests/skeleton-layouts.test.tsx",
+      "gallery/tests/composer-long-sent.test.tsx",
+      "gallery/tests/conversation-loop-layout.test.tsx",
+      "crates/agentui/tests/clamp.rs"
+    ],
+    "differences": [
+      "UserMessageText's text content is `text` (its words counted), other content children; the face passes string children as text.",
+      "Function labels (`lines`, `words`) cannot cross from TSX: the face says them (`linesLabel` from the length Rust reports with `onMeasure`, `wordsLabel` from the text's words); Rust callers give `crate::func` labels.",
+      "`onOpen` given is `openable` (UserMessageText) and `onPress` given is `pressable` (MessageMention), set by the faces.",
+      "The adapter passes an element icon through fromIcon, rich mention detail through detailSlot and link content as children.",
+      "Looks are agentui's where the TSX library's differed: the fold button is agentui's Clamp's (12pt arrow, 24pt high), UserMessageAction and the open button are agentui's ghost 28pt icon buttons with a tooltip, MessageMention and MessageCommand agentui's raised chip, UserMessageCommand agentui's hairline line (28pt, at most 9 columns).",
+      "UserMessageText shares the twice-limit threshold, closed fade and sticky ReadingBar with Clamp. After scrolling past the start, collapse defers reveal until layout settles. The column supplies the nine- and ten-column spans."
+    ]
+  }
+}

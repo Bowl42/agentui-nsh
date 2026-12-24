@@ -1,0 +1,65 @@
+// Ports code viewer play behavior through native keyboard, clipboard and accessibility state.
+import { test, open, expect } from "nsh/test";
+import { formatJson } from "../../src/components/code-viewer";
+const fixture = "./fixtures/code-viewer-stories.tsx";
+test("CodeViewer Json: format toggles copied text and preserves the original", async () => {
+  using app = await open(fixture, { width: 1000, height: 700 });
+  await app.press("role:button[JSON sample]");
+  expect(formatJson('{\n  "a": 1\n}\n')).toBe(undefined);
+  expect(formatJson("{nope")).toBe(undefined);
+  await app.press("role:button[Format JSON]");
+  expect(app.accessibility("role:button[Format JSON]")?.pressed).toBe("true");
+  await app.press("role:button[Copy]");
+  expect(app.clipboard()).toBe('{\n  "name": "acme",\n  "private": true\n}');
+  await app.press("role:button[Format JSON]");
+  await app.press("role:button[Copy]");
+  expect(app.clipboard()).toBe('{"name":"acme","private":true}');
+});
+test("CodeViewer ControlledWrap: caller and toolbar both change the pressed state", async () => {
+  using app = await open(fixture, { width: 1000, height: 700 });
+  await app.press("role:button[Controlled wrap]");
+  expect(app.accessibility("role:button[Wrap lines]")?.pressed).toBe("true");
+  await app.press("role:button[Wrap lines]");
+  expect(app.accessibility("role:button[Wrap lines]")?.pressed).toBe("false");
+  expect(app.texts()).toContain("Wrap requested: false");
+  await app.press("role:button[External wrap]");
+  expect(app.accessibility("role:button[Wrap lines]")?.pressed).toBe("true");
+});
+test("CodeViewer Labels: find navigation empty results and line targets use caller words", async () => {
+  using app = await open(fixture, { width: 1000, height: 700 });
+  await app.press("role:button[Custom words]");
+  expect(app.count("role:button[Wrap source]")).toBe(1);
+  expect(app.count("role:button[Copy source]")).toBe(1);
+  await app.press("role:button[Search code]");
+  await app.type("id:code-find", "IMAGE.c");
+  await app.waitFor("text:1 / 2");
+  await app.press("role:button[Later]");
+  expect(app.texts()).toContain("2 / 2");
+  await app.press("role:button[Earlier]");
+  expect(app.texts()).toContain("1 / 2");
+  await app.keyboard.press("mod+a");
+  await app.type("id:code-find", "missing");
+  expect(app.texts()).toContain("Nothing found");
+  await app.keyboard.press("mod+a");
+  await app.type("id:code-find", ":3");
+  expect(app.texts()).toContain("Row 3");
+  await app.press("role:button[Dismiss search]");
+  expect(app.count("id:code-find")).toBe(0);
+});
+test("CodeViewer Find: scoped shortcut Enter reverse navigation and Escape restoration", async () => {
+  using app = await open(fixture, { width: 1000, height: 700 });
+  await app.press("id:code-surface");
+  await app.keyboard.press("mod+f");
+  await app.type("id:code-find", "IMAGE.c");
+  await app.waitFor("text:1 of 2");
+  await app.keyboard.press("enter");
+  expect(app.texts()).toContain("2 of 2");
+  await app.keyboard.press("enter");
+  expect(app.texts()).toContain("1 of 2");
+  await app.keyboard.press("shift+enter");
+  expect(app.texts()).toContain("2 of 2");
+  await app.keyboard.press("escape");
+  expect(app.count("id:code-find")).toBe(0);
+  await app.keyboard.press("mod+f");
+  expect(app.count("id:code-find")).toBe(1);
+});

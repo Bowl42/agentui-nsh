@@ -1,0 +1,53 @@
+{
+  "source": "src/components/table-viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "The Rust viewer owns filtering and cell selection. The fixed row-number column is excluded from selection."
+  ],
+  "storyReview": {
+    "source": "src/stories/table-viewer.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "covered",
+        "test": "gallery/tests/table-viewer-data.test.tsx: TableViewer Default: column types sums and selected-cell payload survive native arrow navigation"
+      },
+      "Sort": {
+        "status": "covered",
+        "test": "gallery/tests/table-viewer-data.test.tsx: TableViewer Sort: selected-column toolbar cycles ascending descending and caller order"
+      },
+      "Filter": {
+        "test": "gallery/tests/table-viewer-stories.test.tsx: TableViewer Filter: only matching rows remain and clearing restores all rows"
+      },
+      "Long": {
+        "status": "covered",
+        "test": "gallery/tests/table-long.test.tsx: TableViewer Long: Shift End selects and reveals the last cell of five thousand rows"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/table_viewer.rs",
+    "exports": [
+      "TableViewer"
+    ],
+    "face": [
+      "TableViewer"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/table_viewer.rs (unit test: CSV, numbers, column types, filter and sort order, labels)",
+      "crates/agentui/tests/viewers.rs (a cell picked, summed, moved by the arrows, given by @; sorted; filtered and Escape; the filter taking the focus as it opens; 5,000 rows and Shift+End)",
+      "crates/agentui/tests/rows_viewers.rs (10,000 rows: TableViewer 7.3 / 3.2 ms against nsh-base's DataTable alone 5.6 / 3.5 ms, mount / sorted)",
+      "gallery/tests/table-viewer-data.test.tsx",
+      "gallery/tests/table-long.test.tsx",
+      "gallery/tests/table-viewer-stories.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's table-viewer.tsx (pinned to its source hash) on nsh-base's DataTable: only the cells in view are made, the header stays, both ways scroll, its cell selection is agentui's picked cell (press, arrows, Page Up and Down). Home and End (with Shift, the table's ends) are agentui's own, bound while a cell is picked.",
+      "The row numbers are a fixed, unselectable first column of the original row's number (agentui's row + 1 under filter and sort), so the table exposes each row as a fixed and a scrolling part. The column's type is under its name in a drawn title; its accessible name is both.",
+      "Table labels and frameLabels are separate. Rust exposes crate::components::parse_csv for delimited text.",
+      "The filter takes the focus as it opens (agentui's autoFocus, through ViewerFilter's TextInputMethods); Escape in it clears and closes it, bound only while it has the focus, so it goes no further (agentui's stopPropagation). The picked cell is agentui's ring-(length:--line-mark) ring-foreground ring-inset on bg-background.",
+      "Not taken: aria-rowcount/colcount and aria-activedescendant (the native table's rows and cells are its own accessibility elements); the picked cell's focus-visible ring-3 ring-ring/50 while the table has the keyboard focus: DataTable's part classes have no focus state (nsh-base-0.8.1 src/data_table/parts.rs:65-131; the focus is the table's own, src/data_table/view.rs:529-530)."
+    ]
+  }
+}

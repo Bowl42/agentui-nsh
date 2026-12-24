@@ -1,0 +1,62 @@
+{
+  "source": "src/components/ui/progress.tsx",
+  "status": "partial",
+  "differences": [
+    "A missing value selects indeterminate progress. Known values use native range semantics (nsh-base 0.8.1 src/progress.rs:74-84)."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "gap",
+      "evidence": "The bar publishes a numeric range (nsh-base 0.8.1 src/progress.rs:74-84). Gallery tests inspect percentage text through the string-valued snapshot (nsh-testing 0.8.1 src/screen.rs:425-457)."
+    },
+    {
+      "story": "Values",
+      "status": "test",
+      "evidence": "gallery/tests/progress-variants.test.tsx: progress values retain five independent named percentages"
+    },
+    {
+      "story": "WithLabel",
+      "status": "test",
+      "evidence": "gallery/tests/progress-variants.test.tsx: progress visible label names its bar while explicit naming wins"
+    },
+    {
+      "story": "Indeterminate",
+      "status": "test",
+      "evidence": "gallery/tests/progress-unknown.test.tsx: indeterminate progress hides its percentage with reduced motion false; indeterminate progress hides its percentage with reduced motion true. Native captures at 500/1000ms verify moving versus stationary segments."
+    },
+    {
+      "story": "Controlled",
+      "status": "test",
+      "evidence": "gallery/tests/display-keyboard.test.tsx: display actions and fields preserve sequential keyboard interaction; Tab/Enter decreases 50% to 40%, then increases twice to 60%."
+    },
+    {
+      "story": "FileUploadList",
+      "status": "test",
+      "evidence": "gallery/tests/progress-variants.test.tsx: file progress rows preserve independent names values and remaining time"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/progress.rs",
+    "exports": [
+      "Progress",
+      "ProgressLabel",
+      "ProgressValue"
+    ],
+    "face": [
+      "ProgressLabel"
+    ],
+    "evidence": [
+      "gallery/tests/progress-variants.test.tsx",
+      "gallery/tests/progress-unknown.test.tsx",
+      "gallery/tests/display-keyboard.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's progress parts on nsh-base's progress (api.json `native: \"progress\"`): `value` (none while the extent is unknown, nsh-base's indeterminate bar), `accessibilityLabel`; ProgressTrack and ProgressIndicator are the bar's track and indicator classes, not components.",
+      "agentui's layout: a wrapping row (`flex flex-wrap gap-3`) holding the label and the value (`ml-auto`), the full-width track under them; agentui's ink and size for the label (14 points, medium) and the value (muted).",
+      "ProgressLabel names its bar while shown (a context of the bar's; the TSX face gives string children as its `text`); an explicit `accessibilityLabel` wins. ProgressValue shows the value as a percentage, nothing while unknown; its TSX `labels` prop is not taken.",
+      "No sweep animation while unknown (the TSX library's): agentui's indicator has none; nsh-base's indeterminate bar is drawn by nsh-base."
+    ]
+  }
+}

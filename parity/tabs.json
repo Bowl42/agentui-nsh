@@ -1,0 +1,76 @@
+{
+  "source": "src/components/ui/tabs.tsx",
+  "status": "partial",
+  "differences": [
+    "The native tab list manages focus and selection. Page tabs align to the leading edge."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-stories.test.tsx: tabs End and wraparound update the selected panel"
+    },
+    {
+      "story": "Line",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-variants.test.tsx: line tabs select the next panel by keyboard without a filled pill"
+    },
+    {
+      "story": "LineOnARule",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-variants.test.tsx: line tabs on a rule fill 384 points while labels remain at the leading inset"
+    },
+    {
+      "story": "Disabled",
+      "status": "gap",
+      "evidence": "A — Disabled tabs leave the roving order. Agentui allows focus on disabled Runs. nsh-base 0.8.1 src/tabs.rs:84-89 and src/roving.rs:358-364. gallery/tests/display.test.tsx: tabs select panels and skip disabled tabs with the keyboard"
+    },
+    {
+      "story": "WithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-variants.test.tsx: tabs with icons retain text names and reserve space before their labels"
+    },
+    {
+      "story": "IconOnly",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-stories.test.tsx: icon only tabs select Search by accessible name"
+    },
+    {
+      "story": "WithDropdown",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-stories.test.tsx: dropdown beside tabs restores trigger focus without selecting a tab"
+    },
+    {
+      "story": "Vertical",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-stories.test.tsx: vertical tabs use Down to focus and select the next panel"
+    },
+    {
+      "story": "WithInputAndButton",
+      "status": "test",
+      "evidence": "gallery/tests/tabs-stories.test.tsx: input and button beside tabs remain separate keyboard stops"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/tabs.rs",
+    "exports": [
+      "Tabs",
+      "TabsList",
+      "TabsTrigger",
+      "TabsContent"
+    ],
+    "evidence": [
+      "gallery/tests/tabs-stories.test.tsx",
+      "gallery/tests/tabs-variants.test.tsx",
+      "gallery/tests/display.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's tabs on nsh-base's tab list and tabs: Tabs keeps the value (`value`/`defaultValue`/`onValueChange`, a context of one per Tabs) and its orientation, TabsList is nsh-base's Tabs (`variant`, `rule`, named by `accessibilityLabel`, agentui's aria-label), TabsTrigger nsh-base's Tab (selected while the value is its own, a press or the arrow selects it, disabled with its own `disabled`), TabsContent a tab panel hidden while another tab is selected (made once: nsh places its children once).",
+      "agentui's composition: a tab's icon is its child (the TSX library's `icon` prop is not taken) and a leading icon is read as `data-icon=\"inline-start\"`; the list's name is `accessibilityLabel` (the TSX `label`). tabs-variants notes both.",
+      "agentui's look: the default list on a muted fill, the line list transparent with `rule` spanning its container and its tabs as wide as their words, the selected tab's fill only in the default list (a class under more conditions outranks one under fewer, as CSS's cascade).",
+      "TabsList draws the active line using the native indicator. The rule uses shadow_rule, the selected default tab uses the raised shadow and AgentAppPage tabs align to the page start.",
+      "A — Disabled tabs leave the roving order. nsh-base 0.8.1 src/tabs.rs:84-89 shares TabProps.disabled between the view and roving list. src/roving.rs:358-364 skips disabled entries. Native selected state follows TabProps.selected in src/tabs.rs:93-96."
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "source": "src/components/composer-queue.tsx",
+  "status": "partial",
+  "differences": [
+    "The app owns queue entries. The component reports editing, reordering and send requests."
+  ],
+  "storyScenarios": [
+    {
+      "story": "composer-queue.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/queue-default.test.tsx: Default queues Enter announces the new row and interrupts without another queue item; gallery/tests/composer-queue-flow.test.tsx: queue shelf reserves separate grip index and text columns."
+    },
+    {
+      "story": "composer-queue.stories.tsx:Actions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-details.test.tsx: Actions appears on hover and focus and returns focus after sending and removing"
+    },
+    {
+      "story": "Edit",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue.test.tsx checks that Escape discards the draft and Enter saves the next edit while preserving queue order."
+    },
+    {
+      "story": "MoveToTop",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue.test.tsx moves the second message to the front and checks the full order after the move and again after editing."
+    },
+    {
+      "story": "composer-queue.stories.tsx:Command",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-states.test.tsx: Command retains send and remove but no editing on shelf or manager"
+    },
+    {
+      "story": "composer-queue.stories.tsx:From",
+      "status": "test",
+      "evidence": "gallery/tests/queue-from.test.tsx: From preserves sender links and descriptions while reserving text width. Headless and macOS; caller supplies fromLabel for custom sender content."
+    },
+    {
+      "story": "KeyboardReorder",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue.test.tsx tabs through the header into the first row, then Alt+Down twice; the same item moves twice. Passes headless and macOS."
+    },
+    {
+      "story": "composer-queue.stories.tsx:DragReorder",
+      "status": "test",
+      "evidence": "gallery/tests/queue-drag.test.tsx checks the dashed slot, stable layout during lift and committed order on release."
+    },
+    {
+      "story": "composer-queue.stories.tsx:Attachments",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-details.test.tsx: Attachments shows two thumbnail tiles beside the file count"
+    },
+    {
+      "story": "composer-queue.stories.tsx:Long",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-shelf.test.tsx: Long expands and collapses the queue with its announced state"
+    },
+    {
+      "story": "composer-queue.stories.tsx:LongClear",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-shelf.test.tsx: LongClear removes the shelf and all queued items"
+    },
+    {
+      "story": "Manager",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue.test.tsx checks filtering and removal of the selected match. gallery/tests/composer-queue-manager.test.tsx checks that e opens the editor, rows start 40 points apart, the editor preserves the text offsets within the row and Save sits 8 points below it. crates/agentui/src/components/composer_queue.rs:2472,2492,2525 implements Up/Down between visible rows, Shift+E to edit and / to focus the filter. These shortcuts remain unverified by the cited tests."
+    },
+    {
+      "story": "composer-queue.stories.tsx:ManagerSelected",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-manager.test.tsx: ManagerSelected shows the selection hint and edits a row by keyboard; Escape cancels editing before clearing selection."
+    },
+    {
+      "story": "composer-queue.stories.tsx:Sending",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-states.test.tsx: Sending names the active first row and removes its reorder handle"
+    },
+    {
+      "story": "composer-queue.stories.tsx:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-manager.test.tsx: Phone shows one queue summary and opens a full window manager; the native button uses the port touch target instead of the source 36px shelf. Headless iOS, native iOS unverified."
+    },
+    {
+      "story": "composer-queue.stories.tsx:Paused",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue-states.test.tsx: Paused explains why while the composer offers Send and resume clears it"
+    },
+    {
+      "story": "PausedResume",
+      "status": "test",
+      "evidence": "gallery/tests/composer-queue.test.tsx checks that pausing shows Queue paused and resuming shows three queued messages after one removal."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/composer_queue.rs",
+    "exports": [
+      "ComposerQueue"
+    ],
+    "face": [
+      "ComposerQueue"
+    ],
+    "evidence": [
+      "crates/agentui/tests/composer_queue.rs",
+      "gallery/tests/composer-queue.test.tsx",
+      "gallery/tests/composer-queue-details.test.tsx",
+      "gallery/tests/composer-queue-flow.test.tsx",
+      "gallery/tests/composer-queue-manager.test.tsx",
+      "gallery/tests/composer-queue-shelf.test.tsx",
+      "gallery/tests/composer-queue-states.test.tsx",
+      "gallery/tests/queue-default.test.tsx",
+      "gallery/tests/queue-drag.test.tsx",
+      "gallery/tests/queue-from.test.tsx",
+      "gallery/tests/composer-running-queue.test.tsx",
+      "gallery/tests/composer-follow-up-stop.test.tsx"
+    ],
+    "differences": [
+      "Handlers given are flags (`reorderable`, `edits`, `cancelsEdit`, `savesEdits`, `sendsNow`, `removable`, `clearable`, `pausable`, `resumable`); the TSX face maps the TSX library's (`onRemove(id)`, `onUpdate`).",
+      "A message's `from` is its words; `renderFrom` draws a node for it (agentui's `from` node); `icon` is an icon name (agentui's node).",
+      "The responder captures handle drags and rows report layout bounds. The lifted row translates 8pt horizontally without shifting its layout box.",
+      "Reordering restores focus to the moved handle. Fixed queues disable handles and focus the adjacent available action after sending or removing a row.",
+      "The sending row exposes busy state. The adapter resolves one-based position labels, counts including zero, attachment counts and announcements from the current items."
+    ]
+  }
+}

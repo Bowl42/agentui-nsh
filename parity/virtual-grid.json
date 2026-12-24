@@ -1,0 +1,76 @@
+{
+  "source": "src/components/virtual-grid.tsx",
+  "status": "partial",
+  "differences": [
+    "The grid measures cells, tracks visible keys and supports directional focus. The adapter converts item data and height estimates."
+  ],
+  "storyReview": {
+    "source": "src/stories/virtual-grid.stories.tsx",
+    "stories": {
+      "Masonry": {
+        "status": "covered",
+        "test": "gallery/tests/grid-irregular.test.tsx: VirtualGrid Masonry: four equal shortest columns retain aspect ratios and cull distant cells"
+      },
+      "Grid": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid Grid: spatial keys and distant Home End retain nonoverlapping rows"
+      },
+      "TwelveColumns": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid TwelveColumns: five candidate widths resolve to four equal columns"
+      },
+      "MasonryKeys": {
+        "status": "covered",
+        "test": "gallery/tests/grid-irregular.test.tsx: VirtualGrid MasonryKeys: down stays in the same column and up returns"
+      },
+      "Relayout": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid Relayout: narrow and wide layouts remain separate as reading text grows"
+      },
+      "Pages": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid Pages: one appended page per visit near the end"
+      },
+      "KeysHidingFilters": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid KeysHidingFilters: distant focus survives hiding and filtering leaves visible cells"
+      },
+      "EndOnce": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid EndOnce: repeated end visits request one page"
+      },
+      "EndKey": {
+        "status": "covered",
+        "test": "gallery/tests/grid-stories.test.tsx: VirtualGrid EndKey: stationary reload requests again without moving visible cells"
+      },
+      "Headings": {
+        "status": "covered",
+        "test": "gallery/tests/grid-irregular.test.tsx: VirtualGrid Headings: full-width rows break groups and keyboard skips headings"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/virtual_grid.rs",
+    "exports": [
+      "VirtualGrid"
+    ],
+    "face": [
+      "VirtualGrid"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/virtual_grid.rs (unit tests: columns on twelve, grid and masonry rects, keys by place, the shown search)",
+      "crates/agentui/tests/rows_viewers.rs",
+      "crates/agentui/tests/viewers.rs (macOS: right to left, ← goes on and → back, each key heard at the focus it came at, before the grid moves; End reaches the last and the Scroll event says it went down. Linux: Shift+← heard with shiftKey and moving nothing; → from a button in a cell moves on from that cell)",
+      "gallery/tests/grid-stories.test.tsx",
+      "gallery/tests/grid-irregular.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's virtual-grid.tsx (pinned to its source hash): agentui's own layout (rects from the measured heights, kept by key; tops that only grow; the binary search for what is near the view) in a scroll view as tall as all of them. A cell's layout is agentui's ResizeObserver. agentui's onKeyDown finds the cell around the key's target; the caller's KeyDown event comes first, then the arrows, Home and End with no modifier move the focus from that cell. With the cell itself focused the six are keymap bindings, which take a key before the raw KeyDown natively (nsh-platform-macos-0.8.1 src/keyboard.rs:14-22) and headless (nsh-testing-0.8.1 src/headless/keyboard.rs:159-173); the binding tells the caller, then moves. With a control in a cell focused (a button), its raw KeyDown bubbles to a listener on the scroll view (nsh-core-0.8.1 src/element/builder.rs:2047-2059), which moves from the cell around it (ElementRef::on_focus_in/on_focus_out, nsh-core-0.8.1 src/element/ambient.rs:1975-1994); that cell captures the six so the scroll view's own do not run as well (agentui's preventDefault). A key a binding took never comes raw, so nothing moves twice. As agentui leaves inputs, editable content and selects alone, a field or hosted view keeps its keys (nsh-platform-macos-0.8.1 src/keyboard.rs:31-32) and a control binding them itself (a slider) takes them in the keymap first. A focused key not yet made takes the focus once its cell is placed.",
+      "agentui's items/getKey/renderItem are keys and a renderer; its per-item functions are lists the TSX face fills (estimateHeight sampled at two widths: a height linear in the width; fullWidth; skip); actionsRef's key methods find the key's index in the face (scrollToIndex, focusIndex, scrollToOffset).",
+      "Port-only, as the TSX library: FocusKey and ViewableItemsChange events, grid-cell:<key> automation ids. The caller's onScroll is the Scroll event with how far down it is (nsh's ScrollEvent is no JS value: nsh-core-0.8.1 src/element/events.rs:55-57); right to left, ← goes on and → back (agentui's rtl). The caller's onKeyDown is the KeyDown event (VirtualGridKey: key, code, modifiers, repeat, defaultPrevented); for a key a focused cell's binding took it is the key with no modifier, not repeating, defaultPrevented. It cannot keep the grid from moving: a binding's handler takes the key and nothing else (nsh-core-0.8.1 src/element/ambient.rs:1897), and the raw event is a notification whose default_prevented is the mounted capture rule's decision, \"not a veto a listener can cast\" (nsh-core-0.8.1 src/keyboard.rs:53-59).",
+      "Gallery: grid fixtures set the TSX library's padding (8) and width (140) that their tests measure; the Pages test asserts agentui's paging (it asks as soon as the last item shown is within endThreshold, so a 60-item page asks at once). Measured: 10,000 tiles mount in 2.18 ms and jump to the last in 2.04 ms against 1.49 / 0.69 ms for nsh's list in four columns (release, load 9-12). Headless, the gallery's grid keyboard tests run on macOS through the cell's bindings; the raw path (a modifier held, a control in a cell) is tested as Linux, the only platform the headless simulator sends a focused view's raw KeyDown on (nsh-testing-0.8.1 src/headless/keyboard.rs:368-374), where macOS sends it (nsh-platform-macos-0.8.1 src/keyboard.rs:14-22)."
+    ]
+  }
+}

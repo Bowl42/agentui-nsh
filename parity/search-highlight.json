@@ -1,0 +1,38 @@
+{
+  "source": "src/components/search-highlight.tsx",
+  "status": "partial",
+  "differences": [
+    "SearchHighlight normalizes strings and merges matches. Arbitrary nested nodes retain their original content."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/search-surfaces.test.tsx: Default preserves full-width matches and contrast on every surface (light and dark): original spelling, stronger current tint, matching foreground, and contrast above 4.5 on background/muted/card."
+    },
+    {
+      "story": "InANode",
+      "status": "gap",
+      "evidence": "SearchHighlight normalizes strings and merges matches. Arbitrary nested nodes retain their original content."
+    },
+    {
+      "story": "Places",
+      "status": "test",
+      "evidence": "gallery/tests/search-highlight-stories.test.tsx: Places keeps combining accents whole merges matches and ignores empty terms"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/search_highlight.rs",
+    "exports": [
+      "SearchMark"
+    ],
+    "evidence": [
+      "crates/agentui/tests/leaves.rs",
+      "crates/agentui/tests/conversation_find.rs"
+    ],
+    "differences": [
+      "SearchHighlight merges normalized matches in plain text and SearchMark inherits ink. Child placements expose is_text and no editable subtree for preserving rich runs and actions (nsh-core 0.8.1 src/element/builder.rs:3116-3146,3179-3199)."
+    ]
+  }
+}

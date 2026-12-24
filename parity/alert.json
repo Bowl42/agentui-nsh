@@ -1,0 +1,72 @@
+{
+  "source": "src/components/ui/alert.tsx",
+  "status": "partial",
+  "differences": [
+    "The alert supplies variant ink to the leading Icon and uses child parts for the description and actions."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/alert-stories.test.tsx: basic alerts expose three alert roles with title and description combinations"
+    },
+    {
+      "story": "WithIcon",
+      "status": "test",
+      "evidence": "gallery/tests/alert-variants.test.tsx: alert icon slot reserves room for title description and wrapped text"
+    },
+    {
+      "story": "Destructive",
+      "status": "test",
+      "evidence": "gallery/tests/alert-colors.test.tsx: destructive alert title and description inherit error ink in light; destructive alert title and description inherit error ink in dark"
+    },
+    {
+      "story": "Status",
+      "status": "test",
+      "evidence": "gallery/tests/alert-variants.test.tsx: alert status variants keep neutral titles and muted descriptions in light; alert status variants keep neutral titles and muted descriptions in dark"
+    },
+    {
+      "story": "UnsavedChanges",
+      "status": "test",
+      "evidence": "gallery/tests/alert-variants.test.tsx checks title and description tones. crates/agentui/tests/fields.rs checks the inherited leading icon tone."
+    },
+    {
+      "story": "WithActions",
+      "status": "test",
+      "evidence": "gallery/tests/display-keyboard.test.tsx: display actions and fields preserve sequential keyboard interaction; Tab/Enter invokes Undo and updates its result."
+    },
+    {
+      "story": "TwoActions",
+      "status": "test",
+      "evidence": "gallery/tests/alert-stories.test.tsx: wide alert actions clear both text rows and align with the title"
+    },
+    {
+      "story": "TwoActionsNarrow",
+      "status": "test",
+      "evidence": "gallery/tests/alert-stories.test.tsx: narrow alert actions stack below description and remain at the trailing inset"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/alert.rs",
+    "exports": [
+      "Alert",
+      "AlertTitle",
+      "AlertDescription",
+      "AlertAction"
+    ],
+    "evidence": [
+      "gallery/tests/alert-colors.test.tsx",
+      "gallery/tests/alert-stories.test.tsx",
+      "gallery/tests/alert-variants.test.tsx",
+      "gallery/tests/display-keyboard.test.tsx",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "Generated from agentui's alert: a grid whose columns follow its children (`has-[>svg]`: an icon first, counted against its parts; `has-data-[slot=alert-action]`), the title and description in column 2 beside an icon, the action in a column of its own that moves under the text while the alert is narrower than 28rem (agentui's `@container/alert` query, measured as it is laid out).",
+      "agentui's composition: the icon is the first child and the action an AlertAction child, where the TSX library had `icon`, `action` and `stacked` props; `role=\"status\"` is a host `role`/`accessibilityLiveRegion` on the root.",
+      "agentui's look: a destructive alert's description is the error ink at 90% (`*:data-[slot=alert-description]:text-destructive/90`); alert-colors asserts it.",
+      "The leading Icon inherits the alert variant tone. Opaque title and description children supply their own link styles and paragraph spacing (nsh-core 0.8.1 src/element/builder.rs:3107-3146,3179-3199)."
+    ]
+  }
+}

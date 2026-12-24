@@ -1,0 +1,39 @@
+{
+  "source": "src/components/todo-list.tsx",
+  "status": "partial",
+  "differences": [
+    "Rows use native group semantics. The role set omits listitem (nsh-core 0.8.1 src/props.rs:33-151)."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Default",
+      "coverage": "gallery/tests/todo-stories.test.tsx: Default names five plan items and reports forty percent",
+      "status": "test"
+    },
+    {
+      "story": "Labels",
+      "coverage": "gallery/tests/todo-stories.test.tsx: Labels names the region count and each translated status",
+      "status": "test"
+    },
+    {
+      "story": "InPopover",
+      "status": "test",
+      "coverage": "gallery/tests/status-compositions.test.tsx: InPopover aligns the embedded plan with the popup content edges. Explicit embedded plus p-0 replaces DOM ancestor styling; the 320pt plan shares all three popup content edges."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/todo_list.rs",
+    "exports": [
+      "TodoList"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs",
+      "crates/agentui/tests/conversation_parts.rs"
+    ],
+    "differences": [
+      "renderTitle supplies rich content for each item. The plain title and status supply its accessible name."
+    ]
+  }
+}

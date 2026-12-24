@@ -1,0 +1,90 @@
+{
+  "source": "src/components/agent-turn-changes.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust parses the diff or takes file records. The changes card and drawer use the same per-file fold controls."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/agent-turn-changes.stories.tsx",
+    "stories": {
+      "OneFile": {
+        "status": "test",
+        "test": "crates/agentui/tests/diff_block.rs: files_show_their_names_counts_lines_and_hunks",
+        "evidence": "AgentTurnChanges forwards numbers to DiffBlock. DiffNumbers defaults to One, using the new number for context and the old number for deletions. BothNumbers explicitly selects two columns."
+      },
+      "Several": {
+        "status": "test",
+        "tests": [
+          "gallery/tests/agent-turn-changes.test.tsx: turn changes disclose file rows and invoke file and all callbacks",
+          "gallery/tests/agent-turn-changes.test.tsx: Several keeps directory ink faint and counts plain beside actionable basenames"
+        ],
+        "evidence": "Directory prefixes use subtle foreground while basename text retains the normal ink; per-file counts remain regular weight. File and View all callbacks preserve their original names."
+      },
+      "BothNumbers": {
+        "status": "test",
+        "test": "gallery/tests/changes-one.test.tsx: native diff preserves both old and new source number columns"
+      },
+      "Sources": {
+        "status": "test",
+        "test": "gallery/tests/changes-footer.test.tsx: Sources strips www preserves custom titles and uses 28pt chips"
+      },
+      "OneFileFolded": {
+        "status": "test",
+        "test": "gallery/tests/changes-one.test.tsx: OneFileFolded forwards the limit and labels into an in-border footer",
+        "evidence": "The preview contains twelve logical rows. Expanding the file shows all 22 rows in the card."
+      },
+      "InTheFooter": {
+        "status": "test",
+        "test": "gallery/tests/changes-in-footer.test.tsx: InTheFooter discloses its card between the answer and footer with keyboard parity"
+      },
+      "InTheFooterOneFile": {
+        "status": "test",
+        "test": "gallery/tests/changes-in-footer.test.tsx: InTheFooterOneFile keeps the filename out of its summary and folds to twelve lines"
+      },
+      "InTheFooterControlled": {
+        "status": "test",
+        "test": "gallery/tests/changes-footer.test.tsx: InTheFooterControlled starts open with a functional summary and closes"
+      },
+      "InTheFooterPhone": {
+        "status": "test",
+        "test": "gallery/tests/changes-in-footer.test.tsx: InTheFooterPhone truncates the changes words before the retained timestamp"
+      },
+      "InTheFooterHover": {
+        "status": "test",
+        "test": "gallery/tests/changes-footer.test.tsx: InTheFooterHover retains an operable changes fact after hidden actions"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_turn_changes.rs",
+    "exports": [
+      "AgentTurnChanges",
+      "AgentTurnChangesProvider",
+      "AgentTurnChangesTrigger",
+      "AgentTurnSources"
+    ],
+    "face": [
+      "AgentTurnChanges",
+      "AgentTurnChangesProvider",
+      "AgentTurnChangesTrigger",
+      "AgentTurnSources"
+    ],
+    "evidence": [
+      "gallery/tests/agent-turn-changes.test.tsx",
+      "gallery/tests/changes-in-footer.test.tsx",
+      "gallery/tests/changes-one.test.tsx",
+      "gallery/tests/changes-footer.test.tsx",
+      "crates/agentui/tests/agent_turn_changes.rs",
+      "crates/agentui/tests/conversation_parts.rs",
+      "crates/agentui/tests/diff_block.rs"
+    ],
+    "differences": [
+      "agentui's composition: one file is the Rust DiffBlock, several the Rust DiffFilesCard (agentui's card, not the TSX library's rows); a row is named as agentui's (status words, path, counts) and the file's fold button by its words and length; the tests read agentui's.",
+      "`diff` is text and `files` the parsed files (the faces split agentui's union); `onOpen` and `onViewAll` given are `openable` and `viewAll`.",
+      "The gallery adapter evaluates status and move callbacks for direct and provider files and passes statusLabels and movedLabels records to Rust.",
+      "AgentTurnSources keys each chip and its renderers by position and address. The adapter uses the position to supply each title and icon, including repeated addresses, and omits unused renderers. Rust reads the rendered title for the link name and keeps native defaults for plain sources.",
+      "The provider adds a flex item around its children. The component host has no display: contents mode (nsh-core 0.8.1 src/core/components.rs:4511-4525 and src/style.rs:3185-3191)."
+    ]
+  }
+}

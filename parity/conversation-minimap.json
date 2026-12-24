@@ -1,0 +1,111 @@
+{
+  "source": "src/components/conversation-minimap.tsx",
+  "status": "partial",
+  "differences": [
+    "The caller supplies item positions, active id and scroll geometry."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-shell.test.tsx: Default selects a turn and scrolls its keyed message into view Explicit native shell placement replaces DOM margin discovery."
+    },
+    {
+      "story": "Falloff",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-rows.test.tsx: Falloff counts section and mark rows between the pointer and active turn"
+    },
+    {
+      "story": "FalloffAtStart",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-geometry.test.tsx: Falloff anchors ticks to the outer edge and follows the hovered turn"
+    },
+    {
+      "story": "Keyboard",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: minimap Keyboard focuses without selecting then Enter jumps"
+    },
+    {
+      "story": "Card",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-geometry.test.tsx: Card opens the first-line preview on hover and keyboard focus"
+    },
+    {
+      "story": "Sections",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: minimap Keyboard focuses without selecting then Enter jumps"
+    },
+    {
+      "story": "Fits",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-labels.test.tsx: Fits omits map controls when the conversation does not overflow"
+    },
+    {
+      "story": "OnTouchScreens",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-geometry.test.tsx: OnTouchScreens omits the map on phone and pad"
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-labels.test.tsx: Labels names navigation directions and failed turns"
+    },
+    {
+      "story": "NewSinceLastVisit",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-unread.test.tsx: NewSinceLastVisit restores the first unseen turn and clears the count at the end. The app supplies its unread boundary and count; MessageScroller owns restoration."
+    },
+    {
+      "story": "InAgentApp",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-shell.test.tsx: InAgentApp keeps the map below details and beside the message column Explicit native shell placement replaces DOM margin discovery."
+    },
+    {
+      "story": "InAgentAppCardClosed",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-shell.test.tsx: InAgentAppCardClosed lets the map occupy the closed details space Explicit native shell placement replaces DOM margin discovery."
+    },
+    {
+      "story": "AtStart",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-shell.test.tsx: AtStart opens turn previews and direction hints towards the conversation. Caller placement keeps the rail before the message column; both preview and tooltip open to its right. Automatic DOM margin discovery remains an explicit native integration difference."
+    },
+    {
+      "story": "QuietAtRest",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-rows.test.tsx: QuietAtRest hides navigation controls until pointer or focus enters the rail"
+    },
+    {
+      "story": "InAgentAppAtStart",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-shell.test.tsx: InAgentAppAtStart keeps the map between sidebar and message column Explicit native shell placement replaces DOM margin discovery."
+    },
+    {
+      "story": "Narrow",
+      "status": "test",
+      "evidence": "gallery/tests/minimap-shell.test.tsx: Narrow hides the map when the shell has no spare margin Explicit native shell placement replaces DOM margin discovery."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/conversation_minimap.rs",
+    "exports": [
+      "ConversationMinimap"
+    ],
+    "face": [
+      "ConversationMinimap"
+    ],
+    "evidence": [
+      "gallery/tests/minimap-geometry.test.tsx",
+      "gallery/tests/minimap-rows.test.tsx",
+      "gallery/tests/minimap-labels.test.tsx",
+      "gallery/tests/minimap-shell.test.tsx",
+      "gallery/tests/minimap-unread.test.tsx",
+      "crates/agentui/tests/conversation_minimap.rs"
+    ],
+    "differences": [
+      "agentui's ticks (2pt lines, its falloff 24/18/14/11/8 and greys, 8pt and 6pt rows), turn buttons shown only while awake, its card's content; the current turn, sections and room are the caller's props (the TSX library's API), not measured.",
+      "A turn chosen is a Select event; the face calls the scroller's scrollToMessage (a JS handle) and onSelect with the result."
+    ]
+  }
+}

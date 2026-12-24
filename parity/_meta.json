@@ -1,0 +1,10 @@
+{
+  "agentui": {
+    "tag": "v0.1.59",
+    "sha": "7ef9e712f39bd7b400efcb4476148b4ab7e2ef9b"
+  },
+  "platforms": {
+    "macos": "verified",
+    "ios": "not yet verified"
+  }
+}

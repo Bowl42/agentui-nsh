@@ -1,0 +1,37 @@
+{
+  "name": "agentui-nsh-gallery",
+  "id": "com.example.agentui-nsh.gallery",
+  "version": "0.0.0",
+  "build": 1,
+  "entry": "App.tsx",
+  "theme": "theme.json",
+  "locales": ["en", "ja-JP", "de-DE"],
+  "dependencies": {
+    "agentui-nsh": {
+      "path": "..",
+      "features": ["runner-parity"]
+    }
+  },
+  "capabilities": {
+    "webview": {
+      "hosts": []
+    },
+    "windows": true,
+    "clipboard": true,
+    "network": {
+      "hosts": ["example.com"]
+    },
+    "openUrl": {
+      "schemes": ["https", "mailto"]
+    },
+    "application": true,
+    "picker": true,
+    "audio": true
+  },
+  "resolve": {
+    "alias": {
+      "agentui-nsh/ui": "./ui.ts",
+      "agentui-nsh": "./components.ts"
+    }
+  }
+}

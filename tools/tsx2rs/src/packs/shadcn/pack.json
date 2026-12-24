@@ -1,0 +1,786 @@
+{
+  "$comment": "shadcn/ui rule pack: Tailwind and cva, cn, Radix or base-ui primitives and the nsh-base element each lowers to, DOM tags. how: element (one nsh element), merge (folded into the element of its parent part: Portal, Positioner, Trigger props), drop (no view; children kept), manual (behaviour nsh-base has no element for). Checked against a hand port to nsh where one exists.",
+  "modules": {
+    "react": "react",
+    "react-dom": "react",
+    "class-variance-authority": "variants",
+    "cn": "class-helper",
+    "clsx": "class-helper",
+    "tailwind-merge": "class-helper",
+    "@base-ui/react/merge-props": "primitive-util",
+    "@base-ui/react/use-render": "primitive-util",
+    "@base-ui/react/": "primitive",
+    "@base-ui/react": "primitive",
+    "@base-ui-components/react/": "primitive",
+    "@radix-ui/": "primitive",
+    "radix-ui": "primitive",
+    "@radix-ui/react-slot": "primitive-util",
+    "lucide-react": "icons",
+    "@tabler/icons-react": "icons",
+    "cmdk": "primitive",
+    "vaul": "external",
+    "sonner": "external",
+    "input-otp": "primitive",
+    "react-day-picker": "primitive",
+    "embla-carousel-react": "primitive",
+    "recharts": "primitive",
+    "react-resizable-panels": "primitive"
+  },
+  "classHelpers": [
+    "cn#default",
+    "cn#cn",
+    "clsx#default",
+    "clsx#clsx",
+    "tailwind-merge#twMerge",
+    "@/lib/utils#cn"
+  ],
+  "variantHelpers": [
+    "class-variance-authority#cva"
+  ],
+  "primitives": {
+    "#host#div": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#span": {
+      "nsh": "view() or a text span",
+      "how": "element",
+      "note": "a span holding text is a text(..); one holding views is a view()"
+    },
+    "#host#p": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#h1": {
+      "nsh": "text(..)",
+      "how": "element",
+      "note": "role heading"
+    },
+    "#host#h2": {
+      "nsh": "text(..)",
+      "how": "element",
+      "note": "role heading"
+    },
+    "#host#h3": {
+      "nsh": "text(..)",
+      "how": "element",
+      "note": "role heading"
+    },
+    "#host#h4": {
+      "nsh": "text(..)",
+      "how": "element",
+      "note": "role heading"
+    },
+    "#host#a": {
+      "nsh": "nsh_base::link()",
+      "how": "element"
+    },
+    "#host#button": {
+      "nsh": "nsh_base::button()",
+      "how": "element"
+    },
+    "#host#input": {
+      "nsh": "input()",
+      "how": "element"
+    },
+    "#host#textarea": {
+      "nsh": "input().multiline(true)",
+      "how": "element"
+    },
+    "#host#img": {
+      "nsh": "image(src)",
+      "how": "element"
+    },
+    "#host#svg": {
+      "nsh": "image(svg) or an icon",
+      "how": "manual",
+      "note": "inline SVG: an asset or the icon pack"
+    },
+    "#host#path": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "#host#label": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#nav": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#section": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#header": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#footer": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#main": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#aside": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#ul": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#ol": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#li": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#form": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#fieldset": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#legend": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#table": {
+      "nsh": "nsh_base::table()",
+      "how": "element"
+    },
+    "#host#thead": {
+      "nsh": "nsh_base::table_header()",
+      "how": "element"
+    },
+    "#host#tbody": {
+      "nsh": "nsh_base::table_body()",
+      "how": "element"
+    },
+    "#host#tfoot": {
+      "nsh": "nsh_base::table_footer()",
+      "how": "element"
+    },
+    "#host#tr": {
+      "nsh": "nsh_base::table_row()",
+      "how": "element"
+    },
+    "#host#td": {
+      "nsh": "nsh_base::table_cell()",
+      "how": "element"
+    },
+    "#host#th": {
+      "nsh": "nsh_base::table_head()",
+      "how": "element"
+    },
+    "#host#caption": {
+      "nsh": "nsh_base::table_caption()",
+      "how": "element"
+    },
+    "#host#kbd": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#code": {
+      "nsh": "text(..).font_mono",
+      "how": "element"
+    },
+    "#host#pre": {
+      "nsh": "text(..).font_mono",
+      "how": "element"
+    },
+    "#host#strong": {
+      "nsh": "text span, bold",
+      "how": "element"
+    },
+    "#host#em": {
+      "nsh": "text span, italic",
+      "how": "element"
+    },
+    "#host#hr": {
+      "nsh": "view() hairline",
+      "how": "element"
+    },
+    "#host#video": {
+      "nsh": "video(url)",
+      "how": "element"
+    },
+    "#host#audio": {
+      "nsh": "",
+      "how": "manual",
+      "note": "nsh audio module"
+    },
+    "#host#canvas": {
+      "nsh": "canvas(..)",
+      "how": "manual"
+    },
+    "#host#iframe": {
+      "nsh": "web_view(url)",
+      "how": "element"
+    },
+    "#host#select": {
+      "nsh": "nsh_base::select()",
+      "how": "element"
+    },
+    "#host#option": {
+      "nsh": "a SelectItem",
+      "how": "merge"
+    },
+    "#host#optgroup": {
+      "nsh": "a SelectItem group",
+      "how": "merge"
+    },
+    "#host#dl": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#dt": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#dd": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#time": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#small": {
+      "nsh": "text span",
+      "how": "element"
+    },
+    "#host#sup": {
+      "nsh": "text span",
+      "how": "element"
+    },
+    "#host#mark": {
+      "nsh": "text span",
+      "how": "element"
+    },
+    "#host#output": {
+      "nsh": "view()",
+      "how": "element",
+      "note": "a computed value shown (ViewerStatusValue): a view of its text"
+    },
+    "#host#figure": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#figcaption": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#details": {
+      "nsh": "nsh_base::collapsible()",
+      "how": "element"
+    },
+    "#host#summary": {
+      "nsh": "collapsible trigger",
+      "how": "merge"
+    },
+    "#host#blockquote": {
+      "nsh": "view()",
+      "how": "element"
+    },
+    "#host#output": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "#host#slot": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/button#Button": {
+      "nsh": "nsh_base::button()",
+      "how": "element"
+    },
+    "@base-ui/react/input#Input": {
+      "nsh": "nsh_base::input()",
+      "how": "element"
+    },
+    "@base-ui/react/separator#Separator": {
+      "nsh": "view() hairline",
+      "how": "element"
+    },
+    "@base-ui/react/tooltip#Tooltip.Provider": {
+      "nsh": "",
+      "how": "drop",
+      "note": "delay is a Tooltip prop"
+    },
+    "@base-ui/react/tooltip#Tooltip.Root": {
+      "nsh": "nsh_base::tooltip()",
+      "how": "element",
+      "note": "the trigger is the tooltip's child, the content its `content` prop"
+    },
+    "@base-ui/react/tooltip#Tooltip.Trigger": {
+      "nsh": "tooltip child",
+      "how": "merge"
+    },
+    "@base-ui/react/tooltip#Tooltip.Portal": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/tooltip#Tooltip.Positioner": {
+      "nsh": "tooltip placement props",
+      "how": "merge"
+    },
+    "@base-ui/react/tooltip#Tooltip.Popup": {
+      "nsh": "tooltip content",
+      "how": "merge"
+    },
+    "@base-ui/react/tooltip#Tooltip.Arrow": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/popover#Popover.*": {
+      "nsh": "nsh_base::popover()",
+      "how": "merge",
+      "note": "Root/Trigger/Portal/Positioner/Popup fold into one Popover with trigger and content"
+    },
+    "@base-ui/react/preview-card#PreviewCard.*": {
+      "nsh": "nsh_base::hover_card()",
+      "how": "merge"
+    },
+    "@base-ui/react/dialog#Dialog.*": {
+      "nsh": "nsh_base::dialog()",
+      "how": "merge",
+      "note": "Root/Trigger/Portal/Backdrop/Popup/Title/Description/Close fold into Dialog's props; Close is a button calling its close"
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.*": {
+      "nsh": "nsh_base::alert_dialog()",
+      "how": "merge"
+    },
+    "@base-ui/react/drawer#Drawer.*": {
+      "nsh": "nsh_base::sheet()",
+      "how": "merge"
+    },
+    "@base-ui/react/menu#Menu.Root": {
+      "nsh": "nsh_base::menu()",
+      "how": "element"
+    },
+    "@base-ui/react/menu#Menu.Trigger": {
+      "nsh": "menu trigger",
+      "how": "merge"
+    },
+    "@base-ui/react/menu#Menu.Portal": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/menu#Menu.Positioner": {
+      "nsh": "menu placement",
+      "how": "merge"
+    },
+    "@base-ui/react/menu#Menu.Popup": {
+      "nsh": "menu content",
+      "how": "merge"
+    },
+    "@base-ui/react/menu#Menu.Item": {
+      "nsh": "nsh_base::menu_item()",
+      "how": "element"
+    },
+    "@base-ui/react/menu#Menu.CheckboxItem": {
+      "nsh": "nsh_base::menu_item().checked(..)",
+      "how": "element"
+    },
+    "@base-ui/react/menu#Menu.RadioItem": {
+      "nsh": "nsh_base::menu_item().checked(..)",
+      "how": "element"
+    },
+    "@base-ui/react/menu#Menu.RadioGroup": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/menu#Menu.Group": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/menu#Menu.GroupLabel": {
+      "nsh": "menu section label",
+      "how": "merge"
+    },
+    "@base-ui/react/menu#Menu.Separator": {
+      "nsh": "nsh_base::menu_separator()",
+      "how": "element"
+    },
+    "@base-ui/react/menu#Menu.SubmenuRoot": {
+      "nsh": "nsh_base::submenu()",
+      "how": "element"
+    },
+    "@base-ui/react/menu#Menu.SubmenuTrigger": {
+      "nsh": "submenu trigger",
+      "how": "merge"
+    },
+    "@base-ui/react/menu#Menu.CheckboxItemIndicator": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/menu#Menu.RadioItemIndicator": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/context-menu#ContextMenu.*": {
+      "nsh": "nsh_base::context_menu()",
+      "how": "merge"
+    },
+    "@base-ui/react/menubar#Menubar": {
+      "nsh": "nsh_base::menu_bar()",
+      "how": "element"
+    },
+    "@base-ui/react/select#Select.*": {
+      "nsh": "nsh_base::select()",
+      "how": "merge",
+      "note": "items become SelectItem data, not child elements"
+    },
+    "@base-ui/react/combobox#Combobox.*": {
+      "nsh": "nsh_base::combobox()",
+      "how": "merge"
+    },
+    "@base-ui/react/tabs#Tabs.Root": {
+      "nsh": "nsh_base::tabs()",
+      "how": "element"
+    },
+    "@base-ui/react/tabs#Tabs.List": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/tabs#Tabs.Tab": {
+      "nsh": "nsh_base::tab()",
+      "how": "element"
+    },
+    "@base-ui/react/tabs#Tabs.Panel": {
+      "nsh": "tab content",
+      "how": "merge"
+    },
+    "@base-ui/react/tabs#Tabs.Indicator": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/accordion#Accordion.Root": {
+      "nsh": "nsh_base::accordion()",
+      "how": "element"
+    },
+    "@base-ui/react/accordion#Accordion.Item": {
+      "nsh": "nsh_base::accordion_item()",
+      "how": "element"
+    },
+    "@base-ui/react/accordion#Accordion.Header": {
+      "nsh": "nsh_base::accordion_header()",
+      "how": "element"
+    },
+    "@base-ui/react/accordion#Accordion.Trigger": {
+      "nsh": "nsh_base::accordion_trigger()",
+      "how": "element"
+    },
+    "@base-ui/react/accordion#Accordion.Panel": {
+      "nsh": "nsh_base::accordion_panel()",
+      "how": "element"
+    },
+    "@base-ui/react/collapsible#Collapsible.*": {
+      "nsh": "nsh_base::collapsible()",
+      "how": "merge"
+    },
+    "@base-ui/react/checkbox#Checkbox.Root": {
+      "nsh": "nsh_base::checkbox()",
+      "how": "element"
+    },
+    "@base-ui/react/checkbox#Checkbox.Indicator": {
+      "nsh": "",
+      "how": "drop",
+      "note": "the check mark is the checkbox's own; its icon a prop"
+    },
+    "@base-ui/react/switch#Switch.Root": {
+      "nsh": "nsh_base::switch()",
+      "how": "element"
+    },
+    "@base-ui/react/switch#Switch.Thumb": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/radio-group#RadioGroup": {
+      "nsh": "nsh_base::radio_group()",
+      "how": "element"
+    },
+    "@base-ui/react/radio#Radio.Root": {
+      "nsh": "nsh_base::radio()",
+      "how": "element"
+    },
+    "@base-ui/react/radio#Radio.Indicator": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/slider#Slider.*": {
+      "nsh": "nsh_base::slider()",
+      "how": "merge"
+    },
+    "@base-ui/react/progress#Progress.*": {
+      "nsh": "nsh_base::progress()",
+      "how": "merge"
+    },
+    "@base-ui/react/meter#Meter.*": {
+      "nsh": "nsh_base::progress()",
+      "how": "merge"
+    },
+    "@base-ui/react/toggle#Toggle": {
+      "nsh": "nsh_base::toggle()",
+      "how": "element"
+    },
+    "@base-ui/react/toggle-group#ToggleGroup": {
+      "nsh": "nsh_base::toggle_group()",
+      "how": "element"
+    },
+    "@base-ui/react/toolbar#Toolbar.*": {
+      "nsh": "nsh_base::toolbar()",
+      "how": "merge"
+    },
+    "@base-ui/react/scroll-area#ScrollArea.Root": {
+      "nsh": "scroll()",
+      "how": "element"
+    },
+    "@base-ui/react/scroll-area#ScrollArea.Viewport": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/scroll-area#ScrollArea.Content": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/scroll-area#ScrollArea.Scrollbar": {
+      "nsh": "nsh_base::scrollbar()",
+      "how": "element"
+    },
+    "@base-ui/react/scroll-area#ScrollArea.Thumb": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/scroll-area#ScrollArea.Corner": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@base-ui/react/avatar#Avatar.*": {
+      "nsh": "nsh_base::avatar()",
+      "how": "merge"
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.*": {
+      "nsh": "nsh_base::toolbar() with links",
+      "how": "manual"
+    },
+    "@base-ui/react/toast#Toast.*": {
+      "nsh": "nsh_base::toast_stack()",
+      "how": "manual"
+    },
+    "@base-ui/react/direction-provider#DirectionProvider": {
+      "nsh": "",
+      "how": "drop",
+      "note": "layout direction is the platform's"
+    },
+    "@base-ui/react/field#Field.*": {
+      "nsh": "view() with label and description texts",
+      "how": "manual"
+    },
+    "@base-ui/react/fieldset#Fieldset.*": {
+      "nsh": "view()",
+      "how": "manual"
+    },
+    "@base-ui/react/number-field#NumberField.*": {
+      "nsh": "nsh_base::number_input()",
+      "how": "merge"
+    },
+    "@radix-ui/react-slot#Slot": {
+      "nsh": "",
+      "how": "manual",
+      "note": "asChild: the child element takes the props; a generic `render`/as-child rule"
+    },
+    "@radix-ui/react-tooltip#Provider": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-tooltip#Root": {
+      "nsh": "nsh_base::tooltip()",
+      "how": "element"
+    },
+    "@radix-ui/react-tooltip#Trigger": {
+      "nsh": "tooltip child",
+      "how": "merge"
+    },
+    "@radix-ui/react-tooltip#Portal": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-tooltip#Content": {
+      "nsh": "tooltip content",
+      "how": "merge"
+    },
+    "@radix-ui/react-tooltip#Arrow": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-dialog#Root": {
+      "nsh": "nsh_base::dialog()",
+      "how": "element"
+    },
+    "@radix-ui/react-dialog#Trigger": {
+      "nsh": "dialog trigger",
+      "how": "merge"
+    },
+    "@radix-ui/react-dialog#Portal": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-dialog#Overlay": {
+      "nsh": "dialog backdrop",
+      "how": "merge"
+    },
+    "@radix-ui/react-dialog#Content": {
+      "nsh": "dialog content",
+      "how": "merge"
+    },
+    "@radix-ui/react-dialog#Title": {
+      "nsh": "dialog title",
+      "how": "merge"
+    },
+    "@radix-ui/react-dialog#Description": {
+      "nsh": "dialog description",
+      "how": "merge"
+    },
+    "@radix-ui/react-dialog#Close": {
+      "nsh": "a button closing the dialog",
+      "how": "merge"
+    },
+    "@radix-ui/react-dropdown-menu#Root": {
+      "nsh": "nsh_base::menu()",
+      "how": "element"
+    },
+    "@radix-ui/react-dropdown-menu#Trigger": {
+      "nsh": "menu trigger",
+      "how": "merge"
+    },
+    "@radix-ui/react-dropdown-menu#Portal": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-dropdown-menu#Content": {
+      "nsh": "menu content",
+      "how": "merge"
+    },
+    "@radix-ui/react-dropdown-menu#Group": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-dropdown-menu#Label": {
+      "nsh": "menu section label",
+      "how": "merge"
+    },
+    "@radix-ui/react-dropdown-menu#Item": {
+      "nsh": "nsh_base::menu_item()",
+      "how": "element"
+    },
+    "@radix-ui/react-dropdown-menu#CheckboxItem": {
+      "nsh": "nsh_base::menu_item().checked(..)",
+      "how": "element"
+    },
+    "@radix-ui/react-dropdown-menu#RadioGroup": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-dropdown-menu#RadioItem": {
+      "nsh": "nsh_base::menu_item().checked(..)",
+      "how": "element"
+    },
+    "@radix-ui/react-dropdown-menu#ItemIndicator": {
+      "nsh": "",
+      "how": "drop"
+    },
+    "@radix-ui/react-dropdown-menu#Separator": {
+      "nsh": "nsh_base::menu_separator()",
+      "how": "element"
+    },
+    "@radix-ui/react-dropdown-menu#Sub": {
+      "nsh": "nsh_base::submenu()",
+      "how": "element"
+    },
+    "@radix-ui/react-dropdown-menu#SubTrigger": {
+      "nsh": "submenu trigger",
+      "how": "merge"
+    },
+    "@radix-ui/react-dropdown-menu#SubContent": {
+      "nsh": "submenu content",
+      "how": "merge"
+    },
+    "@radix-ui/react-separator#Root": {
+      "nsh": "view() hairline",
+      "how": "element"
+    },
+    "@radix-ui/react-label#Root": {
+      "nsh": "text(..)",
+      "how": "element"
+    },
+    "cmdk#Command.*": {
+      "nsh": "nsh_base::command()",
+      "how": "merge",
+      "note": "Command, Command.Input, List, Empty, Group, Item, Separator fold into one Command with its entries"
+    },
+    "cmdk#Command": {
+      "nsh": "nsh_base::command()",
+      "how": "merge"
+    },
+    "react-day-picker#DayPicker": {
+      "nsh": "nsh_base::calendar()",
+      "how": "element",
+      "note": "mode, selected, onSelect, disabled matchers, month navigation"
+    },
+    "input-otp#OTPInput": {
+      "nsh": "nsh_base::otp_input()",
+      "how": "element",
+      "note": "maxLength, value, onChange; the slots are its own"
+    },
+    "embla-carousel-react#default": {
+      "nsh": "nsh_base::carousel()",
+      "how": "manual",
+      "note": "useEmblaCarousel's options and API map to Carousel's props and parts"
+    },
+    "react-resizable-panels#Group": {
+      "nsh": "nsh_base::resizable_panel_group()",
+      "how": "element"
+    },
+    "react-resizable-panels#PanelGroup": {
+      "nsh": "nsh_base::resizable_panel_group()",
+      "how": "element"
+    },
+    "react-resizable-panels#Panel": {
+      "nsh": "nsh_base ResizablePanel",
+      "how": "element"
+    },
+    "react-resizable-panels#Separator": {
+      "nsh": "the group's handle",
+      "how": "merge"
+    },
+    "react-resizable-panels#PanelResizeHandle": {
+      "nsh": "the group's handle",
+      "how": "merge"
+    },
+    "recharts#*": {
+      "nsh": "nsh_base::plot",
+      "how": "manual",
+      "note": "recharts' composable parts to Plot, Line, Area, Bar, Pie, Grid, PlotAxis: a partial mapping"
+    }
+  },
+  "hooks": {
+    "@base-ui/react/use-render#useRender": {
+      "scheme": "polymorphic-element",
+      "sound": true,
+      "note": "the element it renders; `render` alternatives become one element each"
+    },
+    "@base-ui/react/merge-props#mergeProps": {
+      "scheme": "attrs",
+      "sound": true
+    }
+  }
+}

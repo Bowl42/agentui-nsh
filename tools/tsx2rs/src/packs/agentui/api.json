@@ -1,0 +1,764 @@
+{
+  "$comment": "The Rust API where it differs from agentui's React composition (rules.md, section 10, \"API\"): the look and the interaction stay generated from agentui's source, the shape is the one cheapest at run time (the TSX library's by default). Per React file: components to drop, and components made from one of the file's parts under another name. held: \"hint\" is the part's hint overlay held by its trigger (nsh's `tooltip`), its content made only while shown, its delay its Provider's default. held: \"menu\" is nsh-base's menu holding the app's trigger (`trigger`), with the part's look and placement, its open state and a `title` on a phone (agentui's sheetTitle, as text). held: \"dialog\" is the part's dialog (a Dialog's, an AlertDialog's) on nsh-base's dialog layer holding the app's optional trigger, its Root's open state in the same component, its content made each time it opens. held: \"popup\" is the part's popup (a Popover's, a HoverCard's) holding the app's trigger, its Root's open state in the same component (no Trigger part); hoverFrom names the hover trigger part whose delays it takes. native: nsh-base's own widget under the TSX library's single-component shape, the file's parts by role (parts) giving it their look and content. siblings: the owner around a file's parts and the parts it counts, for sibling classes (`not-last:`; crate::siblings). joined: a group whose classes style its children by place (owner and part slots; crate::joined). direct: components that name their control directly (crate::label::direct): a Label without htmlFor and a control without an id in them are associated with no id registry. describes: a Field's parts that describe its control (crate::label::describes; the TSX library's fieldAccessibility: the error while one shows, else the description), with `shown` over the component's locals. whole: containers whose children are parts, placed whole (no text-run wrapping; nsh 0.8 loses children_each rows when the caller's children change). given: callback props whose presence the code tests (`onX !== undefined`), each the flag prop the TSX face sets from whether it is given (a component cannot tell whether TSX listens). numbers: number props whose name suggests another type (`level`, 0 to 1, is f64). defer: units (hooks) an area has not lowered yet, left out and reported, never a todo!() at run time. partIds: test ids of a component's own parts for automation (`<testID>:<suffix>` by the part's slot; the TSX library's, port-only).",
+  "src/components/voice-mode.tsx": {
+    "places": {
+      "owner": "VoiceModeCaptions",
+      "parts": [
+        "voice-mode-caption"
+      ]
+    },
+    "defer": {
+      "VoiceModeCaptions": [
+        "useLayoutEffect"
+      ]
+    },
+    "partIds": {
+      "VoiceModeOrb": {
+        "voice-mode-disc": "disc"
+      }
+    },
+    "given": {
+      "onInterrupt": "interruptible"
+    },
+    "numbers": {
+      "level": "f64"
+    }
+  },
+  "src/components/ui/tooltip.tsx": {
+    "drop": [
+      "TooltipProvider",
+      "Tooltip",
+      "TooltipTrigger"
+    ],
+    "components": {
+      "Tooltip": {
+        "from": "TooltipContent",
+        "held": "hint",
+        "delayFrom": "TooltipProvider"
+      }
+    }
+  },
+  "src/components/ui/dropdown-menu.tsx": {
+    "drop": [
+      "DropdownMenu",
+      "DropdownMenuTrigger",
+      "DropdownMenuPortal"
+    ],
+    "components": {
+      "DropdownMenu": {
+        "from": "DropdownMenuContent",
+        "held": "menu"
+      }
+    }
+  },
+  "src/components/ui/popover.tsx": {
+    "drop": [
+      "Popover",
+      "PopoverTrigger"
+    ],
+    "components": {
+      "Popover": {
+        "from": "PopoverContent",
+        "held": "popup"
+      }
+    }
+  },
+  "src/components/ui/hover-card.tsx": {
+    "drop": [
+      "HoverCard",
+      "HoverCardTrigger"
+    ],
+    "components": {
+      "HoverCard": {
+        "from": "HoverCardContent",
+        "held": "popup",
+        "hoverFrom": "HoverCardTrigger"
+      }
+    }
+  },
+  "src/components/ui/pagination.tsx": {
+    "drop": [
+      "PaginationContent",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationPrevious",
+      "PaginationNext",
+      "PaginationEllipsis"
+    ],
+    "components": {
+      "Pagination": {
+        "from": "Pagination",
+        "native": "pagination",
+        "parts": {
+          "content": "PaginationContent",
+          "item": "PaginationLink",
+          "previous": "PaginationPrevious",
+          "next": "PaginationNext",
+          "ellipsis": "PaginationEllipsis"
+        }
+      }
+    }
+  },
+  "src/components/ui/select.tsx": {
+    "drop": [
+      "SelectGroup",
+      "SelectValue",
+      "SelectContent",
+      "SelectLabel",
+      "SelectItem",
+      "SelectSeparator",
+      "SelectScrollUpButton",
+      "SelectScrollDownButton"
+    ],
+    "components": {
+      "Select": {
+        "from": "SelectTrigger",
+        "native": "select",
+        "parts": {
+          "trigger": "SelectTrigger",
+          "content": "SelectContent",
+          "item": "SelectItem",
+          "label": "SelectLabel"
+        }
+      }
+    }
+  },
+  "src/components/ui/scroll-area.tsx": {
+    "drop": [
+      "ScrollBar"
+    ],
+    "components": {
+      "ScrollArea": {
+        "from": "ScrollArea",
+        "native": "scroll",
+        "parts": {
+          "scrollbar": "ScrollBar"
+        }
+      }
+    }
+  },
+  "src/components/ui/progress.tsx": {
+    "drop": [
+      "ProgressTrack",
+      "ProgressIndicator"
+    ],
+    "components": {
+      "Progress": {
+        "from": "Progress",
+        "native": "progress",
+        "parts": {
+          "track": "ProgressTrack",
+          "indicator": "ProgressIndicator"
+        }
+      },
+      "ProgressLabel": {
+        "from": "ProgressLabel",
+        "native": "progress-label"
+      },
+      "ProgressValue": {
+        "from": "ProgressValue",
+        "native": "progress-value"
+      }
+    }
+  },
+  "src/components/ui/collapsible.tsx": {
+    "components": {
+      "Collapsible": {
+        "from": "Collapsible",
+        "native": "collapsible"
+      },
+      "CollapsibleTrigger": {
+        "from": "CollapsibleTrigger",
+        "native": "collapsible-trigger"
+      },
+      "CollapsibleContent": {
+        "from": "CollapsibleContent",
+        "native": "collapsible-content"
+      }
+    }
+  },
+  "src/components/ui/accordion.tsx": {
+    "siblings": {
+      "owner": "Accordion",
+      "parts": [
+        "AccordionItem"
+      ]
+    }
+  },
+  "src/components/ui/avatar.tsx": {
+    "drop": [
+      "AvatarImage"
+    ],
+    "components": {
+      "Avatar": {
+        "from": "Avatar",
+        "native": "avatar",
+        "parts": {
+          "image": "AvatarImage",
+          "fallback": "AvatarFallback"
+        }
+      },
+      "AvatarFallback": {
+        "from": "AvatarFallback",
+        "native": "avatar-fallback"
+      },
+      "AvatarGroup": {
+        "from": "AvatarGroup",
+        "native": "avatar-group"
+      }
+    }
+  },
+  "src/components/ui/toggle-group.tsx": {
+    "components": {
+      "ToggleGroup": {
+        "from": "ToggleGroup",
+        "native": "toggle-group"
+      },
+      "ToggleGroupItem": {
+        "from": "ToggleGroupItem",
+        "native": "toggle-group-item"
+      }
+    }
+  },
+  "src/components/ui/button-group.tsx": {
+    "joined": {
+      "owner": "button-group",
+      "parts": [
+        "button",
+        "input",
+        "button-group-text",
+        "input-group",
+        "select-trigger",
+        "button-group"
+      ]
+    }
+  },
+  "src/components/ui/field.tsx": {
+    "direct": [
+      "Field"
+    ],
+    "describes": {
+      "FieldDescription": {
+        "kind": "Description"
+      },
+      "FieldError": {
+        "kind": "Error",
+        "shown": "own.get() || messages.with(|m| !m.is_empty())"
+      }
+    },
+    "components": {
+      "FieldError": {
+        "from": "FieldError",
+        "native": "field-error"
+      }
+    },
+    "whole": [
+      "Field",
+      "FieldGroup",
+      "FieldSet",
+      "FieldContent"
+    ],
+    "places": {
+      "owner": "Field",
+      "parts": [
+        "field-label",
+        "field-content",
+        "field-description",
+        "field-error",
+        "field-title",
+        "input",
+        "textarea",
+        "select-trigger",
+        "native-select-wrapper",
+        "switch",
+        "checkbox",
+        "radio-group",
+        "slider",
+        "input-group",
+        "button"
+      ]
+    }
+  },
+  "src/components/ui/dialog.tsx": {
+    "drop": [
+      "Dialog",
+      "DialogTrigger",
+      "DialogPortal",
+      "DialogOverlay"
+    ],
+    "components": {
+      "Dialog": {
+        "from": "DialogContent",
+        "held": "dialog"
+      }
+    },
+    "whole": [
+      "DialogHeader",
+      "DialogFooter"
+    ]
+  },
+  "src/components/ui/alert-dialog.tsx": {
+    "drop": [
+      "AlertDialog",
+      "AlertDialogTrigger",
+      "AlertDialogPortal",
+      "AlertDialogOverlay"
+    ],
+    "components": {
+      "AlertDialog": {
+        "from": "AlertDialogContent",
+        "held": "dialog"
+      }
+    },
+    "whole": [
+      "AlertDialogHeader",
+      "AlertDialogFooter"
+    ]
+  },
+  "src/components/ui/sheet.tsx": {
+    "drop": [
+      "Sheet",
+      "SheetTrigger",
+      "SheetPortal",
+      "SheetOverlay"
+    ],
+    "components": {
+      "Sheet": {
+        "from": "SheetContent",
+        "held": "dialog"
+      }
+    },
+    "whole": [
+      "SheetHeader",
+      "SheetFooter"
+    ]
+  },
+  "src/components/ui/slider.tsx": {
+    "components": {
+      "Slider": {
+        "from": "Slider",
+        "native": "slider"
+      }
+    }
+  },
+  "src/components/ui/input-otp.tsx": {
+    "drop": [
+      "InputOTPGroup",
+      "InputOTPSlot",
+      "InputOTPSeparator"
+    ],
+    "components": {
+      "InputOTP": {
+        "from": "InputOTP",
+        "native": "otp"
+      }
+    }
+  },
+  "src/components/ui/native-select.tsx": {
+    "drop": [
+      "NativeSelectOption",
+      "NativeSelectOptGroup"
+    ],
+    "components": {
+      "NativeSelect": {
+        "from": "NativeSelect",
+        "native": "native-select"
+      }
+    }
+  },
+  "src/components/ui/drawer.tsx": {
+    "drop": [
+      "Drawer",
+      "DrawerTrigger",
+      "DrawerPortal",
+      "DrawerOverlay",
+      "DrawerSwipeHandle"
+    ],
+    "components": {
+      "Drawer": {
+        "from": "DrawerContent",
+        "held": "dialog",
+        "native": "drawer"
+      }
+    },
+    "whole": [
+      "DrawerHeader",
+      "DrawerFooter"
+    ]
+  },
+  "src/components/ui/breadcrumb.tsx": {
+    "inside": [
+      "BreadcrumbItem",
+      "BreadcrumbLink",
+      "BreadcrumbSeparator",
+      "BreadcrumbEllipsis"
+    ],
+    "$comment": "inside: parts placed inside the module's container (BreadcrumbList, whose text color they inherit, as CSS's do): no base text color of their own."
+  },
+  "src/components/ui/resizable.tsx": {
+    "drop": [
+      "ResizableHandle"
+    ],
+    "components": {
+      "ResizablePanelGroup": {
+        "from": "ResizablePanelGroup",
+        "native": "resizable"
+      },
+      "ResizablePanel": {
+        "from": "ResizablePanel",
+        "native": "resizable-panel"
+      }
+    }
+  },
+  "src/components/ui/combobox.tsx": {
+    "drop": [
+      "ComboboxContent",
+      "ComboboxList",
+      "ComboboxItem",
+      "ComboboxGroup",
+      "ComboboxLabel",
+      "ComboboxCollection",
+      "ComboboxEmpty",
+      "ComboboxSeparator",
+      "ComboboxChips",
+      "ComboboxChip",
+      "ComboboxChipsInput",
+      "ComboboxTrigger",
+      "ComboboxValue",
+      "ComboboxClear"
+    ],
+    "components": {
+      "Combobox": {
+        "from": "ComboboxInput",
+        "native": "combobox",
+        "parts": {
+          "input": "ComboboxInput",
+          "content": "ComboboxContent",
+          "list": "ComboboxList",
+          "item": "ComboboxItem",
+          "label": "ComboboxLabel",
+          "empty": "ComboboxEmpty",
+          "chips": "ComboboxChips",
+          "chip": "ComboboxChip",
+          "chipsInput": "ComboboxChipsInput",
+          "trigger": "ComboboxTrigger",
+          "clear": "ComboboxClear"
+        }
+      }
+    }
+  },
+  "src/components/ui/calendar.tsx": {
+    "drop": [
+      "CalendarDayButton"
+    ],
+    "components": {
+      "Calendar": {
+        "from": "Calendar",
+        "native": "calendar"
+      }
+    }
+  },
+  "src/components/ui/carousel.tsx": {
+    "components": {
+      "Carousel": {
+        "from": "Carousel",
+        "native": "carousel",
+        "dropProps": [
+          "opts",
+          "plugins",
+          "setApi"
+        ]
+      },
+      "CarouselContent": {
+        "from": "CarouselContent",
+        "native": "carousel-content"
+      },
+      "CarouselItem": {
+        "from": "CarouselItem",
+        "native": "carousel-item"
+      },
+      "CarouselPrevious": {
+        "from": "CarouselPrevious",
+        "native": "carousel-previous"
+      },
+      "CarouselNext": {
+        "from": "CarouselNext",
+        "native": "carousel-next"
+      }
+    }
+  },
+  "src/components/ui/chart.tsx": {
+    "drop": [
+      "ChartStyle"
+    ],
+    "components": {
+      "ChartContainer": {
+        "from": "ChartContainer",
+        "native": "chart-container",
+        "dropProps": [
+          "initialDimension",
+          "id"
+        ]
+      },
+      "ChartTooltipContent": {
+        "from": "ChartTooltipContent",
+        "native": "chart-tooltip",
+        "dropProps": [
+          "nameKey",
+          "labelKey",
+          "labelFormatter",
+          "formatter",
+          "labelClassName"
+        ]
+      },
+      "ChartLegendContent": {
+        "from": "ChartLegendContent",
+        "native": "chart-legend",
+        "dropProps": [
+          "nameKey",
+          "payload"
+        ]
+      }
+    }
+  },
+  "src/components/ui/input-group.tsx": {
+    "places": {
+      "owner": "InputGroup",
+      "parts": [
+        "input-group-addon",
+        "input-group-control"
+      ],
+      "ordered": true
+    },
+    "whole": [
+      "InputGroup"
+    ]
+  },
+  "src/components/ui/marker.tsx": {
+    "roles": [
+      "Marker"
+    ]
+  },
+  "src/components/ui/bubble.tsx": {
+    "roles": [
+      "BubbleReactions"
+    ]
+  },
+  "src/components/ui/tabs.tsx": {
+    "siblings": {
+      "owner": "TabsList",
+      "parts": [
+        "TabsTrigger"
+      ]
+    }
+  },
+  "src/components/connection.tsx": {
+    "rewrite": {
+      "ConnectionList": {
+        "drop": [
+          "rows"
+        ],
+        "props": {
+          "isEmpty": "boolean"
+        },
+        "exprs": {
+          "rows.length === 0": "(isEmpty || !children)",
+          "rows.length > 0": "!(isEmpty || !children)"
+        }
+      },
+      "ConnectionListItem": {
+        "props": {
+          "label": "string"
+        },
+        "texts": [
+          "connection-list-item-label"
+        ]
+      }
+    }
+  },
+  "src/components/status-mark.tsx": {
+    "rewrite": {
+      "StatusMark": {
+        "drop": [
+          "open",
+          "wanted",
+          "show",
+          "mark",
+          "useEffect#1",
+          "onPointerEnter",
+          "onPointerLeave"
+        ],
+        "add": {
+          "role": "\"img\"",
+          "aria-busy": "busy"
+        },
+        "classes": {
+          "*:stroke-2": ""
+        }
+      }
+    }
+  },
+  "src/components/ui/sidebar.tsx": {
+    "whole": [
+      "Sidebar"
+    ],
+    "rewrite": {
+      "SidebarProvider": {
+        "props": {
+          "sidebarWidth": "number"
+        },
+        "replace": {
+          "setOpen": "(value: boolean) => { _setOpen(value); setOpenProp?.(value) }",
+          "toggleSidebar": "() => { if (isMobile) { setOpenMobile(!openMobile) } else { setOpen(!open) } }"
+        },
+        "classes": {
+          "min-h-svh": "relative flex-1"
+        }
+      },
+      "Sidebar": {
+        "classes": {
+          "fixed": "absolute",
+          "h-svh": "",
+          "inset-y-0": "top-0 bottom-0",
+          "peer": ""
+        },
+        "drop": [
+          "sheetRef"
+        ]
+      },
+      "SidebarTrigger": {
+        "remove": [
+          "props[\"aria-label\"] === undefined"
+        ],
+        "add": {
+          "aria-label": "props[\"aria-label\"] ?? label"
+        }
+      },
+      "SidebarMenuSkeleton": {
+        "drop": [
+          "width",
+          "style"
+        ],
+        "classes": {
+          "max-w-(--skeleton-width)": "max-w-7/10"
+        }
+      },
+      "SidebarRail": {
+        "classes": {
+          "inset-y-0": "top-0 bottom-0",
+          "after:inset-y-0": "after:top-0 after:bottom-0",
+          "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2": "group-data-[side=left]:group-data-[collapsible=offcanvas]:-right-2",
+          "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2": "group-data-[side=right]:group-data-[collapsible=offcanvas]:-left-2"
+        }
+      }
+    }
+  },
+  "src/components/viewer.tsx": {
+    "numbers": {
+      "min": "f64",
+      "max": "f64"
+    }
+  },
+  "src/components/terminal-viewer.tsx": {
+    "virtual": {
+      "TerminalOutput": [
+        "lines"
+      ]
+    }
+  },
+  "src/components/skeleton-layouts.tsx": {
+    "components": {
+      "ItemSkeleton": {
+        "from": "ItemSkeleton",
+        "dropProps": [
+          "href",
+          "openWith",
+          "actions",
+          "pressable",
+          "selected",
+          "disabled",
+          "label",
+          "onClick",
+          "onOpen"
+        ]
+      }
+    }
+  },
+  "src/components/ui/context-menu.tsx": {
+    "drop": [
+      "ContextMenu",
+      "ContextMenuTrigger",
+      "ContextMenuPortal"
+    ],
+    "components": {
+      "ContextMenu": {
+        "from": "ContextMenuContent",
+        "held": "menu",
+        "context": true
+      }
+    }
+  },
+  "src/components/ui/menubar.tsx": {
+    "drop": [
+      "MenubarMenu",
+      "MenubarPortal"
+    ],
+    "components": {
+      "MenubarMenu": {
+        "from": "MenubarContent"
+      }
+    }
+  },
+  "src/components/ui/toast.tsx": {
+    "drop": [
+      "ToastProvider",
+      "ToastPortal",
+      "ToastViewport",
+      "Toast",
+      "ToastContent",
+      "ToastTitle",
+      "ToastDescription",
+      "ToastAction",
+      "ToastClose",
+      "ToastIcon",
+      "ToastList"
+    ],
+    "components": {
+      "Toaster": {
+        "from": "Toaster",
+        "native": "toast",
+        "dropProps": [
+          "toastManager"
+        ]
+      }
+    }
+  },
+  "src/components/ui/navigation-menu.tsx": {
+    "drop": [
+      "NavigationMenuPositioner"
+    ],
+    "components": {
+      "NavigationMenuContent": {
+        "from": "NavigationMenuContent",
+        "held": "popup",
+        "hoverPress": {
+          "delay": 50,
+          "closeDelay": 50,
+          "shared": "nav-menu"
+        }
+      }
+    }
+  },
+  "src/components/auth-page.tsx": {
+    "partIds": {
+      "AuthPage": {
+        "agent-app-titlebar": "titlebar",
+        "auth-page-aside": "aside",
+        "auth-page-main": "main",
+        "auth-page-top": "top",
+        "auth-page-form": "form",
+        "auth-page-terms": "terms"
+      }
+    }
+  }
+}

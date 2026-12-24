@@ -1,0 +1,23 @@
+{
+  "source": null,
+  "status": "partial",
+  "differences": [
+    "This port-specific control uses the native toolbar and roving focus."
+  ],
+  "storyScenarios": [],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/toolbar.rs",
+    "exports": [
+      "Toolbar"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/ui_primitives.rs"
+    ],
+    "differences": [
+      "Not in agentui: written by hand with the TSX library's API on nsh-base's Toolbar (role toolbar, named, one Tab stop, arrows, Home and End, `disabled` for all items), its items centred 4pt apart. It adds nsh-base's `axis` (horizontal by default).",
+      "crates/agentui/tests/ui_primitives.rs checks the name, role and roving keyboard focus."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "source": "src/components/agent-app/conversation-status.tsx",
+  "status": "partial",
+  "differences": [
+    "Status text and the mark reflect the supplied conversation state."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-app:StatusColumn",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-status-columns.test.tsx: Sidebar StatusColumn reserves equal time space when a row has no time"
+    },
+    {
+      "story": "agent-app:RunningRow",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-status-columns.test.tsx: Sidebar RunningRow uses current-row emphasis and a named busy mark; resolved foreground equality is checked headless and the spinner remains a native busy image"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/conversation_status.rs",
+    "exports": [
+      "ConversationStatusMark",
+      "pressing",
+      "statusLabels"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/shell.rs",
+      "crates/agentui/tests/rows_shell.rs",
+      "crates/agentui/tests/helpers.rs",
+      "gallery/tests/sidebar-stories.test.tsx",
+      "gallery/tests/sidebar-status-columns.test.tsx",
+      "gallery/tests/shell-sidebar-complete.test.tsx"
+    ],
+    "differences": [
+      "`label` is required (agentui's): the TSX library defaulted it to `statusLabels[status]`; `statusLabels` and `pressing` are natives from crates/agentui/src/helpers.rs (`pressing` is `pressingStatuses()`).",
+      "Placed at the end of its row (agentui's `ms-auto`); without a status it is a hidden view, not nothing.",
+      "The gallery exercises it through the Rust sidebar's rows (AgentApp), not on its own."
+    ]
+  }
+}

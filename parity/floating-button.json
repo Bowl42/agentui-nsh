@@ -1,0 +1,39 @@
+{
+  "source": "src/components/floating-button.tsx",
+  "status": "partial",
+  "differences": [
+    "The native button fades with visible. The caller supplies its accessible name and children."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/floating-default.test.tsx: Default floating action fires once on a raised surface (light and dark). Native captures inspected for the shadow-float surface; test API has no shadow introspection."
+    },
+    {
+      "story": "Visible",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-controls.test.tsx: ScrollButtons and Labels jump both ways with translated visible labels; hidden controls leave the accessibility tree after the fade and reject presses."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/floating_button.rs",
+    "exports": [
+      "FloatingButton"
+    ],
+    "face": [
+      "FloatingButton"
+    ],
+    "evidence": [
+      "gallery/tests/scroller-content.test.tsx",
+      "crates/agentui/tests/floating_button.rs"
+    ],
+    "differences": [
+      "Generated from agentui's floating-button: agentui's Button (ghost, sm) rounded, on the page's colour, raised by shadow-float, its hovers and dark colours.",
+      "Visible controls fade and scale on entry. The exit transition finishes before the control becomes hidden from accessibility.",
+      "With visible initially omitted, the control fades and zooms in and still responds to later visibility changes.",
+      "agentui's composition: its content is its children; the TSX face places the TSX library's `icon`, `loading` (a Spinner, and disabled) and `summary` as children and `label` as its name. The TSX library's tooltip of `label` is not agentui's."
+    ]
+  }
+}

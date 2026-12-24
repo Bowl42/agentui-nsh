@@ -1,0 +1,215 @@
+{
+  "source": "src/components/ui/message-scroller.tsx",
+  "status": "partial",
+  "differences": [
+    "The native list recycles keyed rows. Rust tracks scroll intent, holds the end within 24pt, restores anchors and fades the destination highlight."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/message-scroller.test.tsx: ./scroller/App.tsx opens at the end"
+    },
+    {
+      "story": "FollowsPastGesturesTowardTheEnd",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: FollowsPastGesturesTowardTheEnd"
+    },
+    {
+      "story": "FollowsThroughARebuild",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: end jump and same-frame rebuild keep following across growth"
+    },
+    {
+      "story": "FollowsThroughARebuildAfterAJump",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: end jump and same-frame rebuild keep following across growth. Source play follows the end during a rebuild; native List has no DOM observer ordering."
+    },
+    {
+      "story": "ScrollButtons",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-controls.test.tsx: ScrollButtons and Labels jump both ways with translated visible labels; focus styling on the viewport confirms focus return."
+    },
+    {
+      "story": "OnlyTheViewportScrolls",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: restoration yields to user scrolling and only the viewport moves"
+    },
+    {
+      "story": "Summary",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-controls.test.tsx checks the full accessible summary, 16pt label height, 28pt button height and 90% width cap. The paired control test checks visibility and rejects hidden actions."
+    },
+    {
+      "story": "SummaryOnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-controls.test.tsx: SummaryOnAPhone preserves the full accessible summary within a ninety-percent narrow cap. Matches the source 360pt desktop story: jump activation, full accessible/visible source text, single-line summary and 90% containment. Native macOS tested; this does not claim iOS verification."
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-controls.test.tsx: ScrollButtons and Labels jump both ways with translated visible labels"
+    },
+    {
+      "story": "ReducedMotion",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-reduced-motion.test.tsx: ReducedMotion reaches the end immediately after the jump control"
+    },
+    {
+      "story": "RestorePosition",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-restore.test.tsx: restores the visible message and offset after remount"
+    },
+    {
+      "story": "ScrollCost",
+      "status": "test",
+      "evidence": "bench/conversation-perf.test.tsx: conversation performance (200/1000/5000, local and immutable); bench/ records native timings, recycling and monitor samples."
+    },
+    {
+      "story": "KeepsPlace",
+      "status": "test",
+      "evidence": "gallery/tests/message-scroller.test.tsx: ./scroller/App.tsx keeps the reading position through later height changes"
+    },
+    {
+      "story": "KeepsPlaceClamped",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-clamped.test.tsx: KeepsPlaceClamped"
+    },
+    {
+      "story": "KeepsPlaceTallTurns",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: tall unnamed rows preserve the reading anchor through growth prepend and folds"
+    },
+    {
+      "story": "KeepsPlaceTallTurnsUnnamed",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: tall unnamed rows preserve the reading anchor through growth prepend and folds"
+    },
+    {
+      "story": "Windowed",
+      "status": "gap",
+      "evidence": "gallery/tests/scroller-feel.test.tsx covers keyed recycling and viewport stability. The Windowed browser frame and mount assertions have no direct measurement in the native fixture."
+    },
+    {
+      "story": "WindowedStaleBatch",
+      "status": "gap",
+      "evidence": "gallery/tests/scroller-feel.test.tsx covers keyed recycling and viewport stability. The WindowedStaleBatch browser frame and mount assertions have no direct measurement in the native fixture."
+    },
+    {
+      "story": "WindowedBeforeMeasured",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-early-jump.test.tsx: jump before first measurement reaches the requested keyed row and offset; jump issued in ref assignment, variable-height native rows."
+    },
+    {
+      "story": "WindowedFling",
+      "status": "gap",
+      "evidence": "gallery/tests/scroller-feel.test.tsx covers keyed recycling and viewport stability. The WindowedFling browser frame and mount assertions have no direct measurement in the native fixture."
+    },
+    {
+      "story": "WindowedEnteringTogether",
+      "status": "gap",
+      "evidence": "gallery/tests/scroller-feel.test.tsx covers keyed recycling and viewport stability. The WindowedEnteringTogether browser frame and mount assertions have no direct measurement in the native fixture."
+    },
+    {
+      "story": "WindowedSwitch",
+      "status": "test",
+      "evidence": "gallery/tests/message-scroller.test.tsx: ./scroller/App.tsx leaves no stale subscriptions on switch and unmount"
+    },
+    {
+      "story": "WindowedScrolledAway",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: WindowedScrolledAway moves through initially estimated rows without repinning"
+    },
+    {
+      "story": "RestoreThenScroll",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: restoration yields to user scrolling and only the viewport moves"
+    },
+    {
+      "story": "HoldEnd",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: explicit hold end survives growth with autoScroll off and yields to upward input"
+    },
+    {
+      "story": "HoldEndThenScroll",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: explicit hold end survives growth with autoScroll off and yields to upward input"
+    },
+    {
+      "story": "LoadEarlier",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-restore.test.tsx: history loaded by the start callback keeps the former first row in place"
+    },
+    {
+      "story": "Takeover",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-takeover.test.tsx: Takeover"
+    },
+    {
+      "story": "LongToolHeavy",
+      "status": "gap",
+      "evidence": "gallery/tests/scroller-feel.test.tsx covers keyed recycling and viewport stability. The LongToolHeavy browser frame and mount assertions have no direct measurement in the native fixture."
+    },
+    {
+      "story": "ScrollToPart",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-parts.test.tsx: ScrollToPart places an offscreen nested target sixteen points below the viewport"
+    },
+    {
+      "story": "Highlight",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-parts.test.tsx: Highlight"
+    },
+    {
+      "story": "PrependWhileWheeling",
+      "status": "test",
+      "evidence": "gallery/tests/scroller-feel.test.tsx: prepend during a native scroll gesture compensates without moving the reading target. State-triggered insertion passes macOS; headless fails with 400pt excess displacement. Physical momentum remains unverified."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/message_scroller.rs",
+    "exports": [
+      "MessageScroller",
+      "MessageScrollerButton",
+      "MessageScrollerNear",
+      "MessageScrollerPart"
+    ],
+    "face": [
+      "MessageScroller",
+      "MessageScrollerButton",
+      "MessageScrollerNear",
+      "MessageScrollerPart"
+    ],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs",
+      "crates/agentui/tests/conversation_loop.rs",
+      "crates/agentui/tests/markdown.rs",
+      "gallery/tests/message-scroller.test.tsx",
+      "gallery/tests/message-scroller-near.test.tsx",
+      "gallery/tests/message-scroller-near-rust.test.tsx",
+      "gallery/tests/scroller-anchor.test.tsx",
+      "gallery/tests/scroller-clamped.test.tsx",
+      "gallery/tests/scroller-content.test.tsx",
+      "gallery/tests/scroller-controls.test.tsx",
+      "gallery/tests/scroller-early-jump.test.tsx",
+      "gallery/tests/scroller-feel.test.tsx",
+      "gallery/tests/scroller-parts.test.tsx",
+      "gallery/tests/scroller-reduced-motion.test.tsx",
+      "gallery/tests/scroller-restore.test.tsx",
+      "gallery/tests/scroller-takeover.test.tsx",
+      "gallery/tests/turn-stream-scroller.test.tsx",
+      "gallery/tests/minimap-shell.test.tsx",
+      "gallery/tests/minimap-unread.test.tsx",
+      "gallery/tests/conversation-loop-layout.test.tsx",
+      "gallery/tests/markdown-find-fence.test.tsx"
+    ],
+    "differences": [
+      "On nsh's virtualized List (rows near the viewport only, recycled; keys keep a row's cell and size when history comes above), with agentui's decisions on top: the end is held until the reader moves away (a drag or the wheel up, ArrowUp/PageUp/Home, a jump) and held again within 24pt of it; `scrollAnchor` puts a newly sent message at the top with room kept under it for its reply; `scrollToMessage` goes to a message, or a part 16pt below the viewport's start, and `highlight` fades the accent out over motion.mark.",
+      "Rows are keys and a renderer: the TSX face maps agentui's `each`/`keyExtractor`/row function onto them, a row reading its item by key. Its handle is the ref's methods; `measureScrollPosition` answers through the `Measured` event and `scrollToMessage`'s boolean comes from the face's keys, as a Rust method's answer reaches JS as a Promise (nsh-macros-0.8.1 src/lib.rs:1726-1728).",
+      "Parts, jump buttons, near watchers and MessageScrollerLoadEarlier find the scroller around them (Rust rows) or name it by `instance` (TSX rows: a TSX row cannot read a Rust context).",
+      "Rust callers also have `conversation::scroller::message_scroller(handle, ..)`, a function form with a `MessageScrollerHandle` (`is_at_end`, `is_at_start`, `scroll_to_*`), and `message_scroller_button`.",
+      "iOS is not yet verified."
+    ]
+  }
+}

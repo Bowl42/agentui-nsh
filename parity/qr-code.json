@@ -1,0 +1,52 @@
+{
+  "source": "src/components/qr-code.tsx",
+  "status": "ported",
+  "differences": [
+    "The Rust encoder supplies an SVG path of dark module runs on a white plate."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/qr-stories.test.tsx: QrCode Default: generic name and square dimensions never expose the payload"
+    },
+    {
+      "story": "Modules",
+      "status": "test",
+      "evidence": "gallery/tests/qr-pixels.native.js + gallery/tests/qr-pixels.swift: six native encoder matrices and four-module quiet zones match screenshot pixels"
+    },
+    {
+      "story": "Plate",
+      "status": "test",
+      "evidence": "gallery/tests/qr-pixels.native.js + gallery/tests/qr-pixels.swift: every dark module has luminance below 0.2 and every light/quiet module above 0.9 in both appearances"
+    },
+    {
+      "story": "Options",
+      "status": "test",
+      "evidence": "gallery/tests/qr-stories.test.tsx: QrCode Options: localized and explicit labels accompany distinct correction matrices; qr-pixels.swift verifies both correction matrices"
+    },
+    {
+      "story": "WithCopyButton",
+      "status": "test",
+      "evidence": "gallery/tests/qr-stories.test.tsx: QrCode WithCopyButton: copy writes exactly the encoded link and announces success"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/qr_code.rs",
+    "exports": [
+      "QrCode"
+    ],
+    "evidence": [
+      "crates/agentui/tests/viewers.rs",
+      "crates/agentui/src/viewers/qr.rs (matrices equal to uqr's, module for module)",
+      "gallery/tests/qr-stories.test.tsx",
+      "gallery/tests/picker-patterns.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's qr-code: the plate is nsh's svg of agentui's own markup (one path of the dark modules' runs, crisp edges, on a white plate with black ink in both appearances); uqr's encoder is crate::viewers::qr, a Rust port of it.",
+      "agentui's composition: `testID` names the root (plate and caption); the plate is the image named \"QR code\", the app's `label` or `labels.qrCode`. A caption is an element (agentui's ReactNode): TSX callers pass nsh's Text, which takes the caption's look.",
+      "Rust tests check the encoded module matrix. Pixel-level appearance of the SVG plate needs native verification."
+    ]
+  }
+}

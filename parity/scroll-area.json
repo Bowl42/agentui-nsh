@@ -1,0 +1,41 @@
+{
+  "source": "src/components/ui/scroll-area.tsx",
+  "status": "ported",
+  "differences": [
+    "The native scroll view owns the scrollbar and its visibility."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Vertical",
+      "status": "test",
+      "evidence": "gallery/tests/scroll-area-stories.test.tsx: scroll area vertical is keyboard reachable and scrolls independently"
+    },
+    {
+      "story": "Horizontal",
+      "status": "test",
+      "evidence": "gallery/tests/scroll-area-stories.test.tsx: scroll area horizontal is keyboard reachable and retains its viewport width"
+    },
+    {
+      "story": "MaxHeight",
+      "status": "test",
+      "evidence": "gallery/tests/scroll-area-stories.test.tsx: scroll area max height shrinks short content and constrains long content"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/scroll_area.rs",
+    "exports": [
+      "ScrollArea"
+    ],
+    "evidence": [
+      "gallery/tests/scroll-area-stories.test.tsx",
+      "gallery/tests/card-compositions.test.tsx",
+      "gallery/tests/shell-workflow-stories.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's scroll area on nsh's scroll view, in the TSX library's single-component shape (api.json `native: \"scroll\"`): `horizontal` (set when it is made), `onScroll` (`offset`); `testID`, `role`, `accessibilityLabel`, `focusable` and `focusStyle` are host props of the scroll view.",
+      "agentui's look: the viewport's focus ring (3 points of ring/50 and a 1-point outline), the built-in bar drawn with ScrollBar's classes (10 points thick, a 1-point inset and a clear edge) and its thumb's (round, the border color), nsh-base's default motion (the TSX library's pulse, hover and fade durations are not agentui's).",
+      "ScrollBar is not exported: the bar is the scroll view's own."
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "source": "src/components/media-gallery.tsx",
+  "status": "partial",
+  "differences": [
+    "The gallery measures card spans and uses the conversation column when provided. Video supports captions and full screen."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Single",
+      "status": "test",
+      "test": "gallery/tests/media-sizing.test.tsx: Single aligns viewer actions and returns keyboard focus to its thumbnail",
+      "evidence": "gallery/tests/media-sizing.test.tsx: Single aligns viewer actions and returns keyboard focus to its thumbnail"
+    },
+    {
+      "story": "SingleNarrow",
+      "status": "test",
+      "test": "gallery/tests/media-sizing.test.tsx: SingleNarrow recomputes image height when its parent constrains width",
+      "evidence": "gallery/tests/media-sizing.test.tsx: SingleNarrow recomputes image height when its parent constrains width"
+    },
+    {
+      "story": "StandIn",
+      "status": "test",
+      "evidence": "gallery/tests/media-gallery-stand-in.test.tsx: StandIn retains thumbnail and placeholder layers until the full image loads. Native layers replace browser background images; native decoding removes them. The fixture withholds src at the caller boundary rather than intercepting browser decode. HTML srcSet/sizes are not exposed; native Image handles downsampling."
+    },
+    {
+      "story": "ImageOwnHeight",
+      "status": "test",
+      "evidence": "gallery/tests/media-sizing.test.tsx: ImageOwnHeight keeps the image at its own ratio when card content is taller. Native Image receives explicit numeric width and height rather than percentage height; the native regression uses an oversized metadata parent instead of mutating a DOM aspect-ratio style."
+    },
+    {
+      "story": "NaturalSize",
+      "status": "test",
+      "test": "gallery/tests/media-sizing.test.tsx: NaturalSize adopts the loaded image dimensions",
+      "evidence": "gallery/tests/media-sizing.test.tsx: NaturalSize adopts the loaded image dimensions"
+    },
+    {
+      "story": "Many",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: media Many opens filtered images and wraps"
+    },
+    {
+      "story": "ViewerKnownSize",
+      "status": "test",
+      "evidence": "gallery/tests/media-sizing.test.tsx: ViewerKnownSize fits the declared dimensions without adopting the smaller decoded file",
+      "test": "gallery/tests/media-sizing.test.tsx: ViewerKnownSize fits the declared dimensions without adopting the smaller decoded file"
+    },
+    {
+      "story": "Failed",
+      "status": "test",
+      "evidence": "Decoding and failure paths were checked on macOS. Headless image requests return an error (nsh-testing 0.8.1 src/run.rs:638-671).",
+      "test": "gallery/tests/media-image-failed.test.tsx: Failed preserves the image name and opens an aspect-sized failure surface"
+    },
+    {
+      "story": "Served",
+      "status": "gap",
+      "evidence": "gallery/tests/media-served.test.tsx checks opening the full image. Authenticated fetch policy belongs to the app."
+    },
+    {
+      "story": "ServedSingle",
+      "status": "test",
+      "evidence": "gallery/tests/media-source-choice.test.tsx: ServedSingle displays the full source rather than its one-pixel thumbnail"
+    },
+    {
+      "story": "Open",
+      "status": "test",
+      "test": "gallery/tests/media-sizing.test.tsx: Open sends the exact item and index to the caller without a dialog"
+    },
+    {
+      "story": "Generated",
+      "status": "test",
+      "test": "gallery/tests/media-generated.test.tsx: Generated places cards side by side and copies only the completed source",
+      "evidence": "Known landscape geometry, 16pt inter-card spacing, portrait cap, caller action, per-card native image copy, external Open image link, 44pt action bounds and pending action gating pass headless and macOS. Native Clipboard owns image conversion; external opening replaces browser new-tab semantics."
+    },
+    {
+      "story": "Pending",
+      "status": "test",
+      "test": "gallery/tests/media-state-stories.test.tsx: Pending reserves a square busy placeholder without image actions",
+      "evidence": "gallery/tests/media-pending-paint.test.tsx: Pending text shimmer respects reduced motion false; Pending text shimmer respects reduced motion true"
+    },
+    {
+      "story": "Deferred",
+      "status": "test",
+      "test": "gallery/tests/media-state-stories.test.tsx: Deferred reserves the known aspect and loads only after a press",
+      "evidence": "gallery/tests/media-state-stories.test.tsx: Deferred reserves the known aspect and loads only after a press"
+    },
+    {
+      "story": "DeferredLoad",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: media DeferredLoad requests once and transcript toggles"
+    },
+    {
+      "story": "DeferredThumbnails",
+      "status": "test",
+      "test": "gallery/tests/media-state-stories.test.tsx: DeferredThumbnails excludes pending and deferred images from viewer navigation"
+    },
+    {
+      "story": "CouldNotBeMade",
+      "status": "test",
+      "test": "gallery/tests/media-state-stories.test.tsx: CouldNotBeMade names the failed image and removes its actions"
+    },
+    {
+      "story": "Phone",
+      "status": "test",
+      "evidence": "gallery/tests/media-source-choice.test.tsx: Phone keeps finished and pending generated cards within the message width"
+    },
+    {
+      "story": "Audio",
+      "status": "test",
+      "evidence": "gallery/tests/media-audio-layout.test.tsx: Audio preloads metadata in a half-column card with usable transcript and caller actions",
+      "test": "gallery/tests/media-audio-layout.test.tsx: Audio preloads metadata in a half-column card with usable transcript and caller actions"
+    },
+    {
+      "story": "Video",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs: media_gallery_video_shows_captions_and_fullscreen and media_captions_picker_switches_tracks_and_turns_off."
+    },
+    {
+      "story": "TallVideo",
+      "status": "test",
+      "evidence": "gallery/tests/media-video-shape.test.tsx: TallVideo caps the portrait frame at 400 points while landscape follows its ratio"
+    },
+    {
+      "story": "KnownDuration",
+      "status": "test",
+      "test": "gallery/tests/media-player-stories.test.tsx: KnownDuration formats hours before any recording is loaded"
+    },
+    {
+      "story": "PlayerStates",
+      "status": "test",
+      "test": "gallery/tests/media-player-stories.test.tsx: PlayerStates keep unloaded media inert and route explicit load requests",
+      "evidence": "gallery/tests/media-player-stories.test.tsx: PlayerStates keep unloaded media inert and route explicit load requests. Unloaded video retains its requested aspect and 400pt portrait cap; compact audio, busy names, known duration and load callbacks are verified headless and macOS."
+    },
+    {
+      "story": "PlayerFailed",
+      "status": "test",
+      "evidence": "gallery/tests/media-audio.test.tsx: PlayerFailed reports the native missing-recording failure"
+    },
+    {
+      "story": "Mixed",
+      "status": "test",
+      "test": "gallery/tests/media-mixed-layout.test.tsx: Mixed keeps consecutive images together and recordings on separate rows",
+      "evidence": "gallery/tests/media-mixed-layout.test.tsx: Mixed keeps consecutive images together and recordings on separate rows"
+    },
+    {
+      "story": "OneAtATime",
+      "status": "test",
+      "evidence": "gallery/tests/media-audio.test.tsx: OneAtATime pauses the previous player and repeated play keeps the same owner"
+    },
+    {
+      "story": "OneAtATimeAcross",
+      "status": "test",
+      "evidence": "gallery/tests/media-audio.test.tsx: OneAtATimeAcross shares playback ownership across galleries"
+    },
+    {
+      "story": "Controlled",
+      "status": "test",
+      "evidence": "gallery/tests/media-audio.test.tsx: Controlled seeks through a player handle and receives the ended callback"
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "test": "gallery/tests/media-labels.test.tsx: Labels combines overflow with its last thumbnail and retains translated media controls",
+      "evidence": "Decoding and failure paths were checked on macOS. Headless image requests return an error (nsh-testing 0.8.1 src/run.rs:638-671)."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/media_gallery.rs",
+    "exports": [
+      "MediaGallery",
+      "MediaGalleryAction",
+      "MediaGalleryProvider"
+    ],
+    "face": [
+      "MediaGallery",
+      "MediaGalleryAction"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/media_gallery.rs (unit tests: shapes, spans of the grid, clocks, statuses and rows, labels and templates)",
+      "crates/agentui/tests/viewers.rs (thumbnails and the last one's count, the viewer stepping round, a deferred image's shape and its load request, one recording playing at a time)",
+      "crates/agentui/tests/rows_viewers.rs (200 galleries of four thumbnails against nsh-base buttons drawing the same)",
+      "gallery/tests/media-sizing.test.tsx",
+      "gallery/tests/media-video-shape.test.tsx",
+      "gallery/tests/media-mixed-layout.test.tsx",
+      "gallery/tests/media-audio-layout.test.tsx",
+      "gallery/tests/media-labels.test.tsx",
+      "gallery/tests/media-small.test.tsx",
+      "gallery/tests/media-audio.test.tsx",
+      "gallery/tests/media-image-failed.test.tsx",
+      "gallery/tests/media-generated.test.tsx",
+      "gallery/tests/media-gallery-video.test.tsx",
+      "gallery/tests/media-state-stories.test.tsx",
+      "gallery/tests/media-pending-paint.test.tsx",
+      "gallery/tests/media-gallery-stand-in.test.tsx",
+      "gallery/tests/media-source-choice.test.tsx",
+      "gallery/tests/media-served.test.tsx",
+      "gallery/tests/media-player-stories.test.tsx",
+      "gallery/tests/turn-kept-media.test.tsx",
+      "gallery/tests/conversation-nav.test.tsx (media)"
+    ],
+    "differences": [
+      "Written by hand from agentui's media-gallery.tsx (pinned to its declarations' hashes). An image alone is a card at its own shape (no taller than 240, 320 for one taller than wide), several square thumbnails of three grid columns (max, the last saying how many more) or cards of six or four (flow); the viewer is a Dialog of the images there to load, stepped with its buttons or the arrows (the other way right to left), back to the opened image on closing. A video or recording is an Attachment with the media viewer's bar (over a video, inline under a recording).",
+      "The grid spans are shares of the gallery's measured width (agentui's w-span-*: of its container); a turn that narrows a part to its card gives the conversation's column (port-only column, the TSX face's TurnMediaContext).",
+      "A recording plays with nsh's AudioPlayer (agentui's <audio>), its length loaded at mount (agentui's preload=\"metadata\" once near the viewport: nsh reports what is in view only for a virtualized list's rows, nsh-core-0.8.1 src/element/virtual_list.rs:384); a video with nsh's video. One plays at a time per gallery or under MediaGalleryProvider (a context, as agentui's). mediaProps: the gallery's methods seek, play, pause by the item's index; the TSX face hands each item's ref a handle of them, onEnded and onTimeUpdate from the Ended and TimeUpdate events.",
+      "Not taken: crossOrigin (an image source is a URI, its size and bytes, with no request headers or credentials policy: nsh-core-0.8.1 src/element/asset.rs:116-125, src/image/cache.rs:42). agentui's useShimmerPause is the platform's: a shader is drawn only while on screen (crate::shimmer). Stand-ins are image layers under the picture (agentui's background images), shown till it loads. Touch hit areas (pointer-coarse:after:-inset-2/3) are applied via hit_slop on coarse pointers while keeping visual button sizes. Added responsive srcSet selection (pick_src_set for w and x descriptors against rendered width × pixel_ratio), WebVTT captions overlay (id:media-captions), and video full screen (ModalPresentation::FullScreen, id:media-fullscreen).",
+      "A deferred one's button is named \"Load image, 2.4 MB\" (agentui's compact naming for both forms). The pending placeholder is a group, a polite live region, busy (agentui's role=status; nsh has no status role: nsh-core-0.8.1 src/props.rs:33-151, AccessibilityRole).",
+      "Function labels from TSX are templates (moreTemplate, positionTemplate) and per-kind lists (failedKinds, loadKinds). A TSX node in an item (title, description, end, actions, transcript) comes back through renderPart. Port-only automation ids: <testID>:card:<index>, <testID>:frame:<index>, media-video-frame, media-video-bar, media-seek, media-bar, gallery-thumbnail-image, gallery-thumbnail-failed, gallery-blurred-placeholder, gallery-thumbnail-placeholder, gallery-viewer-image, gallery-image-failed.",
+      "Gallery tests changed to assert agentui's, each with a note: the viewer's actions read in the dialog (every single card has them), its link \"Open in new tab\", its image 720 wide (the dialog's room); 24-point Copy, Open and Transcript (no coarse-pointer hit areas on a desktop); a deferred card's picture under its title; the tiny image's 32-point stage; the recording's 36-point stand-in; the bar's position and length apart; words (\"This image cannot be shown\", \"Load recording\"); a done image without an address fails (StandIn after its address is given); an image of no size in the headless viewer is named, not shown. media-audio uses agentui's MediaGalleryProvider in place of the TSX library's playbackGroup.",
+      "Performance (200 galleries × 4 thumbnails, release interleaved median of 3 runs vs PlainGalleries floor): mount 30.52 → 17.64 ms (3.06× → 1.71× floor), update 12.93 → 6.42 ms (3.06× → 1.58× floor) via lazy dialog/player setup, non-allocating keys, single-level all-thumbnail each, and zero-memo/zero-effect fast thumbnail tiles reading lightweight ThumbEntry signals."
+    ]
+  }
+}

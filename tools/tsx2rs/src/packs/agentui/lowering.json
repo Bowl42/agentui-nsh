@@ -1,0 +1,444 @@
+{
+  "$comment": "agentui's own utilities (@utility in its index.css) and elements, as the back end lowers them. A null utility has no effect natively: font-heading is the sans family, nsh's default; text-balance and text-pretty are line breaking nsh does not offer. pb-safe-or-N: agentui's max(N, the home indicator's inset), read from nsh's safe area. max-w-span-N: agentui's 12-column span, (100% + the gutter) * N/12 - the gutter; nsh's lengths take no calc(), so N/12 of the width (the gutter's share, 4pt for 9, left out). animate-wait-in: crate::style::wait_in, a style function made once per element (its fade after agentui's wait, a native opacity transition).",
+  "utilities": {
+    "font-heading": null,
+    "text-balance": null,
+    "text-pretty": null,
+    "shadow-raised": {
+      "method": "shadow",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::shadow::RAISED.layers()"
+        }
+      ]
+    },
+    "shadow-float": {
+      "method": "shadow",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::shadow::FLOAT.layers()"
+        }
+      ]
+    },
+    "shadow-dialog": {
+      "method": "shadow",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::shadow::DIALOG.layers()"
+        }
+      ]
+    },
+    "shadow-rule": {
+      "method": "shadow",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::style::shadow_rule()"
+        }
+      ]
+    },
+    "inset-ring": {
+      "method": "inset_ring",
+      "args": [
+        {
+          "k": "const",
+          "rust": "px(1.0)"
+        }
+      ]
+    },
+    "inset-ring-border": {
+      "method": "inset_ring_color",
+      "args": [
+        {
+          "k": "color",
+          "token": "border"
+        }
+      ]
+    },
+    "pb-safe-or-4": {
+      "method": "pb",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::style::pb_safe_or(16.0)"
+        }
+      ]
+    },
+    "top-[calc(var(--dialog-safe-top)+--spacing(2))]": {
+      "method": "top",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::style::safe_top_plus(8.0)"
+        }
+      ]
+    },
+    "motion-fade": {
+      "method": "duration",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::motion::FADE"
+        }
+      ],
+      "then": {
+        "method": "ease_bezier",
+        "args": [
+          {
+            "k": "const",
+            "rust": "crate::theme::ease::UI[0], crate::theme::ease::UI[1], crate::theme::ease::UI[2], crate::theme::ease::UI[3]"
+          }
+        ]
+      }
+    },
+    "motion-hover": {
+      "method": "duration",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::motion::HOVER"
+        }
+      ],
+      "then": {
+        "method": "ease_bezier",
+        "args": [
+          {
+            "k": "const",
+            "rust": "crate::theme::ease::UI[0], crate::theme::ease::UI[1], crate::theme::ease::UI[2], crate::theme::ease::UI[3]"
+          }
+        ]
+      }
+    },
+    "motion-size": {
+      "method": "duration",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::motion::SIZE"
+        }
+      ],
+      "then": {
+        "method": "ease_bezier",
+        "args": [
+          {
+            "k": "const",
+            "rust": "crate::theme::ease::UI[0], crate::theme::ease::UI[1], crate::theme::ease::UI[2], crate::theme::ease::UI[3]"
+          }
+        ]
+      }
+    },
+    "duration-(--motion-hover)": {
+      "method": "duration",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::motion::HOVER"
+        }
+      ]
+    },
+    "duration-(--motion-fade)": {
+      "method": "duration",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::theme::motion::FADE"
+        }
+      ]
+    },
+    "rounded-composer": {
+      "method": "rounded",
+      "args": [
+        {
+          "k": "number",
+          "token": "radius-composer"
+        }
+      ]
+    },
+    "pb-safe-or-8": {
+      "method": "pb",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::style::pb_safe_or(32.0)"
+        }
+      ]
+    },
+    "font-mono": {
+      "method": "font_family",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::ui::text::mono_family()"
+        }
+      ]
+    },
+    "object-cover": {
+      "method": "object_fit",
+      "args": [
+        {
+          "k": "const",
+          "rust": "ResizeMode::Cover"
+        }
+      ]
+    },
+    "object-contain": {
+      "method": "object_fit",
+      "args": [
+        {
+          "k": "const",
+          "rust": "ResizeMode::Contain"
+        }
+      ]
+    },
+    "object-fill": {
+      "method": "object_fit",
+      "args": [
+        {
+          "k": "const",
+          "rust": "ResizeMode::Stretch"
+        }
+      ]
+    },
+    "object-none": {
+      "method": "object_fit",
+      "args": [
+        {
+          "k": "const",
+          "rust": "ResizeMode::Center"
+        }
+      ]
+    },
+    "object-scale-down": {
+      "method": "object_fit",
+      "args": [
+        {
+          "k": "const",
+          "rust": "ResizeMode::ScaleDown"
+        }
+      ]
+    },
+    "max-w-span-9": {
+      "method": "max_w",
+      "args": [
+        {
+          "k": "const",
+          "rust": "relative(0.75)"
+        }
+      ]
+    },
+    "animate-wait-in": {
+      "method": "style_with",
+      "args": [
+        {
+          "k": "const",
+          "rust": "crate::style::wait_in()"
+        }
+      ]
+    }
+  },
+  "elements": {
+    "@hugeicons/react#HugeiconsIcon": {
+      "rust": "icon()",
+      "iconAttr": "icon",
+      "consumes": [
+        "strokeWidth"
+      ],
+      "children": false,
+      "text": false,
+      "uses": [
+        "super::icon::icon"
+      ]
+    },
+    "@base-ui/react/menubar#Menubar": {
+      "rust": "nsh_base::toolbar()",
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      }
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.Root": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Navigation)"
+      ],
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "optional_label",
+          "show": "$",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      }
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.List": {
+      "rust": "nsh_base::toolbar()",
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      }
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.Item": {
+      "rust": "view()"
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.Content": {
+      "rust": "view()"
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.Icon": {
+      "rust": "view()"
+    },
+    "@base-ui/react/navigation-menu#NavigationMenu.Link": {
+      "rust": "nsh_base::link()",
+      "textRuns": true,
+      "forward": {
+        "href": {
+          "name": "href",
+          "rust": "Option<SharedString>",
+          "method": "href",
+          "doc": "Where it goes."
+        },
+        "active": {
+          "name": "active",
+          "rust": "bool",
+          "method": "current",
+          "doc": "The page the reader is on (base-ui's `active`, `aria-current`)."
+        },
+        "onClick": {
+          "name": "onPress",
+          "event": "Press",
+          "method": "on_press",
+          "before": "crate::shell::navigation_menu::close_active()",
+          "doc": "It was pressed (`onClick`)."
+        },
+        "openWith": {
+          "name": "openWith",
+          "rust": "LinkOpenWith",
+          "default": "default",
+          "method": "open_with",
+          "doc": "Who opens the link (`system` by default, or `app` when the app handles presses)."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No presses, shown disabled."
+        }
+      }
+    },
+    "#host#aside": {
+      "rust": "view()"
+    },
+    "#host#code": {
+      "$comment": "HTML's inline code: a text (its content inline, its classes' `font-mono` and `truncate` its own), as the inline runs of emit.ts inlineRun are.",
+      "rust": "text(\"\")",
+      "calls": [
+        ".flex_shrink(1.0)"
+      ]
+    },
+    "#host#nsh-title-bar": {
+      "rust": "nsh_base::title_bar()"
+    }
+  },
+  "slotClasses": {
+    "$comment": "Classes an element of a slot writes where CSS's grid is implicit and nsh 0.8's (taffy's) sizes it otherwise; each token stands for the ones given, under the same variants. alert-dialog-content uses flex-col (matching DialogContent) so nsh's scroll view lays out overflowing content at full height and pins its sticky footer rather than clamping grid rows to max-h. alert-dialog-header with media on a desktop: the title's col-start-2 makes CSS's second column, and the media's row-span-2 crosses the 1fr row. nsh sizes the implicit auto column wider than the media (the title 13pt right) and gives the first row less than the title, so the columns are written (auto 1fr: the media's width, then the text) and the rows sized by their content (in a content-sized grid CSS's 1fr row is its content). skeleton gates animate-pulse on motion-safe so reduced-motion stops pulsing. bubble-reactions replaces top-0 -translate-y-3/4 and bottom-0 translate-y-3/4 with -top-4.5 / -bottom-4.5 (18pt = 3/4 of min-h-6) so layout overflow and hit testing include the pill (nsh's update_overflow ignores transforms).",
+    "alert-dialog-content": {
+      "grid": "flex flex-col"
+    },
+    "alert-dialog-header": {
+      "sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]": "sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto] sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-cols-[auto_1fr]"
+    },
+    "skeleton": {
+      "animate-pulse": "motion-safe:animate-pulse"
+    },
+    "bubble-reactions": {
+      "top-0": "",
+      "-translate-y-3/4": "-top-4.5",
+      "bottom-0": "",
+      "translate-y-3/4": "-bottom-4.5"
+    }
+  },
+  "stateVariants": {},
+  "hooks": {
+    "$comment": "agentui's hooks the back end evaluates at compile time: each bound name's Rust value, null when nothing may read it but a ref. usePhoneSheet: the popup as a sheet on a phone, which the first version (macOS) does not generate: false (rules.md, section 10). useOverflow: whether the popup scrolls, for its tab stop: nsh's scroll view is reachable by itself. useVisualViewport: the window's part the on-screen keyboard leaves in sight, which nsh's dialog layer keeps its content in itself: nothing reads it. useShimmerPause: agentui pauses a shimmer out of view; nsh's shimmer is not lowered and nsh pauses what is off screen itself: nothing (rules.md, section 1, Hooks). `$value`: a hook bound to one name, whatever it is called: useIsMobile is narrower than 640px, a phone's layout (nsh's idiom), useTouchFirst a finger's screen (not the desktop idiom). useMedia (agent-app's `window.matchMedia`): by its query, `(pointer: coarse)` a finger's screen (not the desktop idiom, as useTouchFirst), the foldable's `horizontal-viewport-segments: 2` (BOOK) and `vertical-viewport-segments: 2` (TABLETOP) false: nsh 0.8 has no display-feature (fold, hinge) API, and the verified platforms (macOS) have none. useSegments (the screens' edges of a foldable, from `window.viewport.segments`): None for the same reason (`$type`: its Rust type).",
+    "usePhoneSheet": {
+      "sheet": "false"
+    },
+    "useOverflow": {
+      "watch": null,
+      "overflows": "false"
+    },
+    "useVisualViewport": {
+      "viewport": null
+    },
+    "useShimmerPause": {},
+    "useIsMobile": {
+      "$value": "matches!(idiom(), Idiom::Phone)"
+    },
+    "useTouchFirst": {
+      "$value": "!matches!(idiom(), Idiom::Desktop)"
+    },
+    "useMedia": {
+      "$value": {
+        "COARSE": "!matches!(idiom(), Idiom::Desktop)",
+        "BOOK": "false",
+        "TABLETOP": "false"
+      }
+    },
+    "useSegments": {
+      "$value": "None",
+      "$type": "Option<Segments>"
+    }
+  },
+  "groupReads": {
+    "$comment": "Group variants whose data the platform sets (base-ui's Drawer Popup's data-swipe-direction, and agentui's data-swipe-axis made from it): a condition read from the crate's context, made once where the part is (prelude).",
+    "group-data-[swipe-axis=y]/drawer-popup": {
+      "prelude": "let drawer = crate::popup::DrawerPlace::current();",
+      "cond": "drawer.is_some_and(|d| d.vertical())"
+    },
+    "group-data-[swipe-axis=x]/drawer-popup": {
+      "prelude": "let drawer = crate::popup::DrawerPlace::current();",
+      "cond": "drawer.is_some_and(|d| !d.vertical())"
+    },
+    "group-data-[swipe-direction=down]/drawer-popup": {
+      "prelude": "let drawer = crate::popup::DrawerPlace::current();",
+      "cond": "drawer.is_some_and(|d| d.at(Placement::Bottom))"
+    },
+    "group-data-[swipe-direction=up]/drawer-popup": {
+      "prelude": "let drawer = crate::popup::DrawerPlace::current();",
+      "cond": "drawer.is_some_and(|d| d.at(Placement::Top))"
+    },
+    "group-data-[swipe-direction=left]/drawer-popup": {
+      "prelude": "let drawer = crate::popup::DrawerPlace::current();",
+      "cond": "drawer.is_some_and(|d| d.at(Placement::Left))"
+    },
+    "group-data-[swipe-direction=right]/drawer-popup": {
+      "prelude": "let drawer = crate::popup::DrawerPlace::current();",
+      "cond": "drawer.is_some_and(|d| d.at(Placement::Right))"
+    },
+    "motion-reduce": {
+      "prelude": "",
+      "cond": "reduce_motion()"
+    },
+    "motion-safe": {
+      "prelude": "",
+      "cond": "!reduce_motion()"
+    }
+  }
+}

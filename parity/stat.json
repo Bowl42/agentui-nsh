@@ -1,0 +1,35 @@
+{
+  "source": "src/components/stat.tsx",
+  "status": "partial",
+  "differences": [
+    "Stat and Fact parts use native layout and text styling."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/stat.stories.tsx",
+    "acceptedGaps": {
+      "Default": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work.",
+      "Narrow": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work."
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/stat.rs",
+    "exports": [
+      "StatGrid",
+      "Stat",
+      "StatLabel",
+      "StatValue",
+      "StatDetail",
+      "FactList",
+      "Fact"
+    ],
+    "evidence": [
+      "crates/agentui/tests/leaves.rs"
+    ],
+    "differences": [
+      "Generated from agentui's stat: its parts' look; `dl`/`dt`/`dd` are views.",
+      "Fact's `label` is a slot (an element), as agentui's ReactNode.",
+      "gallery/pages/stat.tsx imports the native exports through agentui-nsh. crates/agentui/tests/leaves.rs exercises the parts."
+    ]
+  }
+}

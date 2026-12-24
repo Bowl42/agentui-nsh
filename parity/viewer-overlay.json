@@ -1,0 +1,115 @@
+{
+  "source": "src/components/viewer-overlay.tsx",
+  "status": "partial",
+  "differences": [
+    "The overlay uses a full-window dialog with a thumbnail strip and keyboard navigation."
+  ],
+  "storyReview": {
+    "source": "src/stories/viewer-overlay.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-layout.test.tsx: ViewerOverlay Default: full-window shared frame strip selection composer and focus return"
+      },
+      "Keys": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-overlay-stories.test.tsx: ViewerOverlay Keys: stage arrows stop at bounds and composer arrows preserve selection"
+      },
+      "PreviousNext": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-controls.test.tsx: ViewerOverlay PreviousNext: floating controls select siblings and disable at each boundary"
+      },
+      "NotReady": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-controls.test.tsx: ViewerOverlay NotReady: four ordered placeholders preserve loading state and selection"
+      },
+      "OpenInPanel": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-overlay-stories.test.tsx: ViewerOverlay OpenInPanel: receives current selection and closes the overlay"
+      },
+      "NoToolbar": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-controls.test.tsx: ViewerOverlay NoToolbar: fallback name and Close share the top row without composer"
+      },
+      "OverTitlebar": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-layout.test.tsx: ViewerOverlay OverTitlebar: title clears window controls and strip begins below the row"
+      },
+      "InASystemRow": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-layout.test.tsx: ViewerOverlay InASystemRow: native host offsets reserve the status area"
+      },
+      "InASystemRowOwnRow": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-layout.test.tsx: ViewerOverlay InASystemRowOwnRow: native host offsets reserve the status area"
+      },
+      "Phone": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-phone.test.tsx: ViewerOverlay Phone: full-window bounds and safe dock retain sibling navigation"
+      },
+      "PhoneMark": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-islands.test.tsx: ViewerOverlay PhoneMark: marking and remaining tools form two whole islands"
+      },
+      "FactsInRow": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-layout.test.tsx: ViewerOverlay FactsInRow: title facts share one header and download lives in the dock"
+      },
+      "ZoomMenu": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-media.test.tsx: ViewerOverlay ZoomMenu: Fit is selected initially and 200 percent updates the image toolbar"
+      },
+      "MarkInDock": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-media.test.tsx: ViewerOverlay MarkInDock: mark tools clear and send stay in the centered island"
+      },
+      "NextOverMarking": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-media.test.tsx: ViewerOverlay NextOverMarking: sibling navigation stays above marking and disables at the end"
+      },
+      "ArrowsOnHover": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-media.test.tsx: ViewerOverlay ArrowsOnHover: mouse exit hides siblings and keyboard focus reveals them"
+      },
+      "Versions": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-media.test.tsx: ViewerOverlay Versions: title-row menu replaces the radio strip and selects Original"
+      },
+      "TitleRowAndDock": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-islands.test.tsx: ViewerOverlay TitleRowAndDock: marking and remaining tools form two whole islands"
+      },
+      "PhoneShellBar": {
+        "status": "covered",
+        "test": "gallery/tests/overlay-shell-bar.test.tsx: ViewerOverlay PhoneShellBar: dock clears changing shell and safe-area bounds in light/dark"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/viewer_overlay.rs",
+    "exports": [
+      "ViewerOverlay"
+    ],
+    "face": [
+      "ViewerOverlay"
+    ],
+    "evidence": [
+      "crates/agentui/tests/viewers.rs",
+      "gallery/tests/viewer-overlay-stories.test.tsx",
+      "gallery/tests/overlay-media.test.tsx",
+      "gallery/tests/overlay-islands.test.tsx",
+      "gallery/tests/overlay-layout.test.tsx",
+      "gallery/tests/overlay-phone.test.tsx",
+      "gallery/tests/overlay-controls.test.tsx",
+      "gallery/tests/overlay-shell-bar.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's viewer-overlay.tsx (pinned to its source hash): a dialog to the window's edges on the crate's popup layer. Whether the viewer took the overlay's tools into its titlebar is the tools' node being placed through ViewerFrameEnd, not a query after a frame; the current item is revealed in the strip (nsh's reveal), not scrolled with scrollIntoView.",
+      "agentui's API: label, items (label, thumbnail, loading), value, onValueChange, onOpenInPanel (a flag the face sets), dock, labels. The titlebar's CSS variables (--agent-app-titlebar*) are ViewerOverlaySystemRow (systemRow) and the dock's foot bottomInset (agentui's max(12, the home indicator's inset)). The TSX face keeps the TSX library's props (items named, selected, onSelect, composer, onOpenInPanel(id) closing it) and names the dialog by the shown item.",
+      "← → are bound while it is shown and the focus is not in a text input; a focused control that uses them keeps them (agentui's ownArrows).",
+      "Tests follow agentui's stories, each with a note: the zoom is pressed by its name (Zoom N%), the sides are agentui's Next image / Previous image, the dock agentui's viewer-dock (a port-only id of the frame's docked row) with its islands viewer-edits-group and viewer-dock-tools, the title row viewer-toolbar, the facts the text after the name. ArrowsOnHover: agentui's stage group holds the viewer with its title row, so over Close the sides still show; off the stage, over the strip, they hide. NextOverMarking's end presses the disabled Next by name and is refused as disabled, so the image is not marked (a press at a point covered by another view fails as covered: nsh-testing-0.8.1 src/agent.rs:2258-2262)."
+    ]
+  }
+}

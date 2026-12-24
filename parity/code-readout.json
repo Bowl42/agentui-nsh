@@ -1,0 +1,29 @@
+{
+  "source": "src/components/code-readout.tsx",
+  "status": "partial",
+  "differences": [
+    "Groups use separate text runs with a 12pt gap."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/code-readout.stories.tsx",
+    "acceptedGaps": {
+      "Default": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work.",
+      "Groups": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work.",
+      "Separated": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work."
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/code_readout.rs",
+    "exports": [
+      "CodeReadout"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs"
+    ],
+    "differences": [
+      "The groups are texts in a row 12 points apart (agentui's spans with a margin)."
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source": "src/components/ui/accordion.tsx",
+  "status": "partial",
+  "differences": [
+    "Accordion items supply the trigger and content. Native reveal animates panel height."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/accordion.test.tsx: accordion Tab Enter and Space switch a single expanded panel"
+    },
+    {
+      "story": "Multiple",
+      "status": "test",
+      "evidence": "gallery/tests/accordion.test.tsx: accordion multiple keeps both panels expanded"
+    },
+    {
+      "story": "WithBorders",
+      "status": "test",
+      "evidence": "gallery/tests/accordion-borders.test.tsx: bordered accordion keeps separated frames and expands with keyboard"
+    },
+    {
+      "story": "InCard",
+      "status": "test",
+      "evidence": "gallery/tests/accordion.test.tsx: accordion card starts open and disabled header stays closed; Checks initially expanded Plans and visible View plans action."
+    },
+    {
+      "story": "WithDisabled",
+      "status": "test",
+      "evidence": "gallery/tests/accordion.test.tsx: accordion card starts open and disabled header stays closed; Checks disabled header cannot be enabled and remains collapsed."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/accordion.rs",
+    "exports": [
+      "Accordion",
+      "AccordionItem",
+      "AccordionTrigger",
+      "AccordionContent"
+    ],
+    "evidence": [
+      "gallery/tests/accordion.test.tsx",
+      "gallery/tests/accordion-borders.test.tsx",
+      "gallery/tests/marker-stories.test.tsx",
+      "gallery/tests/primitive-edges.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's accordion parts on nsh-base's Accordion, AccordionItem, AccordionHeader, AccordionTrigger and AccordionPanel (reveal on): `value`/`defaultValue` (lists), `multiple`, `disabled`, `onValueChange`.",
+      "agentui's look: `not-last:border-b` through crate::siblings (each item's place among its Accordion's), the trigger's chevron one icon whose name follows its item's open state (agentui's two icons toggled by `group-aria-expanded`), the trigger's `**:data-[slot=accordion-trigger-icon]` classes on that icon.",
+      "agentui's idiom in the fixtures: the item's border and the trigger's and content's padding are classes (`class` on the trigger and the content reach agentui's inner elements); the TSX library's `bordered` and `last` props are not taken. The bordered test asserts the trigger at the item's border (agentui's padding is inside it), where the TSX library inset it by 13 points.",
+      "Native reveal animates the panel. Direct text paragraphs have a 16pt gap and nested ButtonLink uses an underline with a 3pt offset and hover ink. Opaque subtrees own their link and paragraph styling (nsh-core 0.8.1 src/element/builder.rs:3107-3146,3179-3199)."
+    ]
+  }
+}

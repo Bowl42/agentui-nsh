@@ -1,0 +1,23 @@
+{
+  "name": "agentui-nsh-bench",
+  "id": "com.example.agentui-nsh.bench",
+  "version": "0.0.0",
+  "build": 1,
+  "entry": "conversation-perf.tsx",
+  "theme": "../gallery/theme.json",
+  "dependencies": {
+    "agentui-nsh": {
+      "path": ".."
+    }
+  },
+  "resolve": {
+    "alias": {
+      "agentui-nsh/ui": "../gallery/ui.ts",
+      "agentui-nsh": "../gallery/components.ts"
+    }
+  },
+  "capabilities": {
+    "windows": true,
+    "application": true
+  }
+}

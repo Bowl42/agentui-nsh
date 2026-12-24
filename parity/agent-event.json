@@ -1,0 +1,84 @@
+{
+  "source": "src/components/agent-event.tsx",
+  "status": "partial",
+  "differences": [
+    "The native disclosure accepts text and rich slots. A phone hides the source word to preserve space for the title and timestamp."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Monitor",
+      "status": "test",
+      "test": "gallery/tests/event-divider.test.tsx: Monitor centers icon source and time in its passive rounded pill"
+    },
+    {
+      "story": "MonitorPhone",
+      "status": "test",
+      "test": "gallery/tests/event-divider-phone.test.tsx: MonitorPhone keeps its source accessible in a centered 36pt pill"
+    },
+    {
+      "story": "LongLine",
+      "status": "test",
+      "test": "gallery/tests/event-divider.test.tsx: LongLine keeps one title line and the timestamp inside its column and shows the full hover hint"
+    },
+    {
+      "story": "TaskReport",
+      "status": "test",
+      "test": "gallery/tests/agent-event.test.tsx: TaskReport opens its table with cost metadata below the trigger"
+    },
+    {
+      "story": "TaskFailed",
+      "status": "test",
+      "test": "gallery/tests/agent-event.test.tsx: TaskFailed keeps failure ink neutral and its report actionable"
+    },
+    {
+      "story": "TaskStopped",
+      "status": "test",
+      "test": "gallery/tests/agent-event.test.tsx: TaskStopped keeps cost on its passive event line"
+    },
+    {
+      "story": "WakeUp",
+      "status": "test",
+      "test": "gallery/tests/agent-event.test.tsx: WakeUp names the source and supplied event title"
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "test": "gallery/tests/agent-event.test.tsx: Labels replace the event source and failure words"
+    },
+    {
+      "story": "InATurn",
+      "status": "test",
+      "test": "gallery/tests/event-turn-stories.test.tsx: InATurn keeps adjacent events close and separates subsequent prose"
+    },
+    {
+      "story": "InADoneTurn",
+      "status": "test",
+      "test": "gallery/tests/event-turn-stories.test.tsx: InADoneTurn keeps only the trailing event above the answer and opens its report"
+    },
+    {
+      "story": "BetweenTurns",
+      "status": "test",
+      "test": "gallery/tests/agent-event.test.tsx: BetweenTurns retains one standalone wake event between answers"
+    },
+    {
+      "story": "InATurnLabels",
+      "status": "test",
+      "test": "gallery/tests/event-turn-stories.test.tsx: InATurnLabels merges turn defaults with the individual event override"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_event.rs",
+    "exports": [
+      "AgentEvent"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs",
+      "crates/agentui/tests/conversation_find.rs"
+    ],
+    "differences": [
+      "Source, title, time, meta and icon accept slots. The adapter supplies string details as detailsText. Rich children can supply their searchable text separately. A matching findId and UTF-16 range reveal the closed details without mounting them twice. foldKey stores the disclosure choice."
+    ]
+  }
+}

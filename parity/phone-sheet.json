@@ -1,0 +1,25 @@
+{
+  "source": "src/lib/phone-sheet.tsx",
+  "status": "partial",
+  "differences": [
+    "PhoneSheet uses Drawer and maps detents to snap points. Popups own their phone presentation. The Drawer stays modal even with a clear scrim (phone_sheet.rs:36-37, drawer.rs:130-134, nsh-base 0.8.1 src/sheet.rs:202-207)."
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/phone_sheet.rs",
+    "exports": [
+      "PhoneSheet"
+    ],
+    "face": [],
+    "evidence": [
+      "gallery/tests/overlays.test.tsx",
+      "crates/agentui/tests/shell.rs",
+      "crates/agentui/tests/ui_primitives.rs"
+    ],
+    "differences": [
+      "Over the crate's Drawer with agentui's API (`trigger`, `open`/`defaultOpen`, `size`, `swipeDirection`, `snapPoints`, `showSwipeHandle`, `modal`, `class`; events OpenChange and Open), not the TSX library's Sheet props: no `side` (a swipe direction instead), `description`, `footer`, `closeOn*`, `detent`/`defaultDetent`/`onDetentChange`, `contentSpacing`, `topInset` or `labels`; `initialFocus` is focusing a ref from `onOpen`.",
+      "`title` is optional and only names the dialog (a hidden part); it draws no heading. `detents` become snap points (`medium` 0.5 and `large` 0.9 of the screen, numbers as given); `snapPoints` wins when given.",
+      "Popup components own their sheet presentation through crate::popup. The standalone usePhoneSheet hook remains a web API."
+    ]
+  }
+}

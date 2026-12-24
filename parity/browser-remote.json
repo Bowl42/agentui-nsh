@@ -1,0 +1,118 @@
+{
+  "source": "src/components/browser-remote.tsx",
+  "status": "partial",
+  "differences": [
+    "The caller supplies the remote surface and consumes input events. Rust converts coordinates and handles keyboard, selection, dialogs and copy replies."
+  ],
+  "storyReview": {
+    "source": "src/stories/browser-remote.stories.tsx",
+    "stories": {
+      "Frames": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx checks decoded picture geometry, native display scale, one immediate size report and coalesced resize events."
+      },
+      "Pending": {
+        "test": "gallery/tests/browser-remote.test.tsx: BrowserRemote Pending and Frames: waiting status gives way to the caller surface"
+      },
+      "Pointer": {
+        "status": "gap",
+        "missing": "The coordinate mapping is tested. The full native pointer-down, wheel and release sequence needs a native check."
+      },
+      "TouchKeyboard": {
+        "status": "gap",
+        "missing": "Touch forwarding is covered. Verify the software keyboard can hide while hardware input and IME focus continue."
+      },
+      "Keys": {
+        "status": "gap",
+        "missing": "Verify raw key forwarding while the editable composition surface owns focus on macOS (nsh-platform-macos 0.8.1 src/keyboard.rs:14-32)."
+      },
+      "Composition": {
+        "status": "covered",
+        "test": "gallery/tests/remote-composition.native.js: BrowserRemote Composition: native candidate commit and paste; gallery/tests/remote-input.test.tsx: BrowserRemote Composition: native marked text and cancellation arrive at the remote caret"
+      },
+      "Select": {
+        "status": "covered",
+        "test": "gallery/tests/browser-remote.test.tsx: BrowserRemote Select and SelectCancel: choose or cancel without page input"
+      },
+      "SelectCancel": {
+        "test": "gallery/tests/browser-remote.test.tsx: BrowserRemote Select and SelectCancel: choose or cancel without page input"
+      },
+      "Prompt": {
+        "test": "gallery/tests/browser-remote.test.tsx: BrowserRemote Prompt and BeforeUnload: answers stay out of pointer events"
+      },
+      "BeforeUnload": {
+        "test": "gallery/tests/browser-remote.test.tsx: BrowserRemote Prompt and BeforeUnload: answers stay out of pointer events"
+      },
+      "DarkScheme": {
+        "status": "covered",
+        "test": "gallery/tests/browser-diagnostics.test.tsx: BrowserRemote DarkScheme: caller remote page receives both preference changes"
+      },
+      "Canvas": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx: BrowserRemote Canvas: caller surface scales and pointer coordinates use source viewport"
+      },
+      "CanvasToPicture": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx: BrowserRemote CanvasToPicture: decoded handoff never restores the connecting state"
+      },
+      "PictureToCanvas": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx: BrowserRemote PictureToCanvas: ready caller surface immediately replaces decoded picture"
+      },
+      "Video": {
+        "status": "covered",
+        "test": "gallery/tests/remote-video.native.js: real decoder readiness, playback, aspect ratio and viewport pointer coordinates"
+      },
+      "PictureToVideo": {
+        "status": "covered",
+        "test": "gallery/tests/remote-video.native.js: pending video keeps decoded picture until caller releases its first frame"
+      },
+      "CopyFormats": {
+        "status": "gap",
+        "missing": "gallery/tests/remote-stories.test.tsx covers deferred replies, stale requests and image cut through both wrappers. Images replace text and HTML in a separate write (nsh-core 0.8.1 src/element/task.rs:403-408). The gallery observes text clearing, with image bytes outside its clipboard readback (nsh-testing 0.8.1 src/screen.rs:930-932)."
+      },
+      "Cut": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx: BrowserRemote Cut: action reaches caller once and cut keys stay out of page inputs"
+      },
+      "CopyNothing": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx: BrowserRemote CopyNothing: empty selection leaves the existing clipboard untouched"
+      },
+      "CopyFallback": {
+        "status": "covered",
+        "test": "gallery/tests/remote-stories.test.tsx: BrowserRemote CopyFallback: refused rich writes fall back to plain text exactly once"
+      },
+      "PasteFormats": {
+        "status": "covered",
+        "test": "gallery/tests/remote-input.test.tsx: BrowserRemote PasteFormats: text HTML files and empty pastes preserve caller data"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/browser_remote.rs",
+    "exports": [
+      "BrowserRemotePage"
+    ],
+    "face": [
+      "BrowserRemotePage"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/browser_remote.rs (unit tests: page points and letterbox space, typed text, cursors, keystrokes, labels)",
+      "crates/agentui/tests/viewers.rs (connecting, its room said, a picture frame, a press in the page's pixels, a confirm answered and no stray pointer from it)",
+      "gallery/tests/browser-remote.test.tsx (4/4: the TSX library's known 'answers stay out of pointer events' failure passes)",
+      "gallery/tests/remote-stories.test.tsx",
+      "gallery/tests/remote-input.test.tsx",
+      "gallery/tests/remote-touch.test.tsx",
+      "gallery/tests/browser-diagnostics.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's browser-remote.tsx (pinned to its source hash). The frame: a picture (src) shown once its bytes are read, or the app's own view (surface: agentui's canvas or video) shown once ready (port-only ready, default true; agentui reads a video's readyState), the last kept till then; the incoming surface mounted unseen under it so its first frame can come. A TSX app's JSX surface comes back through renderSurface by a key per surface.",
+      "Input: BrowserRemoteInput is one struct, agentui's union's fields optional by kind (skip_none: the JS object is agentui's). Pointer by presses (a mouse) or touches (a finger, a pen; nsh reports a finger as a press and a touch, nsh-core-0.8.1 src/element/builder.rs:2152 and :2176, so the touch start says which); only a press begun on the page, not over its dialog or select, sends its moves and its lifting. Wheel deltas in points (mode 0) or lines (1). Keys, composition (an input method's text), text from no key and pastes (text, HTML, files with their bytes) through a hidden nsh input at the page's caret that reports pastes. A copy or cut is bound (mod+C, mod+X, Ctrl too) while the field has the focus.",
+      "CopySelection carries the action and request ID. The adapter awaits deferred values. write_copy accepts text and HTML and write_image checks the latest request and an image data URI. An image requires a separate clipboard write (nsh-core 0.8.1 src/element/task.rs:403-408, src/element/ambient.rs:883-889). Rust supplies keystrokes and the adapter handles caller shortcuts.",
+      "The first nonzero viewport reports immediately. Later size and display scale changes settle for 150 ms, skipping duplicate geometry. The select is an overlay under the box's anchor (agentui's Popover), its chosen option focused as it opens; Escape or a press outside cancels. The pending state is a progressbar named Connecting (nsh has no status role: nsh-core-0.8.1 src/props.rs:33-151, AccessibilityRole). Port-only automation ids: browser-remote (browser-remote:<page>), remote-frame, remote-picture, remote-surface, remote-surface-previous, remote-input, remote-prompt, browser-remote-select, browser-remote-dialog.",
+      "Gallery tests changed to assert agentui's, each with a note: the Select test shows a frame first (agentui draws the select over a frame). Fixtures remote-input, remote-stories and remote-video use the Rust page."
+    ]
+  }
+}

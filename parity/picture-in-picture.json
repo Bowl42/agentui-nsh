@@ -1,0 +1,126 @@
+{
+  "source": "src/components/picture-in-picture.tsx",
+  "status": "partial",
+  "differences": [
+    "The Rust card supports paging, attention, follow, corner drag, logical arrow movement and tucking. Geometry comes from its positioned ancestor."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "ChangesForm",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "Closes",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "ManyPages",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated ManyPages assertions remain outstanding."
+    },
+    {
+      "story": "SwipeToTurn",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated SwipeToTurn assertions remain outstanding."
+    },
+    {
+      "story": "FollowsTheAgent",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "Terminal",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated Terminal assertions remain outstanding."
+    },
+    {
+      "story": "PageAndTerminal",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated PageAndTerminal assertions remain outstanding."
+    },
+    {
+      "story": "Twelve",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated Twelve assertions remain outstanding."
+    },
+    {
+      "story": "Attention",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated Attention assertions remain outstanding."
+    },
+    {
+      "story": "DragToCorner",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "RightToLeft",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "TuckIntoSide",
+      "status": "test",
+      "evidence": "crates/agentui/tests/viewers.rs exercises follow, page changes, minimize, close, drag, logical corners and keyboard tuck."
+    },
+    {
+      "story": "FingerSlop",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated FingerSlop assertions remain outstanding."
+    },
+    {
+      "story": "SwipeOutToTuck",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated SwipeOutToTuck assertions remain outstanding."
+    },
+    {
+      "story": "FlingToTuck",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs:1690-1717 checks projected landing and tuck decisions. A physical flick remains unverified."
+    },
+    {
+      "story": "FingerDots",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated FingerDots assertions remain outstanding."
+    },
+    {
+      "story": "PhoneLandscape",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated PhoneLandscape assertions remain outstanding."
+    },
+    {
+      "story": "Phone",
+      "status": "gap",
+      "evidence": "picture_in_picture.rs implements paging and gesture responders. crates/agentui/tests/viewers.rs covers basic card behavior. Dedicated Phone assertions remain outstanding."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/picture_in_picture.rs",
+    "exports": [
+      "PictureInPicture",
+      "PictureInPictureLines"
+    ],
+    "face": [
+      "PictureInPicture"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/picture_in_picture.rs (unit tests: where it lands let go, thrown or tucked; Shift and the arrows; labels)",
+      "crates/agentui/tests/viewers.rs (a card 320 wide 16 in from its corner; dots turn, Follow goes back, it follows the agent; Minimize and the pill's line; Expand, Close and its way out; dragged to a corner; a drag from its buttons is none; Shift and the arrows move and tuck it, its tab brings it back; right to left, its corners by the reading direction)",
+      "gallery/tests/picker-patterns.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's picture-in-picture.tsx (pinned to its source hash). Its opacity, scale and translation are a native motion bound to its window (agentui's Web Animations and transform transitions): in and out as motion-pop, a nudge as it calls, lifted to 102% while dragged, settled from where it was let go over motion-slide. Its form changes by nsh's layout animation of its frame over motion-size (agentui's animation of its box).",
+      "Its place is measured by a layer filling the positioned ancestor that lets presses through (agentui's offsetParent); its frame and its place give where it lands, its width where it tucks. A drag is the touch responder, the mouse's too, claimed past 4 points (10 under a finger); a press on its own controls starts none. A swipe across the preview of several turns.",
+      "Reading direction: agentui's corners are logical (start is left in a left-to-right layout, right in a right-to-left one, nsh's layout_rtl); within, a corner is where it is laid out, turned back where the app gives or hears one. ←/→, a swipe and a sideways scroll turn the other way right to left, and the slide comes from the other side. Narrow (w-60) by the phone idiom or a window 480 points tall or less, not the window's width (mobile by idiom).",
+      "A part given as JSX by a TSX app comes back through renderPart (the face's); labels.item and labels.keys, functions, are said by the face as itemLabels and keysLabel; the app's testID names the window itself (windowId), gone with it as agentui's section is. Port-only automation ids: picture-in-picture (the window), -place, -bar, -title, -content, -pill, -line, -dots, -dot, -count, -follow, -tab, -attention, -lines."
+    ]
+  }
+}

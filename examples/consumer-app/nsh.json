@@ -1,0 +1,14 @@
+{
+  "name": "Acme Consumer",
+  "id": "com.example.agentui.consumer",
+  "version": "0.1.0",
+  "build": 1,
+  "entry": "App.tsx",
+  "theme": "theme.json",
+  "appearance": "system",
+  "dependencies": {
+    "agentui-nsh": {
+      "path": "../.."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": "src/components/diff-block.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust parses unified diffs and renders a code block per file. File summaries and fold actions use the same parsed data."
+  ],
+  "storyReview": {
+    "source": "src/stories/diff-block.stories.tsx",
+    "stories": {
+      "Text": {
+        "status": "covered",
+        "test": "gallery/tests/diff-text.test.tsx: DiffBlock Text: two hunks preserve row variants and file metadata"
+      },
+      "Parsed": {
+        "test": "gallery/tests/diff-block-stories.test.tsx: DiffBlock Parsed: one wrapped small file with its copy action"
+      },
+      "Fold": {
+        "test": "gallery/tests/diff-block-stories.test.tsx: DiffBlock Fold: twelve code rows exclude hunk headers and preserve source metadata; DiffBlock FoldEach: independent file footers expand collapse and leave short files unfolded"
+      },
+      "FoldRest": {
+        "status": "covered",
+        "test": "crates/agentui/tests/conversation_find.rs: only_the_selected_hidden_match_reveals_a_fold and a_match_in_a_hidden_hunk_header_opens_the_diff"
+      },
+      "FoldWrapped": {
+        "status": "gap",
+        "missing": "DiffBlock renders per-file code blocks. Verify the twelve visual row boundary on wrapped diff lines separately from the code-lines fixture."
+      },
+      "FoldEach": {
+        "test": "gallery/tests/diff-block-stories.test.tsx: DiffBlock FoldEach: independent file footers expand collapse and leave short files unfolded"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/diff_block.rs",
+    "exports": [
+      "DiffBlock",
+      "DiffFileContent",
+      "DiffFileList",
+      "DiffFileStatus",
+      "DiffFilesCard",
+      "DiffHunkHeader",
+      "DiffStat"
+    ],
+    "face": [
+      "DiffBlock"
+    ],
+    "evidence": [
+      "crates/agentui/tests/diff_block.rs",
+      "gallery/tests/diff-rust.test.tsx",
+      "gallery/tests/diff-block-stories.test.tsx",
+      "gallery/tests/viewers.test.tsx",
+      "gallery/tests/agent-turn-changes.test.tsx",
+      "crates/agentui/tests/conversation_find.rs"
+    ],
+    "differences": [
+      "agentui's DiffBlock: a code block per file (its header the name and counts as two texts, its lines numbered with their signs), not the TSX library's nsh-base DiffView with collapsing file headers; the page's tests read agentui's.",
+      "The unified diff reader is agentui's, in Rust (crate::conversation::unified_diff); `diff` is text and `files` the parsed files (the face splits agentui's union).",
+      "DiffFileList and DiffFilesCard take `pressable` for agentui's `onSelect` given (a TSX face sets it where used).",
+      "The TSX library's foldDiffFile and serializeDiffFiles are port-only and stay TSX.",
+      "Each file's code block is a group named by its file and DiffFilesCard a region named by its heading (agentui's semantics); a pressable row is named by its status's words, its path and its counts, as agentui's row reads.",
+      "The default gutter has one number per context row. Both selects old and new columns. With findId, the active UTF-16 range selects the hidden row or hunk header to reveal in its file."
+    ]
+  }
+}

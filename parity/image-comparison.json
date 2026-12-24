@@ -1,0 +1,52 @@
+{
+  "source": "src/components/image-comparison.tsx",
+  "status": "partial",
+  "differences": [
+    "The divider clips one image. Drag and keyboard gestures report the position to the caller."
+  ],
+  "storyReview": {
+    "source": "src/stories/image-comparison.stories.tsx",
+    "stories": {
+      "Default": {
+        "test": "gallery/tests/image-comparison.test.tsx: ImageComparison Default: keys clamp and pointer movement updates the divider"
+      },
+      "Touch": {
+        "status": "covered",
+        "test": "gallery/tests/comparison-touch.test.tsx: ImageComparison Touch: vertical cancellation preserves position while horizontal gestures and taps seek"
+      },
+      "ControlledAndLabels": {
+        "test": "gallery/tests/image-comparison.test.tsx: ImageComparison ControlledAndLabels: requests do not override the caller position"
+      },
+      "DifferentShapes": {
+        "status": "covered",
+        "test": "gallery/tests/comparison-geometry.test.tsx: ImageComparison DifferentShapes: divider and labels follow the decoded image union"
+      },
+      "Narrow": {
+        "status": "covered",
+        "test": "gallery/tests/comparison-geometry.test.tsx: ImageComparison Narrow: line height shrinks with contained images in a narrow frame"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/image_comparison.rs",
+    "exports": [
+      "ImageComparison"
+    ],
+    "face": [
+      "ImageComparison"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/image_comparison.rs (unit test: an inline SVG's size)",
+      "gallery/tests/image-comparison.test.tsx",
+      "gallery/tests/comparison-geometry.test.tsx",
+      "gallery/tests/comparison-touch.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's image-comparison.tsx (pinned to its source hash). The image before is in a view as wide as the line is far (agentui's clipPath); the divider is the touch responder, the mouse's too, its finger read in its own box (agentui's getBoundingClientRect).",
+      "The images' shapes come from their loads, nsh's image size, or, for an inline SVG, nsh's own SVG size read without the host (the size the host reports).",
+      "The keys (arrows 5%, Home, End) are bound while the divider has the focus. On a phone a sideways move past 4 points claims the finger, a vertical one leaves it to the page, a tap puts the line there.",
+      "labels.position, a function, cannot come from TSX: the face says it as positionLabel. Not taken: crossOrigin (an image source is a URI, its size and bytes, with no request headers or credentials policy: nsh-core-0.8.1 src/element/asset.rs:116-125, src/image/cache.rs:42). Port-only automation ids: comparison-room, -stage, -clip, -divider (-touch on a phone), -before-label, -after-label, -handle."
+    ]
+  }
+}

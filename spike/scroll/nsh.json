@@ -1,0 +1,7 @@
+{
+  "name": "agentui-nsh-spike-scroll",
+  "id": "com.example.agentui-nsh.spike-scroll",
+  "version": "0.0.0",
+  "build": 1,
+  "entry": "ScrollApp.tsx"
+}

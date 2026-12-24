@@ -1,0 +1,62 @@
+{
+  "source": "src/components/agent-launch.tsx",
+  "status": "partial",
+  "differences": [
+    "The proposal takes editor children and reports inclusion and editing changes to its owner."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-launch.stories.tsx:One",
+      "status": "test",
+      "evidence": "gallery/tests/agent-launch-stories.test.tsx: One edits title and permissions before starting"
+    },
+    {
+      "story": "agent-launch.stories.tsx:Several",
+      "status": "test",
+      "evidence": "gallery/tests/agent-launch-stories.test.tsx: Several excludes unchecked proposals from the submitted count"
+    },
+    {
+      "story": "agent-launch.stories.tsx:Copied",
+      "status": "test",
+      "evidence": "gallery/tests/agent-launch-stories.test.tsx: Copied keeps fixed metadata while message and permissions remain editable"
+    },
+    {
+      "story": "agent-launch.stories.tsx:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/agent-launch-phone.test.tsx: Phone launch and editor stay within the viewport (headless iOS only)"
+    }
+  ],
+  "designReview2": {
+    "layout": "The include control shares the trailing header action column, so titles, metadata and messages retain one leading edge regardless of inclusion. The gallery no longer prints Included/Excluded.",
+    "tests": [
+      "gallery/tests/launch-alignment.test.tsx: launch included and plain proposals share a text column",
+      "gallery/tests/launch-alignment.test.tsx: launch long message clamps to two 20pt lines at narrow width"
+    ],
+    "verification": "Headless and macOS layout/spanStyle checks pass: title 14 medium; metadata/message 13, message bounded to two 20pt lines. Light/dark captures inspected."
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_launch.rs",
+    "exports": [
+      "AgentLaunch",
+      "AgentLaunchControls",
+      "AgentLaunchList"
+    ],
+    "face": [
+      "AgentLaunch"
+    ],
+    "evidence": [
+      "crates/agentui/tests/agent_launch.rs",
+      "gallery/tests/agent-launch-stories.test.tsx",
+      "gallery/tests/agent-launch-phone.test.tsx",
+      "gallery/tests/launch-alignment.test.tsx"
+    ],
+    "differences": [
+      "The TSX library's `editor` is the proposal's children; `onIncludedChange`/`onEditingChange` give an event object (`included`, `editing`): the face passes `editor` as children and unwraps the value.",
+      "agentui's layout: the include checkbox comes before the title (the TSX library's after it), and the facts, message and editor start on the title's column, 24pt in when there is a checkbox.",
+      "The edit toggle is one ghost button: a pencil icon (named by `labels.edit`, described by the title) or the `labels.done` words while editing; it carries no `expanded` state (the TSX library's IconButton/Button pair set it).",
+      "While the title editor shows, the title's words stay as a hidden text, so the proposal is still named by them.",
+      "Facts join with a subtle-colored dot; the message is foreground at 80% (muted when left out); AgentLaunchControls has agentui's 2pt gap and -8pt start margin."
+    ]
+  }
+}

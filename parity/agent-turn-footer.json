@@ -1,0 +1,83 @@
+{
+  "source": "src/components/agent-turn-footer.tsx",
+  "status": "partial",
+  "differences": [
+    "The adapter maps facts to children. A narrow footer shows the last fact and offsets the actions by 12pt at logical start."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Footer",
+      "coverage": "gallery/tests/turn-footer-stories.test.tsx: Footer",
+      "status": "test"
+    },
+    {
+      "story": "FooterDetails",
+      "coverage": "gallery/tests/turn-footer-stories.test.tsx: FooterDetails",
+      "status": "test"
+    },
+    {
+      "story": "FooterCopied",
+      "coverage": "gallery/tests/turn-footer-stories.test.tsx: FooterCopied",
+      "status": "test"
+    },
+    {
+      "story": "FooterRetry",
+      "coverage": "gallery/tests/turn-footer-stories.test.tsx: FooterRetry",
+      "status": "test"
+    },
+    {
+      "story": "FooterMore",
+      "coverage": "gallery/tests/turn-footer-stories.test.tsx: FooterMore",
+      "status": "test"
+    },
+    {
+      "story": "FooterOnHover",
+      "coverage": "gallery/tests/footer-stories.test.tsx: FooterOnHover keeps facts and space while keyboard focus reveals actions. Ancestor hover remains caller-provided reveal, as documented.",
+      "status": "test"
+    },
+    {
+      "story": "FooterStopped",
+      "coverage": "gallery/tests/turn-footer-stopped.test.tsx: FooterStopped",
+      "status": "test"
+    },
+    {
+      "story": "FooterPhone",
+      "coverage": "gallery/tests/footer-stories.test.tsx: FooterPhone compact width retains three 40-point actions and the final fact. Source responsive-width assertions run on macOS; iOS remains unverified.",
+      "status": "test"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_turn_footer.rs",
+    "exports": [
+      "AgentTurnAction",
+      "AgentTurnDetail",
+      "AgentTurnDetails",
+      "AgentTurnFact",
+      "AgentTurnFooter",
+      "AgentTurnInfo",
+      "AgentTurnMore",
+      "AgentTurnRetry"
+    ],
+    "face": [
+      "AgentTurnInfo"
+    ],
+    "evidence": [
+      "gallery/tests/agent-turn-footer.test.tsx",
+      "gallery/tests/footer-stories.test.tsx",
+      "gallery/tests/turn-footer-stopped.test.tsx",
+      "gallery/tests/turn-footer-stories.test.tsx",
+      "gallery/tests/changes-in-footer.test.tsx",
+      "gallery/tests/changes-footer.test.tsx",
+      "gallery/tests/usage-summary-stories.test.tsx",
+      "crates/agentui/tests/agent_turn_footer.rs"
+    ],
+    "differences": [
+      "AgentTurnInfo's facts are its children (agentui's: one fact a child); the face passes the TSX library's `facts` array as children, and `details` and `kept` are slots placed in its own popover and row.",
+      "The footer menus' items are agentui's `menuClass` (13pt items, 11pt labels, faint tabular hints): the generated DropdownMenu parts take it inside the mark AgentTurnRetry and AgentTurnMore provide (tools/tsx2rs: a module's class constant given to another file's popup). Their items are agentui-nsh/ui's DropdownMenuItem, named by their whole content as agentui's (a DropdownMenuShortcut's hint included).",
+      "Narrow, every fact stays placed (a JS child is placed once) and all but the last hide; the details' button is then named by the text that shows (the DOM's name leaves out what `display: none` hides).",
+      "Optional actions mount while visible. Press dismisses the hint unless keepTooltipOnPress preserves the hovered hint as its label changes.",
+      "Below 384pt the actions and CopyButton use 40pt targets and 20pt icons. A wide touch footer keeps 16pt icons in 40pt targets. AgentTurnInfo uses the shared phone popover sheet with a grabber and swipe dismissal."
+    ]
+  }
+}

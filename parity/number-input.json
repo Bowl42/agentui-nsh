@@ -1,0 +1,26 @@
+{
+  "source": "src/components/ui/input.tsx",
+  "status": "ported",
+  "differences": [
+    "This port-specific control wraps the native numeric input."
+  ],
+  "storyScenarios": [],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/number_input.rs",
+    "exports": [
+      "NumberInput"
+    ],
+    "face": [],
+    "evidence": [
+      "gallery/tests/input-types.test.tsx",
+      "gallery/tests/table-stories.test.tsx",
+      "crates/agentui/tests/ui_primitives.rs",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "Not in agentui (base-ui's NumberField): written by hand with the TSX library's API on nsh-base's NumberInput, which gives every prop the TSX library passed on. The look is the same: steppers on the right with ArrowUp01/ArrowDown01, 32pt or 28pt (`sm`), `invalid`.",
+      "It is named by the label around it, a FieldLabel or a label's `id` (crate::label), and a label's press or its ref's `focus()` focuses it. In a Field it is described as the TSX library's fieldAccessibility did: its own `accessibilityDescribedBy` first, else the FieldError while it shows a message, else the FieldDescription (crate::label::describes and described_by; tests/fields.rs, a_number_input_*)."
+    ]
+  }
+}

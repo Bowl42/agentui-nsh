@@ -1,0 +1,26 @@
+{
+  "source": "src/hooks/use-highlighted-code.ts",
+  "status": "partial",
+  "differences": [
+    "Rust incrementally highlights code with syntect and the agentui syntax palette."
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/conversation/highlight.rs",
+    "exports": [],
+    "face": [],
+    "evidence": [
+      "crates/agentui/src/conversation/highlight.rs",
+      "crates/agentui/tests/rows_conversation.rs",
+      "gallery/tests/code-gutter.test.tsx",
+      "gallery/tests/markdown-blocks.test.tsx",
+      "gallery/tests/markdown-streaming.test.tsx",
+      "gallery/tests/markdown-long-fence.test.tsx"
+    ],
+    "differences": [
+      "`use_highlighted_code(code, language)`, Rust only (agentui's hook is internal to its code blocks, as here: CodeBlock, CodeChunks and Markdown's fences use it): syntect with bat's syntaxes instead of Shiki, agentui's TextMate scope rules as a theme whose colors are the token kinds, each kind a span reading the theme's `code-*` token, so light, dark and the graphite tone change colors only.",
+      "As agentui's: a last line break is no line; complete lines are parsed once and the parser's state kept, so a streamed block parses only its new lines; a piece that would cost more than a couple of milliseconds is parsed on a blocking thread while its lines show plain.",
+      "iOS is not yet verified."
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "source": "src/components/skeleton-layouts.tsx",
+  "status": "partial",
+  "differences": [
+    "A named loading region supplies feedback. The native role set omits status (nsh-core 0.8.1 src/props.rs:33-151)."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Default",
+      "status": "test",
+      "test": "gallery/tests/conversation-skeleton.test.tsx: conversation skeleton waits before appearing"
+    },
+    {
+      "story": "BesideAMessage",
+      "status": "test",
+      "test": "gallery/tests/skeleton-message.test.tsx: BesideAMessage keeps the one-line bubble height and end edge",
+      "evidence": "Native captures show the radius-xl token. ViewStyle reports color and opacity (nsh-testing 0.8.1 src/screen.rs:399-405)."
+    },
+    {
+      "story": "Lines",
+      "status": "test",
+      "test": "gallery/tests/conversation-skeleton.test.tsx: Lines keeps four small placeholders on twenty-point text lines"
+    },
+    {
+      "story": "Items",
+      "status": "test",
+      "test": "gallery/tests/skeleton-layouts.test.tsx: items skeletons reserve real control heights in light; items skeletons reserve real control heights in dark",
+      "evidence": "All four sizes, icon and image media, two description lines, title only, and named loading region."
+    },
+    {
+      "story": "Fields",
+      "status": "test",
+      "test": "gallery/tests/skeleton-layouts.test.tsx: fields skeletons reserve real control heights in light; fields skeletons reserve real control heights in dark",
+      "evidence": "Vertical input with and without description; horizontal switch with description and horizontal input."
+    }
+  ],
+  "sourceVersion": "v0.1.55 (496dc67)",
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/skeleton_layouts.rs",
+    "exports": [
+      "ConversationSkeleton",
+      "FieldSkeleton",
+      "ItemSkeleton",
+      "SkeletonLines"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/shell.rs",
+      "gallery/tests/conversation-skeleton.test.tsx",
+      "gallery/tests/skeleton-layouts.test.tsx",
+      "gallery/tests/skeleton-message.test.tsx"
+    ],
+    "differences": [
+      "ConversationSkeleton is a progress bar named by `label`, not a busy group with a polite live region; after agentui's wait (motion-wait) it fades in over motion-fade (immediate with reduced motion), where the TSX library appeared at once.",
+      "Part test ids: `<id>:bubble`, `<id>:lines`, `<id>:line:<n>`; ItemSkeleton's `testID` and `class` go to its row.",
+      "FieldSkeleton takes `invalid` (agentui's `data-invalid`) and no `class`; ConversationSkeleton takes no `class`."
+    ]
+  }
+}

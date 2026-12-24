@@ -1,0 +1,125 @@
+{
+  "source": "src/components/ui/dialog.tsx",
+  "status": "partial",
+  "differences": [
+    "The native modal owns focus containment and restoration. The adapter maps legacy content props to dialog parts."
+  ],
+  "storyScenarios": [
+    {
+      "story": "WithForm",
+      "status": "test",
+      "evidence": "gallery/tests/dialog.test.tsx: dialog form announces description focuses input and restores trigger (Close); controlled dialog can veto close button Escape and backdrop covers cancellation requests."
+    },
+    {
+      "story": "ScrollableContent",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-reader.test.tsx: scrollable dialog notes receive initial keyboard focus"
+    },
+    {
+      "story": "NoCloseButton",
+      "status": "test",
+      "evidence": "gallery/tests/dialog.test.tsx: dialog hides X while footer remains available"
+    },
+    {
+      "story": "CloseLabel",
+      "status": "test",
+      "evidence": "gallery/tests/overlays.test.tsx: dialog close label, sizes and tall content keep the footer reachable"
+    },
+    {
+      "story": "TallerThanTheWindow",
+      "status": "test",
+      "evidence": "gallery/tests/dialog.test.tsx checks tall dialog scrolling and checks sticky footer placement on a native host."
+    },
+    {
+      "story": "Wide",
+      "status": "test",
+      "evidence": "gallery/tests/dialog.test.tsx: dialog wide and full sizes use the source desktop insets — wide is 768 by 640 in a sufficient viewport."
+    },
+    {
+      "story": "Full",
+      "status": "test",
+      "evidence": "gallery/tests/dialog.test.tsx: dialog wide and full sizes use the source desktop insets — full keeps 32pt on all sides."
+    },
+    {
+      "story": "FullInASystemRow",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-constraints.test.tsx: full dialog fills the window 2rem in and centres a maximum width"
+    },
+    {
+      "story": "FullPhoneInASystemRow",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-constraints.test.tsx: full phone dialog keeps its title and close below the status band (headless phone, iOS device unverified)"
+    },
+    {
+      "story": "FullWithAMaxWidth",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-constraints.test.tsx: full dialog fills the window 2rem in and centres a maximum width"
+    },
+    {
+      "story": "FullOnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-phone.test.tsx: phone default is a bottom sheet with reversed full width actions — full fills 390 by 844 headlessly; iOS is not yet verified."
+    },
+    {
+      "story": "WideOnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-phone.test.tsx: phone default is a bottom sheet with reversed full width actions — wide fills the phone viewport."
+    },
+    {
+      "story": "CloseOnTheTitleLine",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-reader.test.tsx: dialog close aligns with the first title line, clear of it, and description spans the header"
+    },
+    {
+      "story": "OnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-reader.test.tsx: phone dialog title scrolls while its reversed footer stays above the home indicator (headless phone; iOS device unverified)"
+    },
+    {
+      "story": "OnAShortPhone",
+      "status": "test",
+      "evidence": "gallery/tests/dialog-constraints.test.tsx: short phone dialog puts footer actions side by side (headless phone; iOS device unverified)"
+    },
+    {
+      "story": "WideWithAFooter",
+      "status": "test",
+      "evidence": "gallery/tests/dialog.test.tsx checks that the sticky footer stays stationary as the popup scrolls on a native host."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/dialog.rs",
+    "exports": [
+      "Dialog",
+      "DialogHeader",
+      "DialogFooter",
+      "DialogTitle",
+      "DialogDescription",
+      "DialogBody",
+      "DialogClose"
+    ],
+    "face": [
+      "Dialog",
+      "DialogTitle",
+      "DialogDescription"
+    ],
+    "evidence": [
+      "gallery/tests/dialog.test.tsx",
+      "gallery/tests/dialog-phone.test.tsx",
+      "gallery/tests/dialog-constraints.test.tsx",
+      "gallery/tests/dialog-reader.test.tsx",
+      "gallery/tests/nested-overlays.test.tsx",
+      "gallery/tests/alert-dialog.test.tsx",
+      "crates/agentui/tests/dialogs.rs"
+    ],
+    "differences": [
+      "Dialog holds its optional trigger (api.json held: dialog): the Root's open state and the trigger in DialogContent's component; no Root, Trigger, Portal or Overlay parts. Its content is made each time it opens.",
+      "On nsh-base's dialog layer (`nsh_base::dialog()`, no look of its own): agentui's backdrop (`bg-overlay`, the index.css dark tint) and popup on it; the layer keeps the keyboard focus and screen readers inside and gives the focus back as it goes; Escape and a press on the backdrop close it.",
+      "The popup's placing classes (`fixed top-1/2 left-1/2 -translate-*`, `inset-8`, `max-sm:bottom-0`) are the layer's place (crate::popup::ModalPlace): centred 1rem in, a wide one 2rem from top and bottom, a full one filling the window 2rem in, on a phone a sheet across the bottom or the whole screen.",
+      "The popup scrolls with a sticky footer. gallery/tests/dialog.test.tsx checks footer bounds and position across scrolling on a native host.",
+      "Fixtures use agentui's composition (DialogHeader, DialogTitle, DialogDescription, DialogFooter children; `closeLabel`) in place of the TSX library's title, description, footer and labels props; `testID` names the popup (`:panel`, `:body` gone), the backdrop keeps `:backdrop`. agentui's title line is 16pt (`leading-none`): the close button's middle meets it 8pt down, not 12 (dialog-reader).",
+      "The TSX library's maxWidth and systemTop are port-only: a class caps the width; agentui reads a host's titlebar from CSS variables.",
+      "Generated by tools/tsx2rs from agentui's React source with agentui's API."
+    ]
+  }
+}

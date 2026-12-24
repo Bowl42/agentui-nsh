@@ -1,0 +1,39 @@
+{
+  "source": "src/components/ui/direction.tsx",
+  "status": "partial",
+  "differences": [
+    "DirectionProvider scopes the Rust reading direction. Some native roving controls use the direction of the surface."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Menu",
+      "status": "test",
+      "evidence": "gallery/tests/direction-menu.test.tsx verifies Right stays closed, Left opens Move to on the left and focuses Research, Right returns to the trigger, and Enter selects the first item. It covers single-item context menus, hover dwell, parent navigation and dismissal. Rust tests switch direction with the menu open."
+    },
+    {
+      "story": "TabsKeyboard",
+      "status": "test",
+      "evidence": "gallery/tests/layout.test.tsx verifies mirrored placement, Left from Chat focuses and selects Runs, Right selects Chat, End selects Tools and Down keeps it selected. Rust tests cover nested LTR and vertical lists."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/direction.rs",
+    "exports": [
+      "DirectionProvider"
+    ],
+    "face": [],
+    "evidence": [
+      "gallery/tests/direction-menu.test.tsx",
+      "gallery/tests/layout.test.tsx",
+      "gallery/tests/shell-row-columns.test.tsx",
+      "crates/agentui/tests/ui_primitives.rs"
+    ],
+    "differences": [
+      "`direction` is a Direction enum, optional (default `ltr`; the TSX library required it). Rust reads it with `use_direction()`, the value inside the closure that uses it, not an accessor; the gallery's shim exports no runtime `useDirection` (no gallery caller).",
+      "The provider is a view given nsh's layout direction; its `class` and `testID` are host props on that view.",
+      "Desktop RTL submenus use a left-placed nsh-base Menu. In nsh-base 0.8.1 SubmenuProps has no directional option (menu.rs:3289-3312), and Submenu fixes the keys and side (menu.rs:3021, 3590-3593, 3810).",
+      "Scoped tabs track their own focus stop. ToggleGroup, Toolbar and RadioGroup still follow the surface direction (nsh-base 0.8.1 roving.rs:289, keys.rs:67 and nsh-core 0.8.1 element/ambient.rs:432-443)."
+    ]
+  }
+}

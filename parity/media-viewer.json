@@ -1,0 +1,151 @@
+{
+  "source": "src/components/media-viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "Native controls provide seek, captions and full screen. An explicit transparency flag overrides automatic image alpha detection."
+  ],
+  "storyReview": {
+    "source": "src/stories/media-viewer.stories.tsx",
+    "stories": {
+      "Image": {
+        "status": "covered",
+        "test": "gallery/tests/media-image.test.tsx: MediaViewer Image: dimensions fit the edge and menu and keyboard zoom share live status"
+      },
+      "ImageStandIn": {
+        "status": "covered",
+        "test": "gallery/tests/media-stand-in.test.tsx: MediaViewer ImageStandIn: layered stand-ins keep geometry until full decode"
+      },
+      "ImageMarkStandIn": {
+        "status": "covered",
+        "test": "gallery/tests/media-stand-in.test.tsx: MediaViewer ImageMarkStandIn: layered stand-ins keep geometry until full decode"
+      },
+      "ImageNoPath": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageNoPath: toolbar zoom and More facts leave the content flush with the foot"
+      },
+      "ImageCompare": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageCompare: toggle opens divider and version timestamps"
+      },
+      "ImageVersions": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageVersions: original-first radios switch image and keyboard comparison target"
+      },
+      "ImageAmongOthers": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageAmongOthers: side presses leave zoom unchanged and fitted arrows navigate"
+      },
+      "ImageTouch": {
+        "status": "covered",
+        "test": "gallery/tests/media-touch.test.tsx: MediaViewer ImageTouch: anchored pinch double tap and fitted swipe"
+      },
+      "ImageTouchSideButtons": {
+        "status": "covered",
+        "test": "gallery/tests/media-touch.test.tsx: MediaViewer ImageTouchSideButtons: repeated presses and cancelled drags never zoom or swipe"
+      },
+      "ImageMarkTouch": {
+        "status": "covered",
+        "test": "gallery/tests/media-touch.test.tsx: MediaViewer ImageMarkTouch: anchored pinch double tap and fitted swipe"
+      },
+      "ImageOpaque": {
+        "status": "covered",
+        "test": "gallery/tests/media-parts.test.tsx checks automatic checkerboard removal for an opaque image."
+      },
+      "ImageComparing": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageComparing: caller opens comparison without an editor or duplicate zoom"
+      },
+      "ImageMarkIcon": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageMarkIcon: caller icon replaces the standard marking icon"
+      },
+      "ImageMark": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageMark: floating edit bar stays at the foot and sends source coordinates"
+      },
+      "ImageMarkAsShown": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx checks explicit transparency and click zoom. gallery/tests/media-parts.test.tsx checks the checkerboard for translucent pixels."
+      },
+      "ImageVersionMark": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageVersionMark: edits include selected source dimensions and version"
+      },
+      "ImageMarks": {
+        "status": "covered",
+        "test": "gallery/tests/media-images.test.tsx: MediaViewer ImageMarks: supplied marks render in the read-only editor"
+      },
+      "ImageFailed": {
+        "status": "covered",
+        "test": "gallery/tests/media-failure.test.tsx: MediaViewer ImageFailed: failed image decode announces the failure with the name, as agentui (no retry)"
+      },
+      "AudioNoClipboard": {
+        "status": "covered",
+        "test": "gallery/tests/media-playback.test.tsx: MediaViewer AudioNoClipboard: a refused transcript write reports failure without success"
+      },
+      "Audio": {
+        "status": "gap",
+        "missing": "gallery/tests/media-playback.test.tsx checks playback and seeking. The time label is separate from the numeric slider value (nsh-base 0.8.1 src/slider.rs:21-27, 577-590)."
+      },
+      "Video": {
+        "status": "covered",
+        "test": "gallery/tests/media-playback.test.tsx: MediaViewer Video: arrow seeking mute and duration facts"
+      },
+      "MediaProps": {
+        "status": "gap",
+        "missing": "Media callbacks and captions are available. Browser crossOrigin and credentials policy are outside the native viewer props."
+      },
+      "Failed": {
+        "status": "covered",
+        "test": "gallery/tests/media-playback.native.js: real decoder failure hides playback actions"
+      },
+      "Labels": {
+        "status": "covered",
+        "test": "gallery/tests/media-playback.native.js: caller failure label replaces image error text"
+      },
+      "ToolbarNarrow": {
+        "status": "covered",
+        "test": "gallery/tests/media-narrow.test.tsx: MediaViewer ToolbarNarrow: the filename has its own row above full-height tools; one row again where it is wide"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/media_viewer.rs",
+    "exports": [
+      "MediaViewer"
+    ],
+    "face": [
+      "MediaViewer"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/media_viewer.rs (unit test: fit, keeping a point under the fingers, labels)",
+      "crates/agentui/tests/viewers.rs (an image fits, zooms by its keys, steps through its versions and compares; a recording copies through the app; playback, part 1)",
+      "gallery/tests/media-image.test.tsx",
+      "gallery/tests/media-playback.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx (the media page marks: its image is the editor's)",
+      "gallery/tests/media-touch.test.tsx (a pinch kept under the fingers, double tap to 200% and back, a swipe to the next image, on the stage and in the editor; side buttons pressed and dragged)",
+      "gallery/tests/media-stand-in.test.tsx (the placeholder and thumbnail layered at the image's place while it loads, on the stage and in the editor; Back and More meanwhile; no Mark till it loads)",
+      "gallery/tests/media-failure.test.tsx (undecodable data: bytes fail as agentui's <img>, with agentui's title and the file's name; no Try again, which agentui lacks)",
+      "gallery/tests/media-narrow.test.tsx (the path's own row on a phone, one row where it is wide)",
+      "gallery/tests/media-images.test.tsx (versions, comparing, marks shown, marking a version and sending it, the bar of edits at the foot, the no-path toolbar, siblings, the opaque image's click zoom)",
+      "gallery/tests/media-copy.test.tsx (Copy image routes through JS Clipboard.writeImage via CopyBridge under answersByMethods, reporting refusal and resetting on version change)",
+      "gallery/tests/overlay-media.test.tsx",
+      "gallery/tests/overlay-islands.test.tsx",
+      "gallery/tests/media-parts.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's media-viewer.tsx (pinned to its source hash), the playback in crate::viewers::media. A zoomed image scrolls in a vertical scroll holding a horizontal one (nsh's scroll views scroll one way: nsh-core-0.8.1 src/element/host.rs:321-322 `scroll()` vertical, :962-963 `Scroll::horizontal`); the point under the fingers is kept by scrolling both.",
+      "An explicit transparent flag takes precedence. Otherwise the viewer checks decoded image alpha and shows the checkerboard until opacity is known. The squares are drawn individually (nsh-core 0.8.1 src/svg/drawing.rs:358-360).",
+      "Copying the image is the crate's CopyButton with an `image`: under answersByMethods (TSX face), MediaViewer provides a CopyBridge that emits CopyImage so gallery/ui-faces.tsx calls JS Clipboard.writeImage and answers via copyImageResult (honoring refusal and headless module stand-ins); pure Rust callers use nsh-core's native set_clipboard_image (nsh-core-0.8.1 src/element/ambient.rs:883-889), which returns () and reports no refusal.",
+      "The adapter separates media labels from frameLabels, resolves failure and version names and formats playback and comparison labels. Pending function labels are empty until the asynchronous reply (nsh-core 0.8.1 src/element/callback.rs:227-237,269-294). mediaProps exposes seek, play, pause and MediaLoad.",
+      "Full screen (ModalPresentation::FullScreen sharing the media's state, Escape exits), the seek bar's hover preview (a muted video sought to the hovered time, with its time) and WebVTT captions (from data: addresses or files, over the media in step with it) are taken. The TSX library's `facts` prop is not agentui's (agentui's MediaViewer sets the frame's facts itself; the app's are `details`). Not taken: crossOrigin (an image source is a URI, its size and bytes, with no request headers or credentials policy: nsh-core-0.8.1 src/element/asset.rs:116-125, src/image/cache.rs:42). Port-only ids: media-viewer-stage, -content, -image, -checkerboard, -versions, -version, -waveform, media-playback, media-bar, media-bar-preview, media-captions, media-fullscreen.",
+      "onCopyTranscript is an awaited event (`CopyTranscript { text, reply }`, crate::answer): \"Copied\" once the reply is Ok; with answersByMethods the viewer holds the reply until the TSX face calls copyDone/copyFailed, catching throws or rejections at the JS boundary so \"Copied\" never flashes and media-playback's AudioNoClipboard passes.",
+      "Marking: with onMark (hasMark), or the shown version's marks or highlight, the version shown is in the crate's ImageEditor (viewer: its tools in the frame's bar of edits), one per version, the zoom the viewer's (zoomControlled), its drawn scale the ViewerZoom's; none while comparing. Mark { marks, size, version, reply } passes the editor's reply on; a TSX app answers by markDone/markFailed (port-only answersByMethods: the viewer keeps the reply till then). Versions take marks and highlight; labels.editor are the editor's words, failed the viewer's. A swipe across the editor goes to the image before or after (the viewer listens on the editor's place for swipes only; the editor zooms itself).",
+      "The editor's tools reach the frame's bar of edits through the viewer: it holds a target of its own, given to the editor (port-only edit_slot, edit_docked) and to the frame as a direct .edits(...) slot fill so regions inside it stay owned by MediaViewer; markIcon travels via ImageEditor's slot_nodes and is wrapped in a plain view inside Toggle so Toggle's join_nested keeps it as a child. A pressed version takes the focus (a browser's for a button), its arrows the strip's. agentui's start: null (no path) comes from TSX as an empty start.",
+      "A data: address's bytes are read where the image is set (as in the editor): bytes that are no image fail, as <img>'s do; others give its size at once. media-failure is on the Rust viewer and asserts agentui's (the TSX library's error and onRetry, and its Try again, are not agentui's).",
+      "The viewer and editor read inline SVG dimensions immediately. The stand-in fixtures use a URL to exercise loading, with the placeholder first in each layer stack. Rust callers use image_size. The headless runner returns an error for Command::ImageInfo (nsh-testing 0.8.1 src/run.rs:638-671), so the gallery's ImageSizeBridge routes size requests through Image.getSize and reports success or failure to both controls.",
+      "The path's own row: the frame's toolbar wraps the path group onto a row of its own once the name, folded, would show less than 6rem of itself (agentui's data-wrapped and has-data-wrapped:), and goes back to one row once the toolbar is as wide as one line needed. media-narrow is on the Rust viewer with agentui's ToolbarNarrow story's own tools (path, back, add to chat, download, More): the fixture media-narrow.tsx, since media-images' fewer tools leave the name whole on one row in agentui too; a second test checks one row where it is wide. The face maps a segment's onSelect to selectable and onSelectSegment, as the frame's."
+    ]
+  }
+}

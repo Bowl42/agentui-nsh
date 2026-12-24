@@ -1,0 +1,135 @@
+{
+  "source": "src/components/composer-select.tsx",
+  "status": "partial",
+  "differences": [
+    "Native parts own the trigger, scrolling list, search and sheet. The adapter converts the item data to parts."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-layout.test.tsx: Default returns keyboard activation to the trigger after choosing; Open shows descriptions, one checked choice and aligned labels. Native checked semantics replace aria-selected; the tick uses the source 14pt subtle token."
+    },
+    {
+      "story": "ClearOfTheComposer",
+      "status": "test",
+      "evidence": "gallery/tests/composer-clearance.test.tsx: ClearOfTheComposer leaves eight points and restores the changed trigger (headless and macOS); gallery/tests/composer-select-boundary.test.tsx: ClearOfTheComposer leaves eight points above the frame and restores trigger activation (headless and macOS). Both explicit boundary and inherited composer context are covered; native context replaces DOM ancestor discovery."
+    },
+    {
+      "story": "ByTheTrigger",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-layout.test.tsx: ByTheTrigger leaves four points above the trigger"
+    },
+    {
+      "story": "Open",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-layout.test.tsx: Open shows descriptions, one checked choice and aligned labels"
+    },
+    {
+      "story": "Escape",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-stories.test.tsx: Escape cancels a highlighted choice without committing"
+    },
+    {
+      "story": "LongList",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-layout.test.tsx: LongList keeps search above scrolling choices and contains the last row; LongList End follows filtered results and Home returns to their first choice. Home/End bind to native Command.highlight after a frame."
+    },
+    {
+      "story": "Phone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-phone.test.tsx: Phone commits a choice and Done dismisses without another choice (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "DestructiveMode",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-details.test.tsx: DestructiveMode keeps the destructive label through hover and selection"
+    },
+    {
+      "story": "ModeFooter",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-layout.test.tsx: ModeFooter follows the choices and keyboard activation retains the popup. Native link-style button replaces the example navigation link."
+    },
+    {
+      "story": "PhoneModeFooter",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-phone.test.tsx: PhoneModeFooter stays below the choices and its action retains the sheet (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "ModePickerLabels",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-phone.test.tsx: ModePickerLabels uses caller title, trigger and Done words (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "OptionButton",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-details.test.tsx: OptionButton matches select height type and foreground and acts once"
+    },
+    {
+      "story": "Search",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-search.test.tsx: Search marks one inline match and typing from an option returns to the search; Search filters description and hidden keywords without changing selection"
+    },
+    {
+      "story": "SearchFrom",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-stories.test.tsx: SearchFrom hides search at the threshold and shows it above"
+    },
+    {
+      "story": "SearchPinned",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-search.test.tsx: SearchPinned keeps creation first and announces no ordinary matches"
+    },
+    {
+      "story": "TouchTablet",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-tablet-search.test.tsx: TouchTablet keeps searchable choices in a full width sheet without editing first"
+    },
+    {
+      "story": "TouchTabletModes",
+      "status": "test",
+      "evidence": "gallery/tests/composer-select-tablet.test.tsx: TouchTabletModes spans the wide touch screen and commits a mode"
+    },
+    {
+      "story": "TouchPage",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes-touch.test.tsx: Touch opens a group page and commits model and effort together; ComposerSelectContent pageHeader supplies Cancel/title/Done and Back on the group page."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/composer_select.rs",
+    "exports": [
+      "ComposerSelect",
+      "ComposerSelectTrigger",
+      "ComposerSelectValue",
+      "ComposerSelectContent",
+      "ComposerSelectFooter",
+      "ComposerSelectList",
+      "ComposerSelectItem",
+      "ComposerModePicker",
+      "ComposerOptionButton"
+    ],
+    "face": [
+      "ComposerSelect",
+      "ComposerModePicker",
+      "ComposerOptionButton"
+    ],
+    "evidence": [
+      "crates/agentui/tests/composer_select.rs",
+      "gallery/tests/composer-select-layout.test.tsx",
+      "gallery/tests/composer-select-search.test.tsx",
+      "gallery/tests/composer-select-phone.test.tsx",
+      "gallery/tests/composer-select-boundary.test.tsx",
+      "gallery/tests/composer-clearance.test.tsx",
+      "gallery/tests/composer-pickers.test.tsx"
+    ],
+    "differences": [
+      "agentui's parts; the gallery's TSX ComposerSelect (items as data) is a face over them (gallery/composer-select-face.tsx).",
+      "Items tell their list they are there, with their words (agentui reads the DOM); a string label is `text` (marked where a search matched), other content children.",
+      "The search stays above the scrolling items (agentui's is sticky inside them); a list owns its scroll.",
+      "A popup goes below its trigger where there is more room below (base-ui's flip); in a composer it stands 8 points above the frame (`crate::popup::PopupGroup`).",
+      "Folded selects share the sheet with custom tools and defer to matching explicit entries. Pinned controls stay outside. Only ComposerModePicker hides its value below 32rem of toolbar width. Ordinary select values truncate."
+    ]
+  }
+}

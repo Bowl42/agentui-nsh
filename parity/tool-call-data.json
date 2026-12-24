@@ -1,0 +1,62 @@
+{
+  "source": "src/components/tool-call-data.tsx",
+  "status": "partial",
+  "differences": [
+    "The Rust card uses CodeBlock and field clamps. Rich titles and notes use slots."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/tool-call-data.stories.tsx",
+    "stories": {
+      "Input": {
+        "status": "test",
+        "test": "gallery/tests/tool-call-data.test.tsx: Input preserves multiline fields nested JSON and raw switching"
+      },
+      "Output": {
+        "status": "test",
+        "test": "gallery/tests/tool-call-data.test.tsx: Output parses nested JSON text and names empty and null values"
+      },
+      "Value": {
+        "status": "test",
+        "test": "gallery/tests/tool-call-data.test.tsx: Value renders an object supplied without serialization"
+      },
+      "Text": {
+        "status": "test",
+        "test": "gallery/tests/tool-ansi.test.tsx: Text renders ANSI output without escapes and expands its twelve-line preview",
+        "evidence": "No Raw JSON toggle; twelve source lines initially, twenty after expansion. Source green success and dim timing spans are rendered with native textStyle annotations and theme tokens."
+      },
+      "LongValue": {
+        "status": "test",
+        "test": "gallery/tests/tool-call-data.test.tsx: LongValue expands past three times its folded field height"
+      },
+      "Array_": {
+        "status": "test",
+        "test": "gallery/tests/tool-call-data.test.tsx: Array renders formatted JSON without object fields or raw toggle"
+      },
+      "McpToolName": {
+        "test": "gallery/tests/tool-call-data.test.tsx: MCP tool names retain server and nested tool suffix",
+        "coverage": "Covers server extraction, double-underscore tool suffixes and invalid/non-MCP names.",
+        "status": "test"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/tool_call_data.rs",
+    "exports": [
+      "ToolCallData"
+    ],
+    "face": [
+      "ToolCallData"
+    ],
+    "evidence": [
+      "gallery/tests/tool-call-data.test.tsx",
+      "gallery/tests/tool-ansi.test.tsx"
+    ],
+    "differences": [
+      "agentui's composition: the card is agentui's CodeBlock (size sm, folding past 12 lines; its fold button named by its words and length, which tool-ansi now asserts), fields keyed beside their values from 384pt wide (agentui's @sm container query), nested JSON in a CodeBlock folding past 8 lines, long text in a Clamp of 6 lines.",
+      "`value: unknown` is text plus `structured` (the face passes a JSON value as JSON.stringify's text); JSON is read and printed as JavaScript does, keys in order (crate::conversation::json).",
+      "The adapter supplies title and note slots for rich elements and formats clamp labels on field measurement.",
+      "CodeBlock handles language-aware output, including ANSI terminal colors."
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "source": "src/components/aspect-ratio-icon.tsx",
+  "status": "partial",
+  "differences": [
+    "The mark uses a 24pt drawing box and accepts a numeric ratio or a ratio string."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/aspect-ratio-icon.stories.tsx",
+    "acceptedGaps": {
+      "Default": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work.",
+      "Ratios": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work.",
+      "Forms": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work.",
+      "InAChoice": "The original browser play assertions are not fully reproduced by the native gallery/tests. Existing native tests cover a subset only; retain this story as outstanding parity work."
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/aspect_ratio_icon.rs",
+    "exports": [
+      "AspectRatioIcon"
+    ],
+    "face": [
+      "AspectRatioIcon"
+    ],
+    "evidence": [
+      "crates/agentui/tests/leaves.rs"
+    ],
+    "differences": [
+      "The 24pt SVG box, stroke width 2 and round joins match agentui (aspect_ratio_icon.rs:49).",
+      "`ratio` is text: the face passes a number as its text, and a number written as text (`\"1.5\"`) parses too (the TSX library parsed only a number as one).",
+      "No `tone` prop: it takes the tone of the element around it (crate::ink, agentui's currentColor), else the default tone.",
+      "No gallery test renders it (gallery/pages/aspect-ratio-icon.tsx only); its size is checked in Rust."
+    ]
+  }
+}

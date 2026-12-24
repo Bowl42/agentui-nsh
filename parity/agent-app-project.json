@@ -1,0 +1,147 @@
+{
+  "source": "src/components/agent-app/agent-app-project.tsx",
+  "status": "partial",
+  "differences": [
+    "Project rows use links for addresses. Load more is disabled while a page is in flight. Width thresholds use the measured list width."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-app:ShowAll",
+      "status": "gap",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx verifies pagination. The project disables Load more while loading (agent_app_project.rs:504). Focus retention during the request remains unverified."
+    },
+    {
+      "story": "agent-app:UnavailableProject",
+      "evidence": "gallery/tests/shell.test.tsx: Project UnavailableProject names the reason and offers no start",
+      "status": "test"
+    },
+    {
+      "story": "agent-app:EmptyProject",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project EmptyProject keeps one creation control with caller content"
+    },
+    {
+      "story": "agent-app:EmptyProjectAlone",
+      "evidence": "gallery/tests/shell.test.tsx: Project EmptyProjectAlone exposes one start action with its project",
+      "status": "test"
+    },
+    {
+      "story": "agent-app:PageTabs",
+      "status": "test",
+      "evidence": "gallery/tests/page-tabs-stories.test.tsx: PageTabs aligns its first word and full-width rule with the page column"
+    },
+    {
+      "story": "agent-app:SubPage",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project SubPage links back above the heading; Project SubPageUntitled keeps one heading close to its back link (keyboard activation)"
+    },
+    {
+      "story": "agent-app:SubPageUntitled",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project SubPageUntitled keeps one heading close to its back link"
+    },
+    {
+      "story": "agent-app:SettingsPage",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project SettingsPage aligns responsive fields on the twelve-column page grid"
+    },
+    {
+      "story": "agent-app:PageDescriptionWraps",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project PageDescriptionWraps reads the whole narrow description"
+    },
+    {
+      "story": "agent-app:PageFill",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project PageFill gives the list its own scrolling below the heading"
+    },
+    {
+      "story": "agent-app:ProjectPageFacts",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project Facts shares trailing metadata columns"
+    },
+    {
+      "story": "agent-app:ProjectPageCompact",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project Compact shares trailing metadata columns"
+    },
+    {
+      "story": "agent-app:ProjectPageCompactIcons",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project Icons shares trailing metadata columns"
+    },
+    {
+      "story": "agent-app:ProjectPageCompactIconsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/project-phone-stories.test.tsx: ProjectPageCompactIconsPhone centers the icon beside the title line (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app:ProjectPageCompactPhone",
+      "status": "test",
+      "evidence": "gallery/tests/project-phone-stories.test.tsx: ProjectPageCompactPhone gives the two-line content 8pt vertical padding (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app:ProjectPageFactsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/project-phone-stories.test.tsx: ProjectPageFactsPhone replaces desktop columns with a joined secondary line (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app:ProjectRowActions",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project ProjectRowActions routes separately from pin and menu"
+    },
+    {
+      "story": "agent-app:RowsWithoutLinks",
+      "evidence": "gallery/tests/shell.test.tsx: Project RowsWithoutLinks leaves passive rows without controls",
+      "status": "test"
+    },
+    {
+      "story": "agent-app:PageFooter",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project PageFooter stays at the foot inside the page column"
+    },
+    {
+      "story": "agent-app:ProjectPageFactsHide",
+      "status": "test",
+      "evidence": "gallery/tests/project-facts-hide.test.tsx: ProjectPageFactsHide removes facts by list width and keeps surviving columns aligned. The 784pt page leaves scrollbar room, its list lies between 672 and 768pt, three surviving columns align on both rows; narrowing hides place, a wide standalone list restores branch, and the unassigned page forwards the same policy."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_app_project.rs",
+    "exports": [
+      "AgentAppPage",
+      "AgentAppProjectSection",
+      "AgentAppConversationList",
+      "AgentAppProject",
+      "AgentAppConversations"
+    ],
+    "face": [
+      "AgentAppPage",
+      "AgentAppConversationList",
+      "AgentAppProject",
+      "AgentAppConversations"
+    ],
+    "evidence": [
+      "gallery/tests/layout.test.tsx",
+      "gallery/tests/page-back-callback.test.tsx",
+      "gallery/tests/page-tabs-stories.test.tsx",
+      "gallery/tests/project-facts-hide.test.tsx",
+      "gallery/tests/project-layout.test.tsx",
+      "gallery/tests/project-phone-stories.test.tsx",
+      "gallery/tests/project-section-head.test.tsx",
+      "gallery/tests/request-rebuilt-actions.test.tsx",
+      "gallery/tests/shell-design-composer.test.tsx",
+      "gallery/tests/shell-workflow-stories.test.tsx",
+      "gallery/tests/shell.test.tsx",
+      "crates/agentui/tests/shell.rs"
+    ],
+    "differences": [
+      "Written by hand. Callbacks given are flags beside the events: `selectable` (Select), `newConversations` (NewConversation), `more` (LoadMore); the faces derive them. `href` is the addresses of the shown targets (`{ target, href }[]`; the face calls agentui's function over the rows): a JS function reaches Rust only as a Callback argument of a class member or module function, no component prop (nsh-core 0.8.1 element/callback.rs:167-181, 473-489), and Callback::call runs it only inside a synchronous call from JS (callback.rs:227-237); post and call_async run it in a later JS turn (callback.rs:269-294), after the rows are made.",
+      "No `onNavigate`: a row with an address is an nsh-base Link opened by the app, its opening the Select event; nsh-base's Link reports only the address, so modified clicks cannot be told apart (nsh-base 0.8.1 link.rs:72-77).",
+      "Rows are crate::ui::item's Items in an `each` keyed by id (not virtualized: a changed conversation rebinds its row alone); a node icon is drawn by `renderIcon` (the faces turn JSX icons into it); `conversationActions` and `conversationMenu` are renderers.",
+      "Desktop facts are ItemMeta columns of the group's measured widths, the row actions a column of their own; `metaHideBelow` hides a column below the group's measured width (448/512/576/672/768pt for md to 3xl). On a phone the facts are a line under the title.",
+      "AgentAppPage's `back` is `{ label, href }` with a Back event mapped from `back.onClick`. Sticky footer placement requires a native scroll check."
+    ]
+  }
+}

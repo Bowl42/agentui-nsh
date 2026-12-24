@@ -1,0 +1,39 @@
+# Hugeicons the port uses beyond agentui imports, one per line.
+Sun03Icon # gallery: appearance toggle
+BubbleChatIcon # sidebar: conversations
+BrowserIcon # tabs: preview panel
+
+ArrowUpRight01Icon # badge: external destination
+GitBranchIcon # marker: branch activity
+ThumbsUpIcon # message: positive feedback
+ThumbsDownIcon # message: negative feedback
+ZapIcon # select: fast reasoning
+Robot01Icon # select: balanced reasoning
+Share03Icon # dropdown: open destination
+
+Bookmark02Icon
+TextBoldIcon
+TextItalicIcon
+TextUnderlineIcon
+FlipHorizontalIcon
+FlipVerticalIcon
+RotateClockwiseIcon
+
+FavouriteIcon
+StarIcon
+Shield01Icon
+QrCodeScanIcon
+ComputerIcon
+CloudServerIcon
+Share01Icon
+LaptopPhoneSyncIcon
+
+ApiIcon # sidebar: a generic provider endpoint
+AppleIcon # sidebar: an Apple machine
+AppWindowMacIcon # local path chip: a macOS app bundle
+CloudIcon # relay setup: a hosted relay
+ServerStack01Icon # relay setup: a self-hosted relay
+BubbleChatAddIcon # mention menu: start a new conversation
+Route01Icon # connection: a forwarded route
+ChartColumnIcon # rail: usage
+ChartUpIcon # usage: a rising total

@@ -1,0 +1,652 @@
+{
+  "source": "src/components/agent-app/agent-app.tsx",
+  "status": "partial",
+  "differences": [
+    "AgentApp uses the native window, titlebar, sidebar and panel hosts. The sidebar has its own adjustable edge. Beside panels use ResizablePanelGroup."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-app:Default",
+      "status": "test",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx: Default submits through Composer into the selected shell conversation"
+    },
+    {
+      "story": "agent-app:WindowControlsOverlay",
+      "status": "test",
+      "evidence": "gallery/tests/shell-titlebar.test.tsx: WindowControlsOverlay clears the native system controls without a supplied inset compares Back against nsh titleBar().left and keeps main below the native row."
+    },
+    {
+      "story": "agent-app:Titlebar",
+      "status": "test",
+      "evidence": "gallery/tests/shell-titlebar.test.tsx: Titlebar aligns its start divider with the sidebar and retains control order when closed; Titlebar keeps one clipped card below its divider with navigation open and closed. Native light/dark captures verify the rounded top corners (not exposed by nsh test viewStyle)."
+    },
+    {
+      "story": "agent-app:HeaderTitleNode",
+      "status": "test",
+      "evidence": "gallery/tests/shell-titlebar.test.tsx: HeaderTitleNode follows its nested Models link once from the titlebar"
+    },
+    {
+      "story": "agent-app:HeaderTitleButton",
+      "status": "test",
+      "evidence": "gallery/tests/area-sidebar-stories.test.tsx: HeaderTitleButton keeps its 32pt target and words aligned with the search icon (headless fontWeight assertion and native geometry/activation)."
+    },
+    {
+      "story": "agent-app:TitlebarSystemRow",
+      "status": "test",
+      "evidence": "gallery/tests/shell-titlebar.test.tsx: TitlebarSystemRow centers controls under its top inset and clears status items"
+    },
+    {
+      "story": "agent-app:TitlebarInset",
+      "status": "test",
+      "evidence": "gallery/tests/shell-titlebar.test.tsx: TitlebarInset places main below the 52 point native system row"
+    },
+    {
+      "story": "agent-app:NoTitlebar",
+      "status": "test",
+      "evidence": "gallery/tests/shell-titlebar.test.tsx: NoTitlebar keeps exactly one header in main across presentation changes"
+    },
+    {
+      "story": "agent-app:Sidebar",
+      "status": "test",
+      "evidence": "gallery/tests/shell-sidebar-complete.test.tsx: Sidebar aligns plain conversations and inline warnings while keeping project actions isolated; sidebar-stories.test.tsx covers focus/hover action isolation and arrival folds. Named warnings sit beside project names, empty rows remain 32 points with 14-point text, search and caller navigation retain their behavior."
+    },
+    {
+      "story": "agent-app:NewTab",
+      "status": "gap",
+      "evidence": "Native link activation reports the address. Browser modifier flags are outside the LinkEvent payload (nsh-base 0.8.1 src/link.rs:72-77)."
+    },
+    {
+      "story": "agent-app:NewConversation",
+      "status": "test",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx: NewConversation chooses an available project and opens its newly submitted row"
+    },
+    {
+      "story": "agent-app:ShowAll",
+      "status": "gap",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx verifies pagination. The project disables Load more while loading (agent_app_project.rs:504). Focus retention during the request remains unverified."
+    },
+    {
+      "story": "agent-app:NoProject",
+      "status": "test",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx: NoProject lists unassigned previews and starts a projectless conversation"
+    },
+    {
+      "story": "agent-app:NoProjectOnlyOnItsPage",
+      "status": "test",
+      "evidence": "gallery/tests/shell-navigation.test.tsx: NoProjectOnlyOnItsPage shows the count destination without preview rows"
+    },
+    {
+      "story": "agent-app:NoProjectNone",
+      "status": "test",
+      "evidence": "gallery/tests/shell-navigation.test.tsx: NoProjectNone omits the unassigned group when its count and rows are empty"
+    },
+    {
+      "story": "agent-app:UnavailableProject",
+      "evidence": "gallery/tests/shell.test.tsx: Project UnavailableProject names the reason and offers no start",
+      "status": "test"
+    },
+    {
+      "story": "agent-app:EmptyProject",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project EmptyProject keeps one creation control with caller content"
+    },
+    {
+      "story": "agent-app:PageTabs",
+      "status": "test",
+      "evidence": "gallery/tests/page-tabs-stories.test.tsx: PageTabs aligns its first word and full-width rule with the page column"
+    },
+    {
+      "story": "agent-app:PageTabsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/page-tabs-stories.test.tsx: PageTabsPhone keeps the same start line at phone width (headless phone idiom; native iOS not verified)"
+    },
+    {
+      "story": "agent-app:SubPage",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project SubPage links back above the heading; Project SubPageUntitled keeps one heading close to its back link (keyboard activation)"
+    },
+    {
+      "story": "agent-app:SubPageUntitled",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project SubPageUntitled keeps one heading close to its back link"
+    },
+    {
+      "story": "agent-app:SettingsPage",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project SettingsPage aligns responsive fields on the twelve-column page grid"
+    },
+    {
+      "story": "agent-app:StartDescription",
+      "status": "test",
+      "evidence": "gallery/tests/start-stories.test.tsx: StartDescription centers the heading above a composer docked 24pt from the foot"
+    },
+    {
+      "story": "agent-app:StartWhereTheDockIs",
+      "status": "test",
+      "evidence": "gallery/tests/start-stories.test.tsx: StartWhereTheDockIs preserves composer and notice coordinates after Send"
+    },
+    {
+      "story": "agent-app:StartShortWindow",
+      "status": "test",
+      "evidence": "gallery/tests/start-stories.test.tsx: StartShortWindow scrolls its heading while keeping the composer in sight"
+    },
+    {
+      "story": "agent-app:PageDescriptionWraps",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project PageDescriptionWraps reads the whole narrow description"
+    },
+    {
+      "story": "agent-app:PageFill",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project PageFill gives the list its own scrolling below the heading"
+    },
+    {
+      "story": "agent-app:EmptyProjectAlone",
+      "evidence": "gallery/tests/shell.test.tsx: Project EmptyProjectAlone exposes one start action with its project",
+      "status": "test"
+    },
+    {
+      "story": "agent-app:Panel",
+      "status": "gap",
+      "evidence": "crates/agentui/tests/shell.rs covers opening, closing and restoring beside panels. Desktop panel handles support drag and accessibility adjustment. The arrow-key bindings in nsh-base 0.8.1 src/resizable/resize_handle.rs:115-217, 221-251 belong to terminal handles. Desktop keyboard resizing remains a difference."
+    },
+    {
+      "story": "agent-app:PanelReopensAtItsWidth",
+      "status": "gap",
+      "evidence": "crates/agentui/tests/shell.rs covers opening, closing and restoring beside panels. Desktop panel handles support drag and accessibility adjustment. The arrow-key bindings in nsh-base 0.8.1 src/resizable/resize_handle.rs:115-217, 221-251 belong to terminal handles. Desktop keyboard resizing remains a difference."
+    },
+    {
+      "story": "agent-app:PanelOpenedByTheApp",
+      "status": "test",
+      "evidence": "gallery/tests/panel-focus-stories.test.tsx: PanelOpenedByTheApp returns focus to the trigger"
+    },
+    {
+      "story": "agent-app:PanelWithoutTrigger",
+      "status": "test",
+      "evidence": "gallery/tests/panel-focus-stories.test.tsx: PanelWithoutTrigger returns focus to the main group"
+    },
+    {
+      "story": "agent-app:SidebarWidth",
+      "status": "gap",
+      "evidence": "gallery/tests/shell-resize.test.tsx covers drag and reopen. crates/agentui/tests/shell.rs verifies the press toggle. agent_app_sidebar.rs:2539-2544 implements Arrow, Home and End. The exact source keyboard sequence remains unverified."
+    },
+    {
+      "story": "agent-app:CrossesPhoneWidth",
+      "status": "todo",
+      "evidence": "crates/agentui/tests/shell.rs covers beside and sheet presentation, including transition with a dialog present. Verify state and focus continuity across the complete source resize sequence."
+    },
+    {
+      "story": "agent-app:DialogFromThePanelCrossesPhoneWidth",
+      "status": "todo",
+      "evidence": "crates/agentui/tests/shell.rs covers beside and sheet presentation, including transition with a dialog present. Verify state and focus continuity across the complete source resize sequence."
+    },
+    {
+      "story": "agent-app:PanesCrossPhoneWidth",
+      "status": "todo",
+      "evidence": "crates/agentui/tests/shell.rs covers beside and sheet presentation, including transition with a dialog present. Verify state and focus continuity across the complete source resize sequence."
+    },
+    {
+      "story": "agent-app:Labels",
+      "status": "test",
+      "evidence": "gallery/tests/shell-labels-story.test.tsx: Labels names the sidebar, pane splitter, breadcrumb and pane actions"
+    },
+    {
+      "story": "agent-app:NoPath",
+      "status": "test",
+      "evidence": "gallery/tests/shell-navigation.test.tsx: NoPath leaves the projectless header without breadcrumb navigation"
+    },
+    {
+      "story": "agent-app:Menus",
+      "status": "test",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx: Menus keeps More expanded beside its row and applies deletion and project navigation"
+    },
+    {
+      "story": "agent-app:MenusOnRightClick",
+      "status": "gap",
+      "evidence": "gallery/tests/shell-workflow-stories.test.tsx covers secondary-click dismissal. Row menus anchor at More. Exact browser positioning remains unverified."
+    },
+    {
+      "story": "agent-app:BrowserPanel",
+      "status": "gap",
+      "evidence": "Rust browser responders handle internal pane gestures (crates/agentui/tests/viewers.rs). External browser drag payload transfer and the source panel animation remain unverified."
+    },
+    {
+      "story": "agent-app:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/shell-phone-flow.test.tsx: Phone places row menus below their action and closes navigation after selection verifies below-row menus, routing/header update, browser file presence and one close action (headless phone idiom; native iOS verification pending)."
+    },
+    {
+      "story": "agent-app:PhoneSidebar",
+      "status": "test",
+      "evidence": "gallery/tests/phone-sidebar-actions.test.tsx: PhoneSidebar names navigation and keeps folded marks clear of always-visible touch actions checks no extra Close action, visible More controls, folded status clearance and a successful press seven points outside the New icon box. Native phone hitSlop supplies a 44pt target; the source fine-pointer-at-phone-width branch is not simulated as touch."
+    },
+    {
+      "story": "agent-app:PhoneSidebarEscape",
+      "status": "test",
+      "evidence": "gallery/tests/rail-phone.test.tsx: PhoneSidebarEscape opens from the keyboard and dismisses with one Escape twice (headless phone idiom; native iOS unverified). Initial focus is the sheet navigation root, since nsh owns the dialog container."
+    },
+    {
+      "story": "agent-app:PhonePanel",
+      "status": "test",
+      "evidence": "gallery/tests/phone-pane.test.tsx: PhonePanel fills the bottom sheet below its handle with one touch-sized close action verifies a full-height drawer, native grabber-to-bar spacing, 48pt bar, one 44pt close control and adjacent content in headless phone idiom. The native accessibility dialog covers the modal surface; grabber and bar bounds locate the visible pane. iOS device execution remains unverified."
+    },
+    {
+      "story": "agent-app:PhoneHeaderAndAreas",
+      "status": "test",
+      "evidence": "gallery/tests/phone-header-areas.test.tsx: PhoneHeaderAndAreas centers the title above its project and closes after area selection (headless phone idiom; native iOS remains unverified)."
+    },
+    {
+      "story": "agent-app:PhoneBrowserPanel",
+      "status": "test",
+      "evidence": "gallery/tests/shell-phone-browser.test.tsx: PhoneBrowserPanel expands its own bar and keeps one close action (headless touch idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:SidebarCollapsedAway",
+      "status": "gap",
+      "evidence": "gallery/tests/shell-resize.test.tsx covers drag and reopen. crates/agentui/tests/shell.rs verifies the press toggle. agent_app_sidebar.rs:2539-2544 implements Arrow, Home and End. The exact source keyboard sequence remains unverified."
+    },
+    {
+      "story": "agent-app:Folded",
+      "status": "test",
+      "evidence": "gallery/tests/phone-header-areas.test.tsx: Folded opens a bottom pane from a narrow phone header and Escape closes it (headless phone idiom; native iOS remains unverified)."
+    },
+    {
+      "story": "agent-app:Unfolded",
+      "status": "test",
+      "evidence": "gallery/tests/shell-landscape.test.tsx: Unfolded keeps the 634 point main column beneath inset navigation and pane sheets (headless touch idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:RailInSidebar",
+      "status": "test",
+      "evidence": "gallery/tests/rail-menu-stories.test.tsx: RailInSidebar shows named areas in one footer row and selects the current page"
+    },
+    {
+      "story": "agent-app:RailInSidebarNarrow",
+      "status": "test",
+      "evidence": "gallery/tests/rail-menu-stories.test.tsx: RailInSidebarNarrow keeps accessible names and stable icon-only layout after shrinking"
+    },
+    {
+      "story": "agent-app:UnfoldedRailInSidebar",
+      "status": "test",
+      "evidence": "gallery/tests/rail-menu-stories.test.tsx: UnfoldedRailInSidebar keeps the full-width main card and opens areas at the sheet foot verifies 690pt native desktop viewport, 8pt card inset, edge sheet and Escape dismissal. This follows the source viewport fixture, not an iOS device claim."
+    },
+    {
+      "story": "agent-app:UnfoldedLandscape",
+      "status": "test",
+      "evidence": "gallery/tests/shell-landscape.test.tsx: UnfoldedLandscape keeps the narrow sidebar beside a 608 point main under its pane sheet (headless touch idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:Tablet",
+      "status": "test",
+      "evidence": "gallery/tests/shell-landscape.test.tsx: Tablet keeps rail and header actions touch sized before opening its inset pane (headless pad idiom; iOS unverified)."
+    },
+    {
+      "story": "agent-app:TabletPanelExpand",
+      "status": "test",
+      "evidence": "gallery/tests/shell-landscape.test.tsx: TabletPanelExpand fills the window and restores its compact size after close (headless touch idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:TabletPanelExpandSystemRow",
+      "status": "test",
+      "evidence": "gallery/tests/shell-phone-browser.test.tsx: TabletPanelExpandSystemRow keeps browser buttons clear of host status items (headless touch idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:TouchLandscape",
+      "status": "test",
+      "evidence": "gallery/tests/shell-landscape.test.tsx: Landscape 640 folds navigation for Files and restores it without losing the draft checks a 600pt main column, level rail/header/pane and restoration (headless pad idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:TabletLandscape",
+      "status": "test",
+      "evidence": "gallery/tests/shell-landscape.test.tsx: Landscape 768 folds navigation for Files and restores it without losing the draft checks initial sidebar row centers and the retained rail after pane-driven folding. Tablet column controls use visible 44pt targets instead of 32pt boxes with enlarged hit areas."
+    },
+    {
+      "story": "agent-app:Level",
+      "status": "test",
+      "evidence": "gallery/tests/rail-stories.test.tsx: Level shares the rail sidebar and main header center and footer inset"
+    },
+    {
+      "story": "agent-app:Book",
+      "status": "test",
+      "evidence": "gallery/tests/shell-book.test.tsx: Book keeps the pane on its own display with no expansion across the hinge. A zero-width native division supplies the source midpoint fallback; dragging cannot move the pane and closing preserves the conversation draft."
+    },
+    {
+      "story": "agent-app:ProjectPageFacts",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project Facts shares trailing metadata columns"
+    },
+    {
+      "story": "agent-app:ProjectPageCompact",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project Compact shares trailing metadata columns"
+    },
+    {
+      "story": "agent-app:ProjectPageCompactIcons",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project Icons shares trailing metadata columns"
+    },
+    {
+      "story": "agent-app:ProjectPageCompactIconsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/project-phone-stories.test.tsx: ProjectPageCompactIconsPhone centers the icon beside the title line (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app:ProjectPageCompactPhone",
+      "status": "test",
+      "evidence": "gallery/tests/project-phone-stories.test.tsx: ProjectPageCompactPhone gives the two-line content 8pt vertical padding (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app:ProjectPageFactsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/project-phone-stories.test.tsx: ProjectPageFactsPhone replaces desktop columns with a joined secondary line (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app:ProjectRowActions",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project ProjectRowActions routes separately from pin and menu"
+    },
+    {
+      "story": "agent-app:RowsWithoutLinks",
+      "evidence": "gallery/tests/shell.test.tsx: Project RowsWithoutLinks leaves passive rows without controls",
+      "status": "test"
+    },
+    {
+      "story": "agent-app:RowDetails",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-detail-stories.test.tsx: RowDetails keeps icons status and time on the first line and clamps rich detail"
+    },
+    {
+      "story": "agent-app:StatusColumn",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-status-columns.test.tsx: Sidebar StatusColumn reserves equal time space when a row has no time"
+    },
+    {
+      "story": "agent-app:RunningRow",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-status-columns.test.tsx: Sidebar RunningRow uses current-row emphasis and a named busy mark (text color assertion headless; macOS mark presence and selected row checked)"
+    },
+    {
+      "story": "agent-app:ProjectPickerField",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-stories.test.tsx: ProjectPickerField keeps its label and 288 point field width after selection"
+    },
+    {
+      "story": "agent-app:FoldedWithoutRail",
+      "status": "test",
+      "evidence": "gallery/tests/shell-utility-rail.test.tsx: FoldedWithoutRail retains New and Search in a level utility column checks callback counts, 48pt rail width, the shared header center and 634pt main width."
+    },
+    {
+      "story": "agent-app:NewConversationAnywhere",
+      "status": "test",
+      "evidence": "gallery/tests/shell-navigation.test.tsx: NewConversationAnywhere separates global and per-project creation"
+    },
+    {
+      "story": "agent-app:SidebarOptions",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-options-stories.test.tsx: SidebarOptions retains caller folds, unlimited rows, hints and metadata"
+    },
+    {
+      "story": "agent-app:AddProject",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-options-stories.test.tsx: AddProject aligns the heading action and inserts the chosen nested folder"
+    },
+    {
+      "story": "agent-app:TitlebarBook",
+      "status": "test",
+      "evidence": "gallery/tests/shell-book.test.tsx: TitlebarBook extends navigation to the second display while rows stop before the hinge. Reserved-region and tablet dimensions are verified headlessly; hardware coverage is separate."
+    },
+    {
+      "story": "agent-app:SidebarNarrower",
+      "status": "test",
+      "evidence": "gallery/tests/shell-resize.test.tsx: SidebarNarrower gives the desktop main 420pt and reduces navigation to 236pt verifies the source 720pt window, retained rail and nonmodal sidebar."
+    },
+    {
+      "story": "agent-app:TrailingLineInset",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-alignment-stories.test.tsx: TrailingLineInset aligns workspace pencil shortcut plus and count with shared text columns."
+    },
+    {
+      "story": "agent-app:TrailingLineSidebar",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-alignment-stories.test.tsx: TrailingLineSidebar preserves the same columns below the native titlebar."
+    },
+    {
+      "story": "agent-app:TrailingLinePhone",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-alignment-stories.test.tsx: TrailingLinePhone aligns the three trailing marks after the navigation sheet opens (headless phone idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app:PageFooter",
+      "status": "test",
+      "evidence": "gallery/tests/project-layout.test.tsx: Project PageFooter stays at the foot inside the page column"
+    },
+    {
+      "story": "agent-app:TitlebarPanelSheet",
+      "status": "test",
+      "evidence": "gallery/tests/shell-browser-titlebar.test.tsx: TitlebarPanelSheet starts below the titlebar with an eight point lower inset (headless and macOS)."
+    },
+    {
+      "story": "agent-app:TitlebarPanel",
+      "status": "test",
+      "evidence": "gallery/tests/shell-browser-titlebar.test.tsx: TitlebarPanel aligns the live browser tabs with the docked pane and preserves selection; gallery/tests/browser-titlebar-appearance.test.tsx covers selected card fill and adjacent bare-tab separators. Expansion keeps tabs in the titlebar and hides the header; one named pane toggle replaces Close. Native light/dark captures verify the frame and inset card."
+    },
+    {
+      "story": "agent-app:TitlebarPanelBar",
+      "status": "test",
+      "evidence": "gallery/tests/titlebar-pane-stories.test.tsx: TitlebarPanelBar places the heading and expanded pane trigger above its content verifies aligned measured pane width, drag updates, one heading, trigger close/reopen and preserved draft while disabling the titlebar."
+    },
+    {
+      "story": "agent-app-screens:Thread",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-screen.test.tsx: Screens Thread aligns the conversation and composer and places Add on the count line"
+    },
+    {
+      "story": "agent-app-screens:Running",
+      "status": "test",
+      "evidence": "gallery/tests/shell-running-screen.test.tsx: Screens Running aligns request and warning text around a 38 point command well"
+    },
+    {
+      "story": "agent-app-screens:NewChat",
+      "status": "test",
+      "evidence": "gallery/tests/shell-new-chat.test.tsx: Screens NewChat centers short dividers between quiet context pills and selects a project"
+    },
+    {
+      "story": "agent-app-screens:Changes",
+      "status": "test",
+      "evidence": "gallery/tests/shell-changes-geometry.test.tsx: Changes uses 36 point numbers and 74 point code insets on 20 point lines; shell-changes-screen.test.tsx covers file selection, Keep all and retained selection after reopening. The gallery owns parsed text rows rather than modifying native DiffView."
+    },
+    {
+      "story": "agent-app-screens:Preview",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-screen.test.tsx: Screens Preview displays an inline web page beside the retained conversation draft"
+    },
+    {
+      "story": "agent-app-screens:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-phone.test.tsx: Screens Phone starts with 16 point message text and compact voice/settings controls (headless phone idiom; native iOS remains unverified)."
+    },
+    {
+      "story": "agent-app-screens:PhoneNewChat",
+      "status": "test",
+      "evidence": "gallery/tests/shell-new-chat.test.tsx: Screens PhoneNewChat keeps the real editor in a dock flush with the starting screen foot (headless phone idiom; native iOS remains unverified)."
+    },
+    {
+      "story": "agent-app-screens:PhoneRunning",
+      "status": "test",
+      "evidence": "gallery/tests/shell-running-screen.test.tsx: Screens PhoneRunning leaves room around the request edge inside the work clip (headless phone idiom; native iOS remains unverified)."
+    },
+    {
+      "story": "agent-app-screens:PhoneSidebar",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-unfolded.test.tsx: Screens PhoneSidebar uses an eighty percent sheet and readable selected navigation checks 312pt width at 390pt, 44pt project rows, 16pt text, count and current conversation (headless phone; iOS unverified)."
+    },
+    {
+      "story": "agent-app-screens:PhoneChanges",
+      "status": "test",
+      "evidence": "gallery/tests/shell-changes-geometry.test.tsx: PhoneChanges shows Unified headers and equal touch actions without hunk rows verifies 32pt code insets, 15pt tab/action text and equal phone tabs. Headless phone idiom only; this Changes composition is not yet simulator-verified."
+    },
+    {
+      "story": "agent-app-screens:Unfolded",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-unfolded.test.tsx: Screens Unfolded preserves the thread column while navigation opens beside its rail (headless pad idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app-screens:TabletUpright",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-unfolded.test.tsx: Screens TabletUpright retains navigation and a main column at least 432 points wide (headless pad idiom; native iOS unverified)."
+    },
+    {
+      "story": "agent-app-screens:UnfoldedSidebarEdge",
+      "status": "gap",
+      "evidence": "gallery/tests/shell-resize.test.tsx covers drag and reopen. crates/agentui/tests/shell.rs verifies the press toggle. agent_app_sidebar.rs:2539-2544 implements Arrow, Home and End. The exact source keyboard sequence remains unverified."
+    },
+    {
+      "story": "agent-app-screens:TabletFolded",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-unfolded.test.tsx: Screens TabletFolded retains the rail actions beside a readable conversation. The 48-point rail keeps New/Search and its 13-point section gap; touch targets use actual 44-point boxes rather than the source 32-point visual box plus hit-area pseudo-element."
+    },
+    {
+      "story": "agent-app-screens:UnfoldedManyAreas",
+      "status": "test",
+      "evidence": "gallery/tests/shell-footer-stories.test.tsx: Screens UnfoldedManyAreas keeps five wide areas over the app footer buttons (headless pad idiom; iOS unverified)."
+    },
+    {
+      "story": "agent-app-screens:UnfoldedFooterMenu",
+      "status": "test",
+      "evidence": "gallery/tests/shell-footer-stories.test.tsx: Screens UnfoldedFooterMenu keeps More beside the five compact areas (headless pad idiom; iOS unverified)."
+    },
+    {
+      "story": "agent-app-screens:UnfoldedFooterMenuLargeText",
+      "status": "test",
+      "evidence": "gallery/tests/shell-footer-stories.test.tsx: Screens UnfoldedFooterMenuLargeText keeps area and menu rows coherent at 125 percent (headless pad idiom; iOS unverified)."
+    },
+    {
+      "story": "agent-app-screens:UnfoldedLandscape",
+      "status": "test",
+      "evidence": "gallery/tests/shell-changes-geometry.test.tsx: UnfoldedLandscape shows Unified headers and equal touch actions without hunk rows verifies the 448pt inner sheet card, 8pt insets, 36pt code inset and 44pt equal actions. The native dialog accessibility container spans the window; geometry is measured on its inner card."
+    },
+    {
+      "story": "agent-app-screens:Tablet",
+      "status": "test",
+      "evidence": "gallery/tests/shell-thread-unfolded.test.tsx: Screens Tablet keeps the 268 point sidebar controls beside its area-only rail. Reserved-region and tablet dimensions are verified headlessly; hardware coverage is separate."
+    },
+    {
+      "story": "agent-app-screens:Book",
+      "status": "test",
+      "evidence": "gallery/tests/shell-changes-geometry.test.tsx: Book Changes stays inside the second display and keeps touch review controls checks the 524×678 pane beyond the 22pt hinge, retained 36pt code inset, no hunk rows or Expand action, and exact header toggle/More/Close positions. Fold geometry is synthetic headless coverage, not physical foldable verification."
+    },
+    {
+      "story": "agent-app-screens:BookList",
+      "status": "test",
+      "evidence": "gallery/tests/shell-book.test.tsx: Screens BookList dedicates the first display to navigation and keeps the main card beyond the hinge. Reserved-region and tablet dimensions are verified headlessly; hardware coverage is separate."
+    },
+    {
+      "story": "agent-app-screens:Tabletop",
+      "status": "test",
+      "evidence": "gallery/tests/shell-tabletop.test.tsx: Screens Tabletop separates reading and composing around the fold. Headless reserved-region geometry keeps the composer twelve points below the hinge and preserves editing; no foldable hardware verification is claimed."
+    },
+    {
+      "story": "agent-app-screens:TabletopPhone",
+      "status": "test",
+      "evidence": "gallery/tests/shell-tabletop.test.tsx: Screens TabletopPhone separates reading and composing around the fold. Headless reserved-region geometry keeps the composer twelve points below the hinge and preserves editing; no foldable hardware verification is claimed."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_app.rs",
+    "exports": [
+      "AgentApp",
+      "AgentAppWindow",
+      "AgentAppHeader",
+      "AgentAppColumn",
+      "AgentAppDock",
+      "AgentAppStart",
+      "AgentAppPanels",
+      "AgentAppPanelTabBar",
+      "AgentAppPanelTrigger",
+      "AgentAppPanelExpand",
+      "AgentAppPanelClose"
+    ],
+    "face": [
+      "AgentApp",
+      "AgentAppHeader",
+      "AgentAppPanels",
+      "AgentAppPanelTabBar"
+    ],
+    "evidence": [
+      "gallery/tests/agent-app-search-key.test.tsx",
+      "gallery/tests/area-sidebar-icons.test.tsx",
+      "gallery/tests/area-sidebar-stories.test.tsx",
+      "gallery/tests/browser-dock-later.test.tsx",
+      "gallery/tests/composer-follow-up-stop.test.tsx",
+      "gallery/tests/composer-takeover-bar.test.tsx",
+      "gallery/tests/cover-agent-app.test.tsx",
+      "gallery/tests/cover-bottom-inset.test.tsx",
+      "gallery/tests/layout.test.tsx",
+      "gallery/tests/minimap-shell.test.tsx",
+      "gallery/tests/panel-focus-stories.test.tsx",
+      "gallery/tests/panels-one-consumer.test.tsx",
+      "gallery/tests/phone-header-areas.test.tsx",
+      "gallery/tests/phone-pane.test.tsx",
+      "gallery/tests/phone-sidebar-actions.test.tsx",
+      "gallery/tests/rail-menu-stories.test.tsx",
+      "gallery/tests/rail-phone.test.tsx",
+      "gallery/tests/rail-stories.test.tsx",
+      "gallery/tests/request-rebuilt-actions.test.tsx",
+      "gallery/tests/shell-book.test.tsx",
+      "gallery/tests/shell-browser-titlebar.test.tsx",
+      "gallery/tests/shell-changes-geometry.test.tsx",
+      "gallery/tests/shell-changes-screen.test.tsx",
+      "gallery/tests/shell-design-chrome.test.tsx",
+      "gallery/tests/shell-design-composer.test.tsx",
+      "gallery/tests/shell-design-density.test.tsx",
+      "gallery/tests/shell-footer-stories.test.tsx",
+      "gallery/tests/shell-ios.native.tsx",
+      "gallery/tests/shell-labels-story.test.tsx",
+      "gallery/tests/shell-landscape.test.tsx",
+      "gallery/tests/shell-navigation.test.tsx",
+      "gallery/tests/shell-new-chat.test.tsx",
+      "gallery/tests/shell-phone-browser.test.tsx",
+      "gallery/tests/shell-phone-flow.test.tsx",
+      "gallery/tests/shell-resize.test.tsx",
+      "gallery/tests/shell-row-columns.test.tsx",
+      "gallery/tests/shell-running-screen.test.tsx",
+      "gallery/tests/shell-safe-insets.test.tsx",
+      "gallery/tests/shell-sidebar-complete.test.tsx",
+      "gallery/tests/shell-sidebar-js.test.tsx",
+      "gallery/tests/shell-tabletop.test.tsx",
+      "gallery/tests/shell-thread-phone.test.tsx",
+      "gallery/tests/shell-thread-screen.test.tsx",
+      "gallery/tests/shell-thread-unfolded.test.tsx",
+      "gallery/tests/shell-titlebar-actions.test.tsx",
+      "gallery/tests/shell-titlebar.test.tsx",
+      "gallery/tests/shell-tree-branches.test.tsx",
+      "gallery/tests/shell-unfolded.test.tsx",
+      "gallery/tests/shell-utility-rail.test.tsx",
+      "gallery/tests/shell-window.test.tsx",
+      "gallery/tests/shell-workflow-stories.test.tsx",
+      "gallery/tests/shell.test.tsx",
+      "gallery/tests/sidebar-alignment-stories.test.tsx",
+      "gallery/tests/sidebar-detail-stories.test.tsx",
+      "gallery/tests/sidebar-groups-phone.test.tsx",
+      "gallery/tests/sidebar-open-count.test.tsx",
+      "gallery/tests/sidebar-options-stories.test.tsx",
+      "gallery/tests/sidebar-status-columns.test.tsx",
+      "gallery/tests/sidebar-stories.test.tsx",
+      "gallery/tests/start-stories.test.tsx",
+      "gallery/tests/titlebar-pane-stories.test.tsx",
+      "crates/agentui/tests/shell.rs"
+    ],
+    "differences": [
+      "Written by hand with agentui's API; the root's width comes from `on_layout` and the layout is a memo of it (crate::shell::layout). The face gives agentui's `sidebar` and `rail` elements as renderers (`Renderer<SidebarAt>`, `Renderer<RailMode>`: a slot's node is placed only by a holder of its host's own spec, else dropped with \"the component has no slot\", nsh-core 0.8.1 core/components.rs:2140-2150, so a JS slot handed on to the nested place a sidebar or rail shows in would not be placed), `titlebar` as `titlebar` plus `back`/`forward` with Back/Forward events, `systemInsets` as `titlebarInsets`, `minTouchMainWidth={false}` as `noTouchMainWidth`, and passes `platform.idiom` and `keyboardFrame().height` (port-only `idiom` and `keyboard`: tests set them with `modules: { nsh: { platform, keyboardFrame } }`, stand-ins the app's JS imports get while Rust code calling the module directly runs the module, nsh-testing 0.8.1 module.rs:448-458).",
+      "No `status` or `titlebarContent` (the TSX library's): pages put them in the main area. agentui's `foldForPanel` (default true) is taken.",
+      "AgentAppHeader's and AgentAppPanels' `actions`, and a header `title` that is a node (`heading`), are renderers (`Renderer<ActionsPlace>`), drawn wherever the header or bar is, the titlebar (AgentApp's tree) included. The header's `onProjectSelect` is the `projectLink` flag and the ProjectSelect event; there is no `showToggle`.",
+      "AgentAppPanels' `panel` is a renderer drawn under its own key in each place (`panel` beside, `panel:sheet`, `panel:drawer`): moving between them makes the content again (agentui moves one element). Beside, it is nsh-base's resizable panel group, the reader's width kept and reported (SizeChange) after a drag. AgentAppPanelTabBar takes its bar as `content` (a renderer; the face passes its children), placed in the titlebar over a docked panel, the system row over an expanded sheet, or the panel's header.",
+      "The sidebar's width is AgentApp's SidebarEdge (drag, a press toggles, arrows by 16pt or 64 with Shift, Home and End), not a resizable panel group's handle.",
+      "agentui's part names as test ids (`agent-app-dock`, `agent-app-start`, `agent-app-panel`, `agent-app-titlebar` ...; the TSX library's `app-dock`, `app-start` ...) and labels (a panel's Expand, Collapse, Close; the TSX library's Expand panel, Restore panel, Close panel).",
+      "agentui's skip link (`labels.skip`, an nsh-base Link opened by the app) is the first stop and focuses the main area, which is a named group: nsh-core 0.8.1's AccessibilityRole has no main role (props.rs:33).",
+      "Book and tabletop layouts follow nsh's `reserved_regions()` (a Division hinge), checked headless with region fixtures only; the phone's top safe area and bottom inset (`pb-safe-or-2`) and the keyboard's height are AgentApp's.",
+      "Rust apps use AgentAppWindow with a hidden system titlebar. JS apps declare Window from nsh/desktop with titleBar={{ style: 'hidden' }} around AgentApp so mount recognizes the window."
+    ]
+  }
+}

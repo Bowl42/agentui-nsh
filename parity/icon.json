@@ -1,0 +1,20 @@
+{
+  "source": null,
+  "note": "The Hugeicons icon (TSX src/ui/icon.tsx); nsh's own layer, no agentui file.",
+  "status": "ported",
+  "differences": [],
+  "storyScenarios": [],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/icon.rs",
+    "exports": [
+      "Icon"
+    ],
+    "evidence": [
+      "gallery/tests/parity-base.test.tsx",
+      "gallery/tests/button.test.tsx",
+      "crates/agentui/tests/base.rs"
+    ],
+    "differences": []
+  }
+}

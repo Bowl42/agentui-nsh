@@ -1,0 +1,59 @@
+{
+  "source": "src/components/conversation-details.tsx",
+  "status": "partial",
+  "differences": [
+    "Native scrolling and overlays present the details supplied by the caller."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Pinned",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: details Pinned Facts and disabled controls"
+    },
+    {
+      "story": "Popover",
+      "status": "test",
+      "evidence": "gallery/tests/details-popup.test.tsx: Popover toggles Details and restores its trigger after Escape"
+    },
+    {
+      "story": "Tall",
+      "status": "test",
+      "evidence": "gallery/tests/details-tall.test.tsx: Tall clips details to its conversation pane and scrolls to the final row"
+    },
+    {
+      "story": "Phone",
+      "status": "test",
+      "evidence": "gallery/tests/details-popup.test.tsx: Phone opens Details within the actual safe window bounds"
+    },
+    {
+      "story": "Facts",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: details Pinned Facts and disabled controls"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/conversation_details.rs",
+    "exports": [
+      "ConversationDetails",
+      "ConversationDetailsAction",
+      "ConversationDetailsRow",
+      "ConversationDetailsSection"
+    ],
+    "face": [
+      "ConversationDetails"
+    ],
+    "evidence": [
+      "gallery/tests/details-popup.test.tsx",
+      "gallery/tests/details-tall.test.tsx",
+      "gallery/tests/conversation-nav.test.tsx",
+      "crates/agentui/tests/conversation_details.rs"
+    ],
+    "differences": [
+      "The TSX library's API (one component for agentui's trigger and area, `details` a slot) in agentui's look: the button is agentui's icon trigger with a tooltip, the pinned card agentui's raised card, sections agentui's named regions, rows agentui's 32pt rows named by their content.",
+      "The 192pt card pins from 216pt of measured space beside the column, with a 12pt logical end inset. Only visible sections after the first have a divider.",
+      "The floating popover starts closed with independent state. On phones the shared PopoverContent sheet restores prior keyboard focus when its modal leaves the tree. Only pinned changes emit OpenChange.",
+      "`onOpenChange` takes the value through the face; ConversationDetailsAction takes an optional `icon` (agentui's icon button), its words without one."
+    ]
+  }
+}

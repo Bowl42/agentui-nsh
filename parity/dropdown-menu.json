@@ -1,0 +1,104 @@
+{
+  "source": "src/components/ui/dropdown-menu.tsx",
+  "status": "partial",
+  "differences": [
+    "The menu holds its trigger. Popup content is built on open. Footer menus use compact row styling."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-menu.test.tsx: menu keyboard opens selects and restores trigger focus; group accessible naming and ArrowDown trigger opening remain unverified."
+    },
+    {
+      "story": "WithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-menu.test.tsx: menu keyboard opens selects and restores trigger focus (Copy icon row)."
+    },
+    {
+      "story": "ItsItemsWidth",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-variants.test.tsx: dropdown width fits long rows and is at least its wide trigger"
+    },
+    {
+      "story": "WithDescriptions",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-variants.test.tsx: dropdown descriptions name their rows and align below labels past icons"
+    },
+    {
+      "story": "WithShortcuts",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-menu.test.tsx: menu keyboard opens selects and restores trigger focus (Command C text)."
+    },
+    {
+      "story": "WithSubmenu",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-menu.test.tsx covers Right to enter, Left to return and submenu action selection."
+    },
+    {
+      "story": "WithCheckboxes",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-menu.test.tsx: menu checkbox and radio choices stay open and update state"
+    },
+    {
+      "story": "WithRadioGroup",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-menu.test.tsx: menu checkbox and radio choices stay open and update state"
+    },
+    {
+      "story": "WithDestructiveItems",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-variants.test.tsx: destructive menu item keeps error ink when reached by keyboard"
+    },
+    {
+      "story": "Phone",
+      "status": "gap",
+      "evidence": "gallery/tests/dropdown-variants.test.tsx covers title, hidden shortcuts and touch rows. The 48pt phone header includes a grabber. The native menu supplies a phone sheet, backdrop and swipe dismissal (nsh-base 0.8.1 src/menu.rs:1684-1735,1985-2053). Verify the swipe on a device."
+    },
+    {
+      "story": "Sides",
+      "status": "test",
+      "evidence": "gallery/tests/dropdown-variants.test.tsx: dropdown sides position beside their trigger without leaving the window"
+    },
+    {
+      "story": "InDialog",
+      "status": "test",
+      "evidence": "gallery/tests/nested-overlays.test.tsx: menu Escape inside a dialog closes only the inner overlay"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/dropdown_menu.rs",
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuGroup",
+      "DropdownMenuLabel",
+      "DropdownMenuItem",
+      "DropdownMenuSub",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuSubContent",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut"
+    ],
+    "face": [
+      "DropdownMenuItem",
+      "DropdownMenuSubTrigger"
+    ],
+    "evidence": [
+      "gallery/tests/dropdown-menu.test.tsx",
+      "gallery/tests/dropdown-variants.test.tsx",
+      "gallery/tests/table-stories.test.tsx",
+      "crates/agentui/tests/popups.rs",
+      "crates/agentui/tests/rows.rs"
+    ],
+    "differences": [
+      "DropdownMenu holds its trigger (the TSX library's shape, api.json): agentui's DropdownMenuContent's look and placement on nsh-base's menu, made only while open; 1,000 closed menus mount in 52 ms against 141 ms with agentui's Root, Trigger and Content parts.",
+      "Items keep agentui's composition (icons and DropdownMenuShortcut as children; an item's name is its text, the shortcut's included, as the DOM's); the face names a described item by its string children and passes its string description.",
+      "agentui's sheetTitle is a text `title`, shown first in the menu on a phone; a shortcut hidden on a phone is not made there, so it leaves the item's name.",
+      "AgentTurnRetry and AgentTurnMore use the Rust menu parts with the footer menu sizing context."
+    ]
+  }
+}

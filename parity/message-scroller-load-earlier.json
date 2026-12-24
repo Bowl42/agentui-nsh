@@ -1,0 +1,24 @@
+{
+  "source": "src/components/message-scroller-load-earlier.tsx",
+  "status": "partial",
+  "differences": [
+    "The control reads the surrounding or named scroller and can return focus to the viewport."
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/message_scroller_load_earlier.rs",
+    "exports": [
+      "MessageScrollerLoadEarlier"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs",
+      "gallery/tests/scroller-content.test.tsx"
+    ],
+    "differences": [
+      "It reads the reader's place from the Rust MessageScroller around it, or the one its `scroller` names (a TSX caller's `instance`); outside one, `atStart` says it. agentui reads the scroller's context.",
+      "Hidden (faded, slid up, no presses; reduced motion only fades) away from the start unless loading, as agentui's `inert`; hidden while it has the focus, it hands the focus to its scroller's viewport, as agentui's.",
+      "Placed over the top of what holds it (absolute, centered, the row letting presses through) rather than inside the scroller's DOM. iOS is not yet verified."
+    ]
+  }
+}

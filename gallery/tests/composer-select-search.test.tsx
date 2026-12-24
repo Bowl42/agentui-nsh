@@ -1,0 +1,60 @@
+// Source search interactions stay on native Command; pinned creation survives empty results.
+import { test, open, expect } from "nsh/test";
+const start = () => open("./fixtures/composer-select-search.tsx", { platform: "macos", width: 640, height: 640 });
+test("Search filters description and hidden keywords without changing selection", async () => {
+  const app = await start();
+  await app.press("id:search");
+  await app.waitFor("label:Find a worktree");
+  await app.type("label:Find a worktree", "candidate");
+  await app.waitUntil(() => app.count("role:option") === 1);
+  expect(app.texts()).toContain("feature/task-12");
+  expect(app.texts()).toContain("Chosen: ");
+  await app.keyboard.press("mod+a");
+  await app.keyboard.press("backspace");
+  await app.type("label:Find a worktree", "~/code/app/main");
+  await app.waitUntil(() => app.count("role:option") === 1);
+  expect(app.texts()).toContain("main");
+  await app.keyboard.press("enter");
+  await app.waitFor("Chosen: task-0");
+});
+test("SearchPinned keeps creation first and announces no ordinary matches", async () => {
+  const app = await start();
+  await app.press("id:pinned");
+  await app.waitUntil(() => app.count("role:option") === 4);
+  await app.type("label:Find a worktree", "task-2");
+  await app.waitUntil(() => app.count("role:option") === 8);
+  expect(app.texts()).toContain("New worktree task-2");
+  await app.keyboard.press("mod+a");
+  await app.keyboard.press("backspace");
+  await app.type("label:Find a worktree", "zzz");
+  await app.waitFor("No worktree");
+  expect(app.count("role:option")).toBe(1);
+  expect(app.texts()).toContain("New worktree zzz");
+  await app.keyboard.press("enter");
+  await app.waitFor("Chosen: new");
+  await app.press("id:pinned");
+  await app.waitUntil(() => app.count("role:option") === 4);
+  expect(app.value("label:Find a worktree")).toBe("");
+});
+
+test("Search marks one inline match and typing from an option returns to the search", async () => {
+  const app = await start();
+  await app.press("id:search");
+  await app.waitFor("label:Find a worktree");
+  expect(app.count("role:option") > 1).toBe(true);
+  await app.type("label:Find a worktree", "TASK-1");
+  await app.waitUntil(() => app.count("role:option") === 11);
+  expect(app.spanStyle("text:task-1 >> nth=0")?.fontWeight).toBe(500);
+  expect(app.texts().includes("feature/task-1")).toBe(true);
+  await app.clear("label:Find a worktree");
+  await app.type("label:Find a worktree", "zzz");
+  await app.waitFor("No worktree");
+  await app.clear("label:Find a worktree");
+  await app.type("label:Find a worktree", "task-2");
+  await app.keyboard.press("down");
+  await app.keyboard.press("down");
+  await app.keyboard.press("5");
+  await app.waitUntil(() => app.value("label:Find a worktree") === "task-25");
+  await app.keyboard.press("enter");
+  await app.waitFor("Chosen: task-25");
+});

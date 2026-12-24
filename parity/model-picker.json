@@ -1,0 +1,391 @@
+{
+  "source": "src/components/model-picker.tsx",
+  "status": "partial",
+  "differences": [
+    "On touch screens the picker stages provider, model and thinking choices until Done."
+  ],
+  "storyScenarios": [
+    {
+      "story": "model-picker-field.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field-layout.test.tsx: Default matches Select geometry and keeps Auto over the model rail"
+    },
+    {
+      "story": "model-picker-field.stories.tsx:FewModels",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field.test.tsx: FewModels opens Auto first and arrows into the model list"
+    },
+    {
+      "story": "model-picker-field.stories.tsx:OneGroupSearch",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field.test.tsx: OneGroupSearch finds Auto and clears the chosen model"
+    },
+    {
+      "story": "model-picker-field.stories.tsx:EffortElsewhere",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field.test.tsx: EffortElsewhere leaves the field trigger naming only the model"
+    },
+    {
+      "story": "model-picker-field.stories.tsx:EffortHere",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field.test.tsx: EffortHere includes the locally editable thinking step"
+    },
+    {
+      "story": "model-picker-field.stories.tsx:Dark",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field-layout.test.tsx: Dark retains transparent field backgrounds and matching text metrics"
+    },
+    {
+      "story": "model-picker-field.stories.tsx:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field-phone.test.tsx: Phone keeps Auto above its groups and commits only with Done"
+    },
+    {
+      "story": "model-picker.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-recent.test.tsx: Default puts Recent first and only reveals the highlighted row details"
+    },
+    {
+      "story": "model-picker.stories.tsx:Loading",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: Loading keeps model rows available while the refreshing row survives search"
+    },
+    {
+      "story": "model-picker.stories.tsx:FewModels",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: FewModels has no search or rail and selects from the focused native list"
+    },
+    {
+      "story": "model-picker.stories.tsx:ThinkingReset",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field.test.tsx: ThinkingReset restores and announces the model default"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupIcon",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: GroupIcon precedes the model and disappears for an unmarked provider"
+    },
+    {
+      "story": "model-picker.stories.tsx:PaneHeight",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-recent.test.tsx: PaneHeight fits every short group without retaining an oversized pane"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupCalledRecent",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-recent.test.tsx: GroupCalledRecent keeps the caller group separate from recent choices"
+    },
+    {
+      "story": "model-picker.stories.tsx:ThinkingFollowsHighlight",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: ThinkingFollowsHighlight previews steps while pointer movement restores the chosen model"
+    },
+    {
+      "story": "model-picker.stories.tsx:Choose",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-field.test.tsx: Choose closes the list and shows the new model default"
+    },
+    {
+      "story": "model-picker.stories.tsx:Thinking",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: Thinking aligns its 32 point row and speaks the default and maximum steps"
+    },
+    {
+      "story": "model-picker.stories.tsx:ThinkingKeys",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: ThinkingKeys changes steps until typed query gives arrows back to the caret"
+    },
+    {
+      "story": "model-picker.stories.tsx:Search",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: Search lists matching models across groups and reports the filtered count"
+    },
+    {
+      "story": "model-picker.stories.tsx:SearchChoose",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: SearchChoose selects the first matching result with Enter"
+    },
+    {
+      "story": "model-picker.stories.tsx:Groups",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: Groups limits the pane and selection closes it"
+    },
+    {
+      "story": "model-picker.stories.tsx:Sections",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: Sections names repeated families by source and searches that source"
+    },
+    {
+      "story": "model-picker.stories.tsx:AppSlots",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: AppSlots preserves trigger end header and searched group suffix"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupHeaders",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: GroupHeaders switches provider headers and hides them during search"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupHeaderInItsPane",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: GroupHeaderInItsPane contains the full short header and list"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupHeadersFlat",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: GroupHeadersFlat puts each provider summary under its heading"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupKeys",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: GroupKeys moves across sections returns to search and resumes typing"
+    },
+    {
+      "story": "model-picker.stories.tsx:ActiveOnOpen",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: ActiveOnOpen chooses the selected models group without committing"
+    },
+    {
+      "story": "model-picker.stories.tsx:Purposes",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-purposes.test.tsx: Purposes navigates into image models and Escape returns one page at a time; native Command options use checked state for the committed model."
+    },
+    {
+      "story": "model-picker.stories.tsx:PurposeChoose",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-purposes.test.tsx: PurposeChoose keeps the page open after model and setting changes; native Command options use checked state for the committed model."
+    },
+    {
+      "story": "model-picker.stories.tsx:Effort",
+      "status": "test",
+      "evidence": "gallery/tests/model-effort.test.tsx: Effort traverses every step, toggles on and off, and names the fallback default"
+    },
+    {
+      "story": "model-picker.stories.tsx:Triggers",
+      "status": "test",
+      "evidence": "gallery/tests/model-effort.test.tsx: Triggers distinguish thinking off, no thinking, route tags and an explicitly hidden suffix"
+    },
+    {
+      "story": "model-picker.stories.tsx:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-phone-basics.test.tsx: Phone navigates group cards and dismisses its full page with Done"
+    },
+    {
+      "story": "model-picker.stories.tsx:CustomModel",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: CustomModel offers an unmatched id and keeps app actions available"
+    },
+    {
+      "story": "model-picker.stories.tsx:OneGroup",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: OneGroup lists models directly and previews each highlighted models steps"
+    },
+    {
+      "story": "model-picker.stories.tsx:OneGroupKeys",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: OneGroupKeys changes thinking without a rail then moves through models"
+    },
+    {
+      "story": "model-picker.stories.tsx:OneGroupSearch",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-navigation.test.tsx: OneGroupSearch excludes the group name and retains model details"
+    },
+    {
+      "story": "model-picker.stories.tsx:OneGroupLimit",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-recent.test.tsx: OneGroupLimit keeps recent separately and searches beyond the initial six models"
+    },
+    {
+      "story": "model-picker.stories.tsx:OneGroupPhone",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-phone-basics.test.tsx: OneGroupPhone opens its four models directly and stages selection until Done"
+    },
+    {
+      "story": "model-picker.stories.tsx:Edges",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-purposes.test.tsx: Edges keeps model names while details yield and empty purposes retain the next step; native Command options use checked state for the committed model."
+    },
+    {
+      "story": "model-picker.stories.tsx:SectionIcon",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: SectionIcon precedes the source heading at fourteen points"
+    },
+    {
+      "story": "model-picker.stories.tsx:ModelSections",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: ModelSections orders unsectioned models first then contiguous families"
+    },
+    {
+      "story": "model-picker.stories.tsx:CustomInput",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: CustomInput is pinned below the list and reports its group"
+    },
+    {
+      "story": "model-picker.stories.tsx:Pages",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: Pages goes back on Escape and selects from a further provider"
+    },
+    {
+      "story": "model-picker.stories.tsx:PageChange",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: PageChange reports every entry and exit and keeps loading free of empty panes"
+    },
+    {
+      "story": "model-picker.stories.tsx:OnlyOnAPage",
+      "status": "test",
+      "evidence": "crates/agentui/tests/model_picker.rs covers a group-free main page, stable width while a lazy page loads, Back and a custom id without a page or group. New regression pending execution."
+    },
+    {
+      "story": "model-picker.stories.tsx:PageCustomInput",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-groups.test.tsx: PageCustomInput reports the further page and shown group"
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupInTriggerWide",
+      "status": "test",
+      "evidence": "gallery/tests/model-trigger-group.test.tsx: GroupInTriggerWide puts the muted group before the model on one line (headless and macOS)."
+    },
+    {
+      "story": "model-picker.stories.tsx:GroupInTrigger",
+      "status": "test",
+      "evidence": "gallery/tests/model-trigger-group.test.tsx: GroupInTrigger drops the whole group on narrowing and restores it on widening (headless and macOS); intrinsic label measurement determines folding."
+    },
+    {
+      "story": "model-picker.stories.tsx:TouchTablet",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-tablet.test.tsx: TouchTablet covers the window and opens without focusing search"
+    },
+    {
+      "story": "model-picker.stories.tsx:TouchKeyboard",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-keyboard.test.tsx: TouchKeyboard fixes search below the header while its model cards scroll. Headless keyboard-frame simulation; native iOS not verified."
+    },
+    {
+      "story": "model-picker-states.stories.tsx:DisabledReason",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: DisabledReason is visible, named and cannot be chosen"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:ValueGone",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: ValueGone retains the stale name and Escape commits nothing"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:ValueDisabled",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: ValueDisabled marks the chosen disabled model unavailable"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:SourceAndPin",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: SourceAndPin shows saving, failure and successful retry"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:NoModels",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: NoModels distinguishes missing inventory from unmatched search"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:NoMatch",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: NoMatch restores results when search is cleared"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:FetchFailed",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: FetchFailed retains models and Retry fires once"
+    },
+    {
+      "story": "model-picker-states.stories.tsx:LoadingValue",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-states.test.tsx: LoadingValue preserves its name without calling it unavailable"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes.test.tsx: Default keeps trigger lead, scope rail and ordered group pane"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:ScopeAndPlace",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes.test.tsx: ScopeAndPlace navigates without choosing a model"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:FoldSection",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes.test.tsx: FoldSection switches away from hidden groups and reopens"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:SearchEverywhere",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes.test.tsx: SearchEverywhere includes the place in headings and commits its identity"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:PlaceLoading",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes.test.tsx: PlaceLoading hides other places while showing refresh status"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:Touch",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes-touch.test.tsx: Touch opens a group page and commits model and effort together"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:TouchCancel",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes-touch.test.tsx: TouchCancel discards destination and model"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:TouchScope",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-scopes-touch.test.tsx: TouchScope returns from its list and commits only on Done"
+    },
+    {
+      "story": "model-picker-scopes.stories.tsx:LongGroup",
+      "status": "test",
+      "evidence": "gallery/tests/model-picker-long-group.test.tsx: LongGroup keeps the last keyboard row above the pane footer; End exposes and selects Extra 23 without footer overlap."
+    }
+  ],
+  "reviewedSourceCommit": "87f2cabe8d869ffcefd6682700f7eadd978dd173",
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/model_picker.rs",
+    "exports": [
+      "ModelPicker"
+    ],
+    "face": [
+      "ModelPicker"
+    ],
+    "evidence": [
+      "crates/agentui/tests/model_picker.rs",
+      "gallery/tests/model-effort.test.tsx",
+      "gallery/tests/model-picker-field.test.tsx",
+      "gallery/tests/model-picker-trigger-sizing.test.tsx",
+      "gallery/tests/composer-source-states.test.tsx",
+      "gallery/tests/model-picker-states.test.tsx",
+      "gallery/tests/model-trigger-group.test.tsx",
+      "gallery/tests/model-picker-navigation.test.tsx",
+      "gallery/tests/model-picker-field-layout.test.tsx",
+      "gallery/tests/model-picker-keyboard.test.tsx",
+      "gallery/tests/model-picker-recent.test.tsx",
+      "gallery/tests/model-picker-scopes.test.tsx",
+      "gallery/tests/model-picker-long-group.test.tsx",
+      "gallery/tests/model-picker-groups.test.tsx",
+      "gallery/tests/model-picker-phone-basics.test.tsx",
+      "gallery/tests/model-picker-tablet.test.tsx",
+      "gallery/tests/model-picker-field-phone.test.tsx",
+      "gallery/tests/model-picker-scopes-touch.test.tsx",
+      "gallery/tests/model-picker-purposes.test.tsx",
+      "gallery/tests/model-picker-keyboard.test.tsx"
+    ],
+    "differences": [
+      "The desktop picker of one list or a search over its models (ComposerSelect parts around nsh-base's command at agentui's searchLook), the trigger (model, tag, thinking step; a pill hugs its words), the thinking slider or switch with its reset, the foot (loading, error with Retry, source with Pin, the app's rows, Manage), the rail of groups beside the shown group's pane (Recent first, its keys, the pane as tall as the taller up to 320 points), recent models, groupLimit with how many more, custom ids (the search's Use row and customInput), several groups' Auto row over the rail, scopes (a rail of tabs at the popup's start) and places (pressed buttons over the lists, a dot, a spinner while their groups come), the rail's sections (headings, folding where onSectionOpenChange is given), a search over every scope's and place's groups with where they are in its headings, and the app's nodes as renderers: a scope's icon, a group's header, labelEnd and icon (its tab, and the trigger with showGroupIcon), a section's icon, the popup's header, triggerEnd and triggerLead's icon.",
+      "Pages of further groups (Back, Escape a page at a time, onPageChange), the purposes page and a purpose's page (its models a list of its own, its settings nsh-base selects with hints), and a touch-first screen's page: Cancel or Back, the title and Done, group cards in a scroll under the search, a group's page (subtitle, header card, its models, the field for an id, thinking steps as radios), the scopes' page; the scope, place, model and thinking held until Done. The face sends every use to the Rust picker.",
+      "The keys' highlight shows its model's thinking, the pointer's the chosen one's: nsh tells the picker of no key the list binds itself (its highlight event carries the item only, nsh-base-0.8.1 src/command.rs:532-536; keys versus pointer is crate-private, src/listbox.rs:403-411), so a highlight moved in the same event as a pointer's move is the pointer's, any other the keys' (agentui's browsing turned round). A letter on a rail's tab goes to the search by key bindings held while the rail has the focus (verified headless by model-picker-groups' GroupKeys).",
+      "Handlers given are flags (choosesEffort, retries, pins, manages); the pin's promise is the face's, answered by pinSave; unset.onSelect is the UnsetSelect event.",
+      "Desktop width follows the main list and any pages that need a rail (336 or 480 points, 384 or 528 with scopes). lazyPages marks pages that can load groups on demand.",
+      "An empty unscoped main page or empty subpage after loading omits search and rail. The empty message and optional custom field remain. Opening or returning to an empty page skips list focus.",
+      "iOS is not yet verified."
+    ]
+  }
+}

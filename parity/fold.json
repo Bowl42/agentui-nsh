@@ -1,0 +1,41 @@
+{
+  "source": "src/hooks/use-fold.tsx",
+  "status": "partial",
+  "differences": [
+    "The Rust fold store tracks choices by key. The gallery exposes the choices through provider methods and change events."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-app-sidebar-tree:Default",
+      "status": "test",
+      "evidence": "gallery/tests/fold-persistence.test.tsx: FoldProvider restores project and location choices across application restarts; gallery/tests/layout.test.tsx: Sidebar folds survive area unmounts"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/shell/fold.rs",
+    "exports": [
+      "FoldProvider"
+    ],
+    "face": [
+      "FoldProvider"
+    ],
+    "evidence": [
+      "gallery/tests/fold-persistence.test.tsx",
+      "gallery/tests/layout.test.tsx",
+      "gallery/tests/shell-row-columns.test.tsx",
+      "gallery/tests/shell-sidebar-complete.test.tsx",
+      "gallery/tests/shell-tree-branches.test.tsx",
+      "gallery/tests/sidebar-groups-phone.test.tsx",
+      "gallery/tests/sidebar-stories.test.tsx",
+      "crates/agentui/tests/shell.rs",
+      "crates/agentui/tests/conversation_find.rs"
+    ],
+    "differences": [
+      "The store is Rust's (crate::shell::fold::FoldStore, one signal of the choices; Rust callers use `use_fold_store()` and its `open`/`set`). useFold, useSetFold and useFoldStore are face values (gallery/shell-face.tsx) over a TSX copy of the choices, which the provider's ref (`set`, `get`, `choices`) and its ValueChange event keep in step with the Rust store that AgentAppSidebar's folds read.",
+      "FoldProvider adds a host view around its children (nsh-core 0.8.1 src/core/components.rs:4511-4525 and src/style.rs:3185-3191). ValueChange preserves the order of first choices.",
+      "AgentApp provides a store when there is none around it (components/agent_app.rs:899), so its sidebar's folds outlive the sidebar's unmounts without a FoldProvider.",
+      "ConversationFind supplies the current match through context. AgentEvent and DiffBlock check the item id and UTF-16 range against plain text before revealing hidden content. FoldStore keeps disclosure choices by key."
+    ]
+  }
+}

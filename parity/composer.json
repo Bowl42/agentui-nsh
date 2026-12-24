@@ -1,0 +1,1127 @@
+{
+  "source": "src/components/composer.tsx",
+  "status": "partial",
+  "differences": [
+    "RichEditor reports draft revisions, key transitions and file drops. Expanded counts use Apple word boundaries or Unicode segmentation unless supplied by the caller."
+  ],
+  "storyScenarios": [
+    {
+      "story": "composer.stories.tsx:EmptyCaret",
+      "status": "test",
+      "evidence": "crates/agentui/tests/composer.rs covers the four-point inset before focus and after Backspace, a single-line long hint and its removal and return during IME updates and cancellation. gallery/tests/composer.test.tsx covers the compact row and cancellation. Overlay regressions pending execution."
+    },
+    {
+      "story": "composer-line.stories.tsx:Phone320",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Phone320 keeps add editor and microphone in a 48 point pill (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Phone375",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Phone375 keeps add editor and microphone in a 48 point pill (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Phone390",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Phone390 keeps add editor and microphone in a 48 point pill (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Phone430",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Phone430 keeps add editor and microphone in a 48 point pill (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Sends",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Sends replaces the idle microphone and restores it after sending (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Running",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Running replaces microphone with Stop until stopped (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:TwoRows",
+      "status": "test",
+      "evidence": "gallery/tests/composer-two-rows.test.tsx: TwoRows keeps model context and microphone in order then yields to Send (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:TwoRowsPicker",
+      "status": "test",
+      "evidence": "gallery/tests/composer.test.tsx: TwoRowsPicker retains expansion after dismissing a real picker"
+    },
+    {
+      "story": "composer-line.stories.tsx:TwoRowsNarrow",
+      "status": "test",
+      "evidence": "gallery/tests/composer-two-rows.test.tsx: TwoRowsNarrow keeps the model whole and never clips a visible provider (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-line.stories.tsx:TwoRows320",
+      "status": "test",
+      "evidence": "gallery/tests/composer-two-rows.test.tsx: TwoRows320 retains the meter and only truncates the model after its number disappears (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-line.stories.tsx:Sheet",
+      "status": "test",
+      "evidence": "gallery/tests/composer-options.test.tsx: Sheet orders file actions and settings and keeps the chosen permission (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-line.stories.tsx:SheetPickers",
+      "status": "test",
+      "evidence": "gallery/tests/composer-options.test.tsx: SheetPickers opens the model directly and keeps permissions before thinking (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-line.stories.tsx:Suggestions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-layout-details.test.tsx: Suggestions accepts a mention from the compact editor"
+    },
+    {
+      "story": "composer-line.stories.tsx:Attachments",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Attachments stay above the compact editor and enable Send (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Off",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Off keeps Send in the full toolbar on a phone (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Wide",
+      "status": "test",
+      "evidence": "gallery/tests/composer-layout-details.test.tsx: Wide exposes Permissions and Send directly at 768 points"
+    },
+    {
+      "story": "composer-line.stories.tsx:On",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: On forces a 44 point pill in a wide desktop window"
+    },
+    {
+      "story": "composer-line.stories.tsx:Shelf",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Shelf leaves the empty phone frame at 48 points (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-line.stories.tsx:Editing",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Editing shows Save and hides idle voice (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-shelf.stories.tsx:ShoulderTab",
+      "status": "test",
+      "evidence": "gallery/tests/composer-extras.test.tsx: ShoulderTab fits its shoulder and marks only changed counts"
+    },
+    {
+      "story": "composer-shelf.stories.tsx:StackedShelves",
+      "status": "test",
+      "evidence": "gallery/tests/composer-layout-details.test.tsx: StackedShelves joins both shelves without a gap and insets them from the frame"
+    },
+    {
+      "story": "composer-shelf.stories.tsx:KeptSetting",
+      "status": "test",
+      "evidence": "gallery/tests/composer-extras.test.tsx: shelf count updates and kept setting dismisses"
+    },
+    {
+      "story": "composer-shelf.stories.tsx:LeadingLine",
+      "status": "test",
+      "evidence": "gallery/tests/composer-leading.test.tsx: LeadingLine shares the 16pt inset between shelf editor and Add; a 1pt border allowance applies to the shelf."
+    },
+    {
+      "story": "composer-shelf.stories.tsx:LeadingLinePhone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-leading.test.tsx: LeadingLinePhone keeps the same inset in a narrow touch composer; headless iOS geometry, native iOS unverified."
+    },
+    {
+      "story": "composer-states.stories.tsx:Idle",
+      "status": "test",
+      "evidence": "gallery/tests/composer-state-details.test.tsx: Idle shows permissions and model while Send is unavailable"
+    },
+    {
+      "story": "composer-states.stories.tsx:NewChat",
+      "status": "test",
+      "evidence": "gallery/tests/composer-context-menu.test.tsx: NewChat shows project and quiet context glyphs above the editor; uses caller-owned shelves content instead of React ComposerContext children."
+    },
+    {
+      "story": "composer-states.stories.tsx:AddMenu",
+      "status": "test",
+      "evidence": "gallery/tests/composer-context-menu.test.tsx: AddMenu uses a 256pt surface with separated file and workspace actions; menu lives in the caller-owned tools slot."
+    },
+    {
+      "story": "composer-states.stories.tsx:Mention",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-layout.test.tsx: Mention uses 32pt desktop rows and 44pt touch targets; desktop headless and macOS, touch dimensions headless only."
+    },
+    {
+      "story": "composer-states.stories.tsx:Commands",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-layout.test.tsx: Commands keeps trailing metadata on a 20pt text line; desktop headless and macOS, touch dimensions headless only."
+    },
+    {
+      "story": "composer-states.stories.tsx:Attachments",
+      "status": "test",
+      "evidence": "gallery/tests/composer-attachment-cards.test.tsx: Attachments keeps card geometry progress and disabled-send reason (headless/macOS): 64pt images, 44pt file cards, 32pt icons, corner removal, accessible upload progress, and inline chips."
+    },
+    {
+      "story": "composer-states.stories.tsx:AttachmentUploadingUnknown",
+      "status": "test",
+      "evidence": "gallery/tests/composer-upload-unknown.test.tsx: AttachmentUploadingUnknown announces uploading and guards Send without blocking editing"
+    },
+    {
+      "story": "composer-states.stories.tsx:RunningQueue",
+      "status": "test",
+      "evidence": "gallery/tests/composer-running-queue.test.tsx: RunningQueue shows timing after its count without changing the region name; desktop headless and macOS, touch dimensions headless only."
+    },
+    {
+      "story": "composer-states.stories.tsx:Editing",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: Editing shows Save and hides idle voice (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer-states.stories.tsx:EditingCancel",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: EditingCancel gives Escape to the edit callback"
+    },
+    {
+      "story": "composer-states.stories.tsx:ModelEffort",
+      "status": "test",
+      "evidence": "gallery/tests/composer-source-states.test.tsx: ModelEffort opens the real model picker from the composer"
+    },
+    {
+      "story": "composer-states.stories.tsx:Permissions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-source-states.test.tsx: Permissions opens with Ask first selected"
+    },
+    {
+      "story": "composer-states.stories.tsx:PermissionsChoose",
+      "status": "test",
+      "evidence": "gallery/tests/composer-source-states.test.tsx: PermissionsChoose closes the picker and updates the trigger"
+    },
+    {
+      "story": "composer-states.stories.tsx:ContextCost",
+      "status": "test",
+      "evidence": "gallery/tests/composer-context-cost.test.tsx: ContextCost ends the popup at Send and retains its compact action (headless/macOS). The popup clears the whole composer by 8pt; Escape returns focus, Space reopens, and an outside press dismisses it."
+    },
+    {
+      "story": "composer-states.stories.tsx:Voice",
+      "status": "test",
+      "evidence": "gallery/tests/composer-state-details.test.tsx: Voice names the recording time and leaves twelve points before Done"
+    },
+    {
+      "story": "composer-states.stories.tsx:VoiceDone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-state-details.test.tsx: VoiceDone keeps a transcript editable and Escape cancels a second take"
+    },
+    {
+      "story": "composer-states.stories.tsx:History",
+      "status": "test",
+      "evidence": "gallery/tests/composer-history.test.tsx: History recalls newest first and announces older positions"
+    },
+    {
+      "story": "composer-states.stories.tsx:HistoryBack",
+      "status": "test",
+      "evidence": "gallery/tests/composer-history.test.tsx: HistoryBack restores the draft on Escape and keeps a recalled edit"
+    },
+    {
+      "story": "composer-states.stories.tsx:SecretDetected",
+      "status": "test",
+      "evidence": "gallery/tests/composer-secret.test.tsx: SecretDetected balances choices and marks detected text as code"
+    },
+    {
+      "story": "composer-states.stories.tsx:SecretSaved",
+      "status": "test",
+      "evidence": "gallery/tests/composer-secret.test.tsx: SecretSaved replaces detected text with the caller reference"
+    },
+    {
+      "story": "composer-states.stories.tsx:CouldNotSend",
+      "status": "test",
+      "evidence": "gallery/tests/composer-source-states.test.tsx: CouldNotSend describes the retained draft with the failure"
+    },
+    {
+      "story": "composer-states.stories.tsx:CouldNotSendRetry",
+      "status": "test",
+      "evidence": "gallery/tests/composer-source-states.test.tsx: CouldNotSendRetry calls the application without discarding its draft"
+    },
+    {
+      "story": "composer-states.stories.tsx:Drop",
+      "status": "gap",
+      "evidence": "gallery/tests/composer-drops.test.tsx exercises file insertion and inline versus row placement. The intermediate hover and precise caret target remain unverified (nsh-core 0.8.1 src/element/events.rs:16-53)."
+    },
+    {
+      "story": "composer-states.stories.tsx:InlineCompletion",
+      "status": "test",
+      "evidence": "gallery/tests/composer-completion.test.tsx: InlineCompletion shows the caller ending without changing the value"
+    },
+    {
+      "story": "composer-states.stories.tsx:InlineCompletionTab",
+      "status": "test",
+      "evidence": "gallery/tests/composer-completion.test.tsx: InlineCompletionTab accepts the ending before submission"
+    },
+    {
+      "story": "composer-states.stories.tsx:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-options.test.tsx: Phone folds permissions and context into Options while keeping the model (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-states.stories.tsx:PhoneOptions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-options.test.tsx: PhoneOptions shows named settings and a native swipe handle (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-states.stories.tsx:PhoneOptionsPermissions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-options.test.tsx: PhoneOptionsPermissions replaces the options sheet with the permission list (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-states.stories.tsx:Narrow",
+      "status": "test",
+      "evidence": "gallery/tests/composer-toolbar.test.tsx: Narrow anchors folded permissions above its own composer"
+    },
+    {
+      "story": "composer-states.stories.tsx:Narrowing",
+      "status": "test",
+      "evidence": "gallery/tests/composer-toolbar.test.tsx: Narrowing yields hints, labels, then optional tools by composer width (headless and macOS; phone-sized composer in a desktop window)"
+    },
+    {
+      "story": "composer-states.stories.tsx:Crowded",
+      "status": "test",
+      "evidence": "gallery/tests/composer-toolbar.test.tsx: Crowded folds intrinsic overflow and unfolds when room returns (headless and macOS; phone-sized composer in a desktop window)"
+    },
+    {
+      "story": "composer-states.stories.tsx:CompactFoldsWide",
+      "status": "test",
+      "evidence": "gallery/tests/composer-toolbar.test.tsx: CompactFoldsWide retains complete tool values without options (headless and macOS; phone-sized composer in a desktop window)"
+    },
+    {
+      "story": "composer-states.stories.tsx:CompactFoldsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-toolbar.test.tsx: CompactFoldsPhone retains compact meters and opens the breakdown (headless and macOS; phone-sized composer in a desktop window)"
+    },
+    {
+      "story": "composer-states.stories.tsx:FenceTabAcceptsCompletion",
+      "status": "test",
+      "evidence": "gallery/tests/composer-completion.test.tsx: FenceTabAcceptsCompletion wins over code indentation"
+    },
+    {
+      "story": "composer-states.stories.tsx:FencePasteSecret",
+      "status": "test",
+      "evidence": "gallery/tests/composer-secret.test.tsx: FencePasteSecret offers saving for pasted text inside code"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:Approval",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: Approval hides the composer retains its files and restores editor focus after deciding"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SetAside",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: SetAside retains the selected answer draft attachment and focus through repeated visits"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SeveralWaiting",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-waiting.test.tsx: SeveralWaiting advances approvals before the question and focuses each replacement"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-phone.test.tsx: Phone keeps the approval at the foot with a full-width primary action (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SeveralQuestions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-questions.test.tsx: SeveralQuestions answers and skips through the keyboard then restores the composer"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SeveralQuestionsByPointer",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-questions.test.tsx: SeveralQuestionsByPointer keeps answers through Previous and supports dismissal"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SeveralQuestionsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/questionnaire-navigation.test.tsx: SeveralQuestionsPhone places the primary above aligned forty-four-point secondary actions (headless iOS; native iOS unverified)."
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SeveralQuestionsAsking",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-questions.test.tsx: SeveralQuestionsAsking uses a 40 point header and compact question rows (headless/macOS). Title/shortcut/label insets are 16/17/37pt and described rows are 46pt; row gaps use the port 4pt grid. The fixture also verifies focus, semantic progress and Next."
+    },
+    {
+      "story": "composer-takeover.stories.tsx:Dark",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: Dark keeps the request in the same composer space and gives it focus"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:ArrivesWhileTyping",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: ArrivesWhileTyping holds keystrokes until the pause then focuses the undecided request"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:BlurReleases",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: BlurReleases reveals the held request without stealing outside focus"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:ArrivesWhileIdle",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: ArrivesWhileIdle reveals and focuses the request without a held hint"
+    },
+    {
+      "story": "composer-takeover.stories.tsx:SendReleases",
+      "status": "test",
+      "evidence": "gallery/tests/composer-takeover-flow.test.tsx: SendReleases reveals the held request without deciding it"
+    },
+    {
+      "story": "composer-voice.stories.tsx:Tapped",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: Tapped announces recording time and Done inserts at the caret"
+    },
+    {
+      "story": "composer-voice.stories.tsx:Live",
+      "status": "test",
+      "evidence": "gallery/tests/composer-live.test.tsx: Live aligns the meter with editor-sized words and Done retains them"
+    },
+    {
+      "story": "composer-voice.stories.tsx:LiveListening",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: LiveListening keeps the listening label until recognizer words arrive"
+    },
+    {
+      "story": "composer-voice.stories.tsx:LiveOnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-live-touch.test.tsx: LiveOnAPhone aligns the recording dot and caps a long transcript at eight lines"
+    },
+    {
+      "story": "composer-voice.stories.tsx:Held",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: Held sends a completed take and returns typing to an empty editor (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HeldSlidBack",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: HeldSlidBack cancels on release and restores typing (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HeldBriefly",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: HeldBriefly leaves tapped recording active with Done focused (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HeldSpace",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). gallery/tests/composer-mic-hold.test.tsx covers pointer holds. The separate physical Space press and release still need verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HeldSpaceEscape",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). gallery/tests/composer-mic-hold.test.tsx covers pointer holds. The separate physical Space press and release still need verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:Limit",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: Limit counts down and finishes into the draft with typing focus"
+    },
+    {
+      "story": "composer-voice.stories.tsx:Denied",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: Denied announces permission settings and Dismiss returns to typing"
+    },
+    {
+      "story": "composer-voice.stories.tsx:NoMicrophone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: NoMicrophone announces the missing device and typing dismisses it"
+    },
+    {
+      "story": "composer-voice.stories.tsx:TranscriptionFailed",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: TranscriptionFailed focuses Retry and keyboard activation keeps the take"
+    },
+    {
+      "story": "composer-voice.stories.tsx:LiveInADraft",
+      "status": "test",
+      "evidence": "gallery/tests/composer-live.test.tsx: LiveInADraft displays a read-only combined line and restores its caret"
+    },
+    {
+      "story": "composer-voice.stories.tsx:LiveInTheMiddle",
+      "status": "test",
+      "evidence": "gallery/tests/composer-live.test.tsx: LiveInTheMiddle shows both sides and leaves the caret before the suffix; gallery/tests/composer-live-caret.test.tsx: LiveInTheMiddle restores the macOS caret before the draft suffix. Native caret typing is macOS-only: headless Input appends keys despite setSelection."
+    },
+    {
+      "story": "composer-voice.stories.tsx:LiveOverASelection",
+      "status": "test",
+      "evidence": "gallery/tests/composer-live.test.tsx: LiveOverASelection replaces selected text in the preview and final draft"
+    },
+    {
+      "story": "composer-voice.stories.tsx:LiveBesideJapanese",
+      "status": "test",
+      "evidence": "gallery/tests/composer-live.test.tsx: LiveBesideJapanese adds no artificial separator before recognized words"
+    },
+    {
+      "story": "composer-voice.stories.tsx:TappedInADraft",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: TappedInADraft keeps the draft below the recording meter and appends words"
+    },
+    {
+      "story": "composer-voice.stories.tsx:HeldInADraft",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: HeldInADraft previews and inserts at the saved middle caret (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:TranscriptionFailedInADraft",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: TranscriptionFailedInADraft retains the words and retries into the saved caret"
+    },
+    {
+      "story": "composer-voice.stories.tsx:Inputs",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: Inputs refreshes devices on open and remembers the chosen microphone"
+    },
+    {
+      "story": "composer-voice.stories.tsx:InputsKeyboard",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: InputsKeyboard chooses the last device and restores keyboard activation"
+    },
+    {
+      "story": "composer-voice.stories.tsx:InputsOnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone-touch.test.tsx: InputsOnAPhone places a tall chevron after the mic and chooses from a titled sheet (headless iOS; native iOS unverified). The chooser has 2pt vertical and 10pt trailing hit slop, none toward the mic."
+    },
+    {
+      "story": "composer-voice.stories.tsx:InputsUnnamed",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: InputsUnnamed numbers unnamed devices and falls back for an unplugged selection"
+    },
+    {
+      "story": "composer-voice.stories.tsx:InputsWhileStarting",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: InputsWhileStarting disables device changes until startup completes"
+    },
+    {
+      "story": "composer-voice.stories.tsx:FocusAfterCancel",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: FocusAfterCancel restores the caret after the retained draft"
+    },
+    {
+      "story": "composer-voice.stories.tsx:FocusAfterEscape",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: FocusAfterEscape cancels from Done and restores editor typing"
+    },
+    {
+      "story": "composer-voice.stories.tsx:FocusAfterHeldEscape",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: FocusAfterHeldEscape cancels once and ignores the later release (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:FocusAfterFailure",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dictation.test.tsx: FocusAfterFailure cancels Retry and restores the empty editor"
+    },
+    {
+      "story": "composer-voice.stories.tsx:FocusBesideATool",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: FocusBesideATool finishes into the editor without opening its adjacent tooltip (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:FocusBesideAToolSpace",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). gallery/tests/composer-mic-hold.test.tsx covers pointer holds. The separate physical Space press and release still need verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutHeld",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutHeld sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutDefaultLabel",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutDefaultLabel sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutTapped",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutTapped sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutWithAKey",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutWithAKey sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutEscape",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutEscape sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutWindowBlur",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutWindowBlur sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:ShortcutTwoComposers",
+      "status": "gap",
+      "evidence": "Composer listens for key down and up (composer.rs:2960-2961, nsh-core 0.8.1 src/element/builder.rs:2054-2068). composer/voice.rs:845-947 handles shortcut transitions. crates/agentui/tests/composer_polish.rs exercises the shortcut inputs. The full ShortcutTwoComposers sequence needs native verification."
+    },
+    {
+      "story": "composer-voice.stories.tsx:Ready",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: Ready describes the open microphone and places its dot past the glyph"
+    },
+    {
+      "story": "composer-voice.stories.tsx:NotReady",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: NotReady removes the indicator and ready description"
+    },
+    {
+      "story": "composer-voice.stories.tsx:Starting",
+      "status": "test",
+      "evidence": "gallery/tests/composer-microphone.test.tsx: Starting is busy with a spinner before the recording even with reduced motion"
+    },
+    {
+      "story": "composer-voice.stories.tsx:StartingLetGo",
+      "status": "test",
+      "evidence": "gallery/tests/composer-mic-hold.test.tsx: StartingLetGo lets slow startup complete as tapped recording (headless responder)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalk",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: held release sends only the take and preserves the draft; gallery/tests/composer-talk-pane.test.tsx verifies upward transcript growth without target movement; composer-talk-overlay.test.tsx checks time and target spacing. Touch gestures are headless; native iOS selection remains unverified."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkTyping",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold-keyboard.test.tsx: HoldToTalkTyping leaves editor touches alone and restores typing after a toolbar take; headless keyboardFrame simulation, native iOS unverified."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkFocusedNoKeyboard",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold-keyboard.test.tsx: HoldToTalkFocusedNoKeyboard owns editor release even after keyboard focus; native responder overlay prevents text from receiving the held release; headless touch, native iOS unverified."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkEdit",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx checks slide to Edit inserts the result without sending. Physical iOS remains unverified."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkCancel",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: slide to Cancel drops the take and slide to Edit inserts without sending (headless touch driver; native iOS not verified)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkNotAPress",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkNotAPress ignores taps scrolling and presses on a toolbar control; gallery/tests/composer-hold-mouse.test.tsx: HoldToTalkNotAPress ignores a held mouse on composer padding; custom mouse-hold duration is headless-only because the macOS driver rejects it; macOS verifies its ordinary drag path."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkDelay",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkDelay waits for the configured threshold (headless touch driver; native iOS not verified)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkInterrupted",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: a second finger cancels and later release cannot submit; system cancellation drops a held take without submission; backgrounding inserts the take for editing instead of sending (headless touch driver; native iOS not verified)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkStarting",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkStarting announces busy before release cancels and ignores late completion"
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkTry",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: held release sends only the take and preserves the draft; slide to Cancel drops the take and slide to Edit inserts without sending (headless touch; native iOS unverified)"
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkStartingCancel",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkStartingCancel allows cancellation before recorder startup and keeps Edit disabled"
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkWhileFinishing",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkWhileFinishing starts the queued hold after the previous take completes; releasing a queued hold early does not cancel the finishing take (headless iOS)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkInAPane",
+      "status": "test",
+      "evidence": "gallery/tests/composer-talk-pane.test.tsx: HoldToTalkInAPane dims the window and centers its arc and targets over the pane (headless and macOS presentation; native iOS unverified)."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkNoLoupe",
+      "status": "gap",
+      "evidence": "gallery/tests/composer-hold-keyboard.test.tsx exercises the editor and toolbar focus cases. Physical iOS magnifier behavior remains unverified."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkNoLoupeTyping",
+      "status": "gap",
+      "evidence": "gallery/tests/composer-hold-keyboard.test.tsx exercises the editor and toolbar focus cases. Physical iOS magnifier behavior remains unverified."
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkLimit",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkLimit counts down over the conversation and sends at the limit"
+    },
+    {
+      "story": "composer-voice.stories.tsx:HoldToTalkOff",
+      "status": "test",
+      "evidence": "gallery/tests/composer-hold.test.tsx: HoldToTalkOff leaves long touches to the editor (headless touch driver; native iOS not verified)."
+    },
+    {
+      "story": "composer.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: Default keeps empty Send unavailable and sends multiline text before Stop; unavailable Send uses accessibilityState without disabling keyboard focus."
+    },
+    {
+      "story": "composer.stories.tsx:KeepsFocus",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: KeepsFocus returns to the editor through Send Stop and Stopping (intentional native policy; source retains button focus)"
+    },
+    {
+      "story": "composer.stories.tsx:Composing",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rich.test.tsx: rich Composing does not submit and Shift Enter preserves a line"
+    },
+    {
+      "story": "composer.stories.tsx:ComposingWhileRunning",
+      "status": "test",
+      "evidence": "gallery/tests/composer.test.tsx: composer does not send or stop while composing"
+    },
+    {
+      "story": "composer.stories.tsx:FollowUp",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: FollowUp keeps Stop and Send at the toolbar end and sends without ending the turn"
+    },
+    {
+      "story": "composer.stories.tsx:FollowUpQueue",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: FollowUpQueue sends queue and modifier Enter steers"
+    },
+    {
+      "story": "composer.stories.tsx:FollowUpSteer",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: FollowUpSteer sends steer and modifier Enter queues"
+    },
+    {
+      "story": "composer.stories.tsx:FollowUpModifierClick",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: FollowUpModifierClick inverts the queue and ordinary click queues again (headless; native modifier holding unsupported by test driver)"
+    },
+    {
+      "story": "composer.stories.tsx:Running",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: Running rejects Enter without follow ups; asserts the 14pt Stop glyph"
+    },
+    {
+      "story": "composer.stories.tsx:Stopping",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: Stopping ignores Escape and disables Stop"
+    },
+    {
+      "story": "composer.stories.tsx:EnterAddsLine",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: EnterAddsLine sends the newline only when the button is pressed"
+    },
+    {
+      "story": "composer.stories.tsx:TouchEnter",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: TouchEnter adds a newline by default (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer.stories.tsx:TouchEnterSends",
+      "status": "test",
+      "evidence": "gallery/tests/composer-line.test.tsx: TouchEnterSends submits when explicitly enabled (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer.stories.tsx:Disabled",
+      "status": "test",
+      "evidence": "gallery/tests/composer-disabled.test.tsx: Disabled dims once and keeps every attachment entry point unavailable; desktop headless and macOS, touch dimensions headless only."
+    },
+    {
+      "story": "composer.stories.tsx:NotDimmed",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: NotDimmed keeps an empty composer's surface fully opaque"
+    },
+    {
+      "story": "composer.stories.tsx:WithError",
+      "status": "gap",
+      "evidence": "The editor frame supplies the error as an accessibility description. Invalid-state announcement needs a native check (nsh-testing 0.8.1 src/screen.rs:425-457)."
+    },
+    {
+      "story": "composer.stories.tsx:LongText",
+      "status": "test",
+      "evidence": "gallery/tests/composer-stories.test.tsx: LongText caps the editor at eight lines while retaining all eighty lines"
+    },
+    {
+      "story": "composer.stories.tsx:Mention",
+      "status": "gap",
+      "evidence": "gallery/tests/composer-rich.test.tsx covers count, selection wrap, insertion and send. Verify the active-descendant relationship with assistive technology."
+    },
+    {
+      "story": "composer.stories.tsx:MentionKeys",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-states.test.tsx: MentionKeys chooses by Tab and pointer while Escape preserves a running turn"
+    },
+    {
+      "story": "composer.stories.tsx:NotAMention",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rich.test.tsx: NotAMention rejects embedded email triggers and trailing spaces; NotAMention sends an unmatched trigger as plain text"
+    },
+    {
+      "story": "composer.stories.tsx:ExecuteOnSelect",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-states.test.tsx: ExecuteOnSelect runs commands at the caret without sending and preserves ordinary atoms"
+    },
+    {
+      "story": "composer.stories.tsx:NestedSuggestions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-nested.test.tsx: NestedSuggestions navigates groups without consuming the trigger"
+    },
+    {
+      "story": "composer.stories.tsx:NestedSuggestionsPhone",
+      "status": "test",
+      "evidence": "gallery/tests/composer-nested.test.tsx: NestedSuggestionsPhone spans its composer and returns focus after heading presses (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "composer.stories.tsx:ComposingInSuggestions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rich.test.tsx: composition inside suggestions neither chooses nor sends"
+    },
+    {
+      "story": "composer.stories.tsx:DeleteMention",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rich-editing.test.tsx: DeleteMention selects an atom, removes it whole and restores it with Undo"
+    },
+    {
+      "story": "composer.stories.tsx:SuggestionStates",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-states.test.tsx: SuggestionStates announces loading without selectable options"
+    },
+    {
+      "story": "composer.stories.tsx:SuggestionsFailed",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-states.test.tsx: SuggestionsFailed announces the caller error inside the suggestion list"
+    },
+    {
+      "story": "composer.stories.tsx:NoSuggestions",
+      "status": "test",
+      "evidence": "gallery/tests/composer-suggestion-states.test.tsx: NoSuggestions announces no matches and Enter sends the unmatched query"
+    },
+    {
+      "story": "composer.stories.tsx:Insert",
+      "status": "test",
+      "evidence": "gallery/tests/composer-insert.test.tsx: Insert places a caller quote at the retained caret and restores typing"
+    },
+    {
+      "story": "composer.stories.tsx:Restore",
+      "status": "test",
+      "evidence": "gallery/tests/composer-atoms.test.tsx: Restore preserves duplicate mentions files and links in the ordered draft (headless/macOS); composerText supports custom atom serialization."
+    },
+    {
+      "story": "composer.stories.tsx:ChipLines",
+      "status": "test",
+      "evidence": "gallery/tests/composer-nodeviews.test.tsx: ChipLines wraps below line height with readable contrast light/dark. Native macOS verifies intrinsic wrapping and 28pt rows; headless verifies resolved contrast because node-view advances are placeholders."
+    },
+    {
+      "story": "composer.stories.tsx:Attach",
+      "status": "test",
+      "evidence": "gallery/tests/composer-nodeviews.test.tsx: Attach aligns the icon and keeps native image selection deletion and repeat picking"
+    },
+    {
+      "story": "composer.stories.tsx:PickFilesShortcut",
+      "status": "test",
+      "evidence": "gallery/tests/composer-layout-details.test.tsx: PickFilesShortcut invokes the Attach callback and honors the file limit"
+    },
+    {
+      "story": "composer.stories.tsx:Accept",
+      "status": "test",
+      "evidence": "gallery/tests/composer-paste-files.test.tsx: Accept rejects nonmatching MIME types after the picker returns"
+    },
+    {
+      "story": "composer.stories.tsx:FilesOnly",
+      "status": "test",
+      "evidence": "gallery/tests/composer-files.test.tsx: FilesOnly enables Send after attachment selection and submits the file identity"
+    },
+    {
+      "story": "composer.stories.tsx:Paste",
+      "status": "test",
+      "evidence": "gallery/tests/composer-paste-files.test.tsx: Paste retains three file batches and accompanying text in caret order (headless/macOS). Native clipboard files and plain text replace browser URI-list transport; attachment names come from the native clipboard."
+    },
+    {
+      "story": "composer.stories.tsx:PasteLongText",
+      "status": "test",
+      "evidence": "gallery/tests/composer-paste-files.test.tsx: PasteLongText makes a text file with exact bytes but preserves short text"
+    },
+    {
+      "story": "composer.stories.tsx:PasteLongTextNotTaken",
+      "status": "test",
+      "evidence": "gallery/tests/composer-paste-files.test.tsx: PasteLongTextNotTaken stays text when text files are rejected"
+    },
+    {
+      "story": "composer.stories.tsx:PasteLongTextNoFiles",
+      "status": "test",
+      "evidence": "gallery/tests/composer-state-details.test.tsx: PasteLongTextNoFiles retains a long text paste without an attachment handler"
+    },
+    {
+      "story": "composer.stories.tsx:Drop",
+      "status": "gap",
+      "evidence": "gallery/tests/composer-drops.test.tsx exercises file insertion and inline versus row placement. The intermediate hover and precise caret target remain unverified (nsh-core 0.8.1 src/element/events.rs:16-53)."
+    },
+    {
+      "story": "composer.stories.tsx:DropData",
+      "status": "gap",
+      "evidence": "The composer listens on its mounted file-drop surface (composer.rs:2986, nsh-core 0.8.1 src/element/events.rs:16-53). The browser data-transfer, text drag and window-wide paths differ."
+    },
+    {
+      "story": "composer.stories.tsx:DragText",
+      "status": "gap",
+      "evidence": "The composer listens on its mounted file-drop surface (composer.rs:2986, nsh-core 0.8.1 src/element/events.rs:16-53). The browser data-transfer, text drag and window-wide paths differ."
+    },
+    {
+      "story": "composer.stories.tsx:AppTakesEvents",
+      "status": "gap",
+      "evidence": "gallery/tests/composer-drops.test.tsx verifies cancellation of file reading and paste. Cancellation throughout the drag lifecycle remains unverified."
+    },
+    {
+      "story": "composer.stories.tsx:FileLimit",
+      "status": "test",
+      "evidence": "gallery/tests/composer-files.test.tsx: FileLimit disables only Attach and removal restores it"
+    },
+    {
+      "story": "composer.stories.tsx:NoFiles",
+      "status": "test",
+      "evidence": "gallery/tests/composer-files.test.tsx: NoFiles omits the attachment entry point while retaining normal text entry; native file paste adds nothing and no file-drop listener is registered"
+    },
+    {
+      "story": "composer.stories.tsx:SlowPageTyping",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rich-editing.test.tsx: SlowPageTyping keeps every key while caller values arrive late"
+    },
+    {
+      "story": "composer.stories.tsx:FilesInText",
+      "status": "test",
+      "evidence": "gallery/tests/composer-nodeviews.test.tsx: FilesInText renders inline image and intrinsic file and link details"
+    },
+    {
+      "story": "composer.stories.tsx:UploadStates",
+      "status": "test",
+      "evidence": "gallery/tests/composer-nodeviews.test.tsx: UploadStates renders proportional foot progress and selects the failed card"
+    },
+    {
+      "story": "composer.stories.tsx:RetryOrRemove",
+      "status": "test",
+      "evidence": "gallery/tests/composer-atoms.test.tsx: RetryOrRemove keeps the selected failed card open for retry then restores editor focus on removal"
+    },
+    {
+      "story": "composer.stories.tsx:SelectChip",
+      "status": "test",
+      "evidence": "gallery/tests/composer-atoms.test.tsx: file selection opens without sending and arrows navigate around it; SelectChip typing inserts after the selected file instead of replacing it; SelectChip second Backspace removes the selected file and Undo restores it (headless/macOS). Logical chip selection keeps a native caret after the chip; its card and live description announce selection."
+    },
+    {
+      "story": "composer.stories.tsx:PasteLink",
+      "status": "test",
+      "evidence": "gallery/tests/composer-links.test.tsx: PasteLink resolves metadata and switches plain link and preview before sending"
+    },
+    {
+      "story": "composer.stories.tsx:PasteLinkResolving",
+      "status": "test",
+      "evidence": "gallery/tests/composer-links.test.tsx: PasteLinkResolving retains an inline spinner while surrounding text grows"
+    },
+    {
+      "story": "composer.stories.tsx:PasteLinkFails",
+      "status": "test",
+      "evidence": "gallery/tests/composer-links.test.tsx: PasteLinkFails restores the address and does not resolve mixed prose (headless/macOS). Failed resolution retains editable text; later successful resolution and mixed prose are verified."
+    },
+    {
+      "story": "composer.stories.tsx:LinkKinds",
+      "status": "test",
+      "evidence": "gallery/tests/composer-link-kinds.test.tsx: LinkKinds opens a chip-aligned metadata card and restores its address"
+    },
+    {
+      "story": "composer.stories.tsx:Row",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rows.test.tsx: Row keeps compact chips on one line and reveals overflow (headless/macOS). attachmentVariant opts into chips or tiles; cards use fixed 152pt widths rather than measured text widths. Native horizontal Scroll snaps at 72pt; keyboard removal advances focus."
+    },
+    {
+      "story": "composer.stories.tsx:RowFiles",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rows.test.tsx: RowFiles picks images and cards expands overflow retries and removes without losing text (headless/macOS). attachmentVariant opts into chips or tiles; cards use fixed 152pt widths rather than measured text widths. Native horizontal Scroll snaps at 72pt; keyboard removal advances focus."
+    },
+    {
+      "story": "composer.stories.tsx:DropAroundText",
+      "status": "test",
+      "evidence": "gallery/tests/composer-drops.test.tsx: DropAroundText keeps toolbar drops in a row and editor drops inline (headless/macOS). Native page coordinates route drops by measured editor bounds; subsequent typing preserves the row attachment. The driver drops at target centers rather than a specified text offset."
+    },
+    {
+      "story": "composer.stories.tsx:WindowDrops",
+      "status": "gap",
+      "evidence": "The composer listens on its mounted file-drop surface (composer.rs:2986, nsh-core 0.8.1 src/element/events.rs:16-53). The browser data-transfer, text drag and window-wide paths differ."
+    },
+    {
+      "story": "composer.stories.tsx:ExpandPreviewProps",
+      "status": "test",
+      "evidence": "gallery/tests/composer-expanded.test.tsx: ExpandPreviewProps applies the heading offset once and exposes level four; Markdown owns headingOffset and publishes native heading levels."
+    },
+    {
+      "story": "composer.stories.tsx:Expand",
+      "status": "test",
+      "evidence": "gallery/tests/composer-expanded.test.tsx checks draft retention across preview, writing and collapse. The shortcut is supplied through a tooltip or description."
+    },
+    {
+      "story": "composer.stories.tsx:ExpandedWhileRunning",
+      "status": "test",
+      "evidence": "gallery/tests/composer-expanded.test.tsx: ExpandedWhileRunning consumes only the first Escape; the second still stops the running response."
+    },
+    {
+      "story": "composer.stories.tsx:NoPlaceholder",
+      "status": "test",
+      "evidence": "gallery/tests/composer-source-states.test.tsx: NoPlaceholder leaves the empty editor without a visible hint"
+    },
+    {
+      "story": "composer.stories.tsx:Touch",
+      "status": "test",
+      "evidence": "gallery/tests/composer-upload-unknown.test.tsx: Touch keeps large auxiliary targets and a thirty-six point Send control (headless iOS; actual bounds and actions, not off-center native taps; native iOS unverified)"
+    },
+    {
+      "story": "composer.stories.tsx:Sent",
+      "status": "test",
+      "evidence": "gallery/tests/composer-message.test.tsx: Sent keeps inline files actionable and links addressable (headless/macOS). ComposerMessage uses read-only RichEditor node views with 24pt native Button chips and native Link activation; native read-only editor semantics replace the web message container."
+    },
+    {
+      "story": "composer.stories.tsx:PasteAsBar",
+      "status": "test",
+      "evidence": "gallery/tests/composer-links.test.tsx: PasteAsBar floats above the editor and Escape returns to the draft (headless/macOS). Native Overlay anchors above the editor; it does not follow an individual inline chip."
+    },
+    {
+      "story": "composer.stories.tsx:Expanded",
+      "status": "test",
+      "evidence": "gallery/tests/composer-markdown.test.tsx: Expanded rich source decorates headings markers and fenced code; expanded paragraph conversion preserves the caret when returning to plain source. Actual line geometry is asserted headless/macOS (36pt heading-to-paragraph, 24pt list rows, 20pt code rows)."
+    },
+    {
+      "story": "composer.stories.tsx:ExpandedWords",
+      "status": "test",
+      "evidence": "crates/agentui/tests/composer.rs checks the expanded multilingual draft count using Apple word boundaries on Apple platforms and Unicode segmentation elsewhere."
+    },
+    {
+      "story": "composer.stories.tsx:ExpandedTyping",
+      "status": "test",
+      "evidence": "gallery/tests/composer-markdown.test.tsx: expanded typing updates decorations around mentions and Undo preserves the fence; history({ newGroupDelay: 0 }) restores each of three deleted fence markers in a separate undo, including on macOS."
+    },
+    {
+      "story": "composer.stories.tsx:ExpandedPreview",
+      "status": "test",
+      "evidence": "gallery/tests/composer-expanded.test.tsx: ExpandPreviewProps applies the heading offset once and exposes level four"
+    },
+    {
+      "story": "composer.stories.tsx:FenceEnter",
+      "status": "test",
+      "evidence": "gallery/tests/composer-fences.test.tsx: FenceEnter keeps code indentation and leaves the closing fence before sending"
+    },
+    {
+      "story": "composer.stories.tsx:FenceEnterTwoBlankLines",
+      "status": "test",
+      "evidence": "gallery/tests/composer-fences.test.tsx: FenceEnterTwoBlankLines closes the fence without submitting; one Undo restores precisely the two blank lines, then Enter recloses and sends (headless and macOS). Native closeHistory$ metadata separates the edit."
+    },
+    {
+      "story": "composer.stories.tsx:FenceEnterNotSending",
+      "status": "test",
+      "evidence": "gallery/tests/composer-fences.test.tsx: FenceEnterNotSending leaves code open and modifier Enter sends explicitly"
+    },
+    {
+      "story": "composer.stories.tsx:FenceTab",
+      "status": "test",
+      "evidence": "gallery/tests/composer-fences.test.tsx: FenceTab indents selected code and returns to focus navigation in prose (headless and macOS); native selection offsets map through indentation, and prose Tab explicitly focuses Attach."
+    },
+    {
+      "story": "composer.stories.tsx:FencePaste",
+      "status": "test",
+      "evidence": "gallery/tests/composer-links.test.tsx: FencePaste keeps URLs long code and mention triggers as text (headless/macOS), then resolves a prose URL after sending the code."
+    },
+    {
+      "story": "composer.stories.tsx:FenceEnterExistingClose",
+      "status": "test",
+      "evidence": "gallery/tests/composer-fences.test.tsx: FenceEnterExistingClose reuses the closing line after two blank lines"
+    },
+    {
+      "story": "composer.stories.tsx:FenceEnterTildes",
+      "status": "test",
+      "evidence": "gallery/tests/composer-fences.test.tsx: FenceEnterTildes repeats the unindented opening marker length"
+    },
+    {
+      "story": "composer.stories.tsx:AttachmentTiles",
+      "status": "test",
+      "evidence": "gallery/tests/composer-rows.test.tsx: AttachmentTiles keeps 64 point images scrolling separately from file cards (headless/macOS). attachmentVariant opts into chips or tiles; cards use fixed 152pt widths rather than measured text widths. Native horizontal Scroll snaps at 72pt; keyboard removal advances focus."
+    },
+    {
+      "story": "composer.stories.tsx:QuoteChip",
+      "status": "test",
+      "evidence": "gallery/tests/composer-quote.test.tsx: QuoteChip selects opens and removes a quote while retaining its plain serialization"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/composer.rs",
+    "exports": [
+      "Composer",
+      "ComposerAttachments",
+      "ComposerEditor",
+      "ComposerToolbar",
+      "ComposerButton",
+      "ComposerSubmit",
+      "ComposerHistoryHint",
+      "ComposerPinned",
+      "ComposerTools",
+      "ComposerSpacer",
+      "ComposerTakeover",
+      "ComposerVoice",
+      "ComposerVoiceSlot"
+    ],
+    "face": [
+      "Composer",
+      "ComposerTakeover"
+    ],
+    "evidence": [
+      "crates/agentui/tests/composer.rs",
+      "gallery/tests/composer-stories.test.tsx",
+      "gallery/tests/composer-submit-shape.test.tsx",
+      "gallery/tests/composer-follow-up-stop.test.tsx",
+      "gallery/tests/composer-queue.test.tsx",
+      "gallery/tests/composer-line.test.tsx",
+      "gallery/tests/composer-two-rows.test.tsx",
+      "gallery/tests/composer-history.test.tsx",
+      "gallery/tests/composer-fences.test.tsx",
+      "gallery/tests/composer-rich.test.tsx",
+      "gallery/tests/composer-suggestion-states.test.tsx",
+      "gallery/tests/composer-nested.test.tsx",
+      "gallery/tests/composer-secret.test.tsx",
+      "gallery/tests/composer-dictation.test.tsx",
+      "gallery/tests/composer-microphone.test.tsx",
+      "gallery/tests/composer-mic-hold.test.tsx",
+      "gallery/tests/composer-hold.test.tsx",
+      "gallery/tests/composer-live.test.tsx",
+      "gallery/tests/composer-rich-live.test.tsx",
+      "gallery/tests/attachment-states.test.tsx",
+      "gallery/tests/composer-upload-unknown.test.tsx",
+      "gallery/tests/composer-chip-widths.test.tsx",
+      "gallery/tests/composer-attachment-cards.test.tsx",
+      "gallery/tests/composer-paste-files.test.tsx",
+      "gallery/tests/composer-drops.test.tsx",
+      "gallery/tests/composer-rows.test.tsx",
+      "gallery/tests/composer-system-picker.test.tsx"
+    ],
+    "differences": [
+      "agentui's parts on nsh-base's RichEditor; the TSX face (gallery/composer-face.tsx) composes them from the TSX library's single Composer, every prop on the Rust composer (no TSX fallback remains).",
+      "`followUps` false while a response runs is agentui's submit it cannot send: the face sets `submitDisabled`, and the submit is the stop.",
+      "`editing` is agentui's `\"queued\"` (a labelled Update put back by Return, Escape cancels) from the face; `onRetry`/`onCancelEdit` given are `retryable`/`cancellable`.",
+      "`actions` is the face's object over the Rust composer's methods (`focus`, `insertText`, `setSelection`, `pickFiles`).",
+      "The text is one paragraph, its lines hard breaks (expanded, a paragraph per line): an implementation choice of this port, which reads the composer's value from that one paragraph.",
+      "Files are agentui's cards and image tiles (or chips); an upload is the file's `upload`; links and quotes are chips in the text; expand is agentui's corner button and header.",
+      "Voice input is agentui's ComposerVoice part: the app answers its Start and Finish events through its methods (`started`, `startFailed`, `finished`, `finishFailed`), the face from the TSX library's `voiceInput` promises; `holdToTalk` presses go to a cover over the text and to the port-only ComposerSpacer.",
+      "The editor's test id and disabled state are its frame's: nsh-base's rich editor has no disabled state of its own, only `editable` (nsh-base-0.8.1 src/rich_editor/view/mod.rs:67-70).",
+      "Compact layouts: on one line the toolbar lies over the editor's row (nsh has no `display: contents`: its display is flex, grid, block, flow-root or none, nsh-core-0.8.1 src/style.rs:3184-3190); ComposerTools and ComposerVoiceSlot (port-only) mark what a compact toolbar folds or keeps, which agentui does with CSS on data attributes.",
+      "Tab outside code goes to the toolbar's first tool and Shift+Tab back out of the text (nsh-base's editor binds Tab while it has the focus: nsh-base-0.8.1 src/rich_editor/view/keys.rs:37, src/rich_editor/view/controller.rs:526-543).",
+      "Suggestions: Return and Tab choose only while rows match. A suggestion's execute is the SuggestionExecute event (the face calls it).",
+      "Secrets: the app's detection (`detectSecret`, a TSX function) runs in the face; the shelf, the code mark and the events are Rust's.",
+      "iOS is not yet verified.",
+      "The placeholder is a one-line, tail-truncated overlay inset four points from the text start. RichEditor reports composition transitions even on cancellation (nsh-base 0.8.1 src/rich_editor/view/mod.rs:276-280, controller.rs:1316-1338). The overlay is absent while marked text is active."
+    ]
+  }
+}

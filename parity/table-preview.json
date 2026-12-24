@@ -1,0 +1,78 @@
+{
+  "source": "src/components/table-preview.tsx",
+  "status": "partial",
+  "differences": [
+    "The table supports copy, full screen and an export request with serialized content. The host chooses the destination."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/table-default.test.tsx checks title, size, cell insets, wrapping and both export formats in light and dark."
+    },
+    {
+      "story": "DownloadsAFile",
+      "status": "gap",
+      "evidence": "The table supports copy, full screen and an export request with serialized content. The host chooses the destination."
+    },
+    {
+      "story": "Formats",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-data.test.tsx: table converters quote delimiters and search caps normalized data (CSV CRLF/quotes, TSV tabs, Markdown escaped pipes/newlines/missing cells)."
+    },
+    {
+      "story": "Narrow",
+      "status": "test",
+      "evidence": "gallery/tests/table-narrow.test.tsx: Narrow keeps short cells unwrapped inside a horizontally overflowing lane (light and dark). Native cells retain the 20pt text token; the horizontal viewport masks only overflowing edges."
+    },
+    {
+      "story": "FullScreen",
+      "status": "test",
+      "evidence": "gallery/tests/table-full-screen.test.tsx: FullScreen keeps the heading fixed and actions at the table edge (light and dark). macOS verifies initial keyboard scrolling; both hosts verify fixed heading, scrolling rows, count, actions, Escape and keyboard reopening."
+    },
+    {
+      "story": "Empty",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: table FullScreen closes and Empty stays visible"
+    },
+    {
+      "story": "CopyFails",
+      "status": "test",
+      "evidence": "gallery/tests/table-labels.test.tsx injects a clipboard refusal headlessly and checks the table-specific failure label. Native runs skip this case."
+    },
+    {
+      "story": "SearchAndLabels",
+      "status": "test",
+      "evidence": "gallery/tests/table-labels.test.tsx: SearchAndLabels preserves caller cells and labels through the full-screen dialog (match background, custom size, export menu, copy/open/close labels and Escape dismissal)."
+    }
+  ],
+  "tests": [
+    "gallery/tests/conversation-data.test.tsx: table converters quote delimiters and search caps normalized data",
+    "gallery/tests/conversation-nav.test.tsx: Markdown table copies Markdown and HTML together"
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/table_preview.rs",
+    "exports": [
+      "TablePreview"
+    ],
+    "face": [
+      "TablePreview"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/table_preview.rs (unit tests: numbers, TSV, CSV, Markdown)",
+      "gallery/tests/table-default.test.tsx",
+      "gallery/tests/table-full-screen.test.tsx",
+      "gallery/tests/table-labels.test.tsx",
+      "gallery/tests/table-narrow.test.tsx",
+      "gallery/tests/conversation-nav.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's table-preview.tsx (pinned to its source hash) on the crate's CodeBlock, Table, Dialog, DropdownMenu and CopyButton.",
+      "Full screen, agentui's div scrolls both ways under a sticky header; nsh's scroll views scroll one way (nsh-core-0.8.1 src/element/host.rs:321-322 `scroll()` vertical, :962-963 `Scroll::horizontal`), so the table scrolls sideways and its body down under a header that stays.",
+      "onDownload is the Download event while the app listens (has_download, set by the face); otherwise the file is written to the user's Downloads folder (agentui's link the browser saves).",
+      "labels.size, a function, cannot come from TSX: the face says the size as size_label. Closing full screen gives the focus back to its button, as base-ui's dialog does.",
+      "Under answers_by_methods (TSX face), TablePreview provides a CopyBridge context so CopyButton routes writes through JS's Clipboard.writeText/write (honoring headless module stand-ins in table-labels CopyFails and native clipboard refusal); pure Rust callers use nsh-core's native clipboard directly."
+    ]
+  }
+}

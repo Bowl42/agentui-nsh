@@ -1,0 +1,84 @@
+{
+  "source": "src/components/ui/button-group.tsx",
+  "status": "partial",
+  "differences": [
+    "Child controls share grouping styles and native focus behavior."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group basic visits Retry then Edit and invokes each action"
+    },
+    {
+      "story": "WithInput",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group input accepts typing before adjacent search action"
+    },
+    {
+      "story": "WithText",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group text prefix stays outside tab order and names its input"
+    },
+    {
+      "story": "WithDropdown",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group dropdown traverses items and restores trigger focus on Escape"
+    },
+    {
+      "story": "WithSelect",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group select chooses the next currency with arrows"
+    },
+    {
+      "story": "WithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-joins.test.tsx: joined icon buttons retain named 32 point targets and distinct actions"
+    },
+    {
+      "story": "WithFields",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group field retains its name and independent step actions"
+    },
+    {
+      "story": "Nested",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-joins.test.tsx: nested button groups keep an eight point gap and independent editor actions"
+    },
+    {
+      "story": "Pagination",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-stories.test.tsx: button group pagination preserves boundaries and numbered page actions"
+    },
+    {
+      "story": "WithSeparator",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-joins.test.tsx: button group separator is inset and skipped by keyboard focus"
+    },
+    {
+      "story": "Vertical",
+      "status": "test",
+      "evidence": "gallery/tests/button-group-joins.test.tsx: vertical joined buttons meet edge to edge and follow keyboard order"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/button_group.rs",
+    "exports": [
+      "ButtonGroup",
+      "ButtonGroupText",
+      "ButtonGroupSeparator"
+    ],
+    "evidence": [
+      "gallery/tests/button-group-stories.test.tsx",
+      "gallery/tests/button-group-joins.test.tsx",
+      "gallery/tests/forms.test.tsx",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "Generated from agentui's button group: its joined look through crate::joined: the group gives one context, each part (Button, Input, ButtonGroupText, a nested ButtonGroup) takes its index in mount order where it is made and hides the group from what it holds; corners and the shared border follow the group's orientation.",
+      "Joined inputs fill remaining space, select triggers keep their intrinsic width and buttons apply size-specific radii at exposed corners. Focus keeps the native ring and sibling order. Raising the focused child restacks the keyboard traversal order (nsh-core 0.8.1 src/core/mod.rs:5242-5246,8554-8575).",
+      "agentui's idiom in the fixtures and page: the group is named by `accessibilityLabel` (agentui's `aria-label`), not the TSX `label`; the separator is inset by a point (`my-px`), where the TSX library inset it by 4 (the test asserts agentui's)."
+    ]
+  }
+}

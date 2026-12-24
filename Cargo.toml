@@ -1,0 +1,70 @@
+[package]
+name = "agentui-nsh"
+version = "0.1.41"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Bowl42/agentui-nsh"
+publish = false
+keywords = ["nshm"]
+
+# Compile the components under nsh's development profile for direct crates.
+[lib]
+path = "crates/agentui/src/library.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nsh-core.workspace = true
+nsh-base.workspace = true
+nsh-macros = "=0.8.1"
+nsh-i18n = "=0.8.1"
+# agentui's regular expressions (crate::js::Pattern): already in nsh's tree.
+regex = { version = "1", default-features = false, features = ["std", "unicode"] }
+# NFKC for the folder picker's matching (agentui's `normalize("NFKC")`):
+# already in nsh's tree.
+icu_normalizer = { version = "2", default-features = false, features = ["compiled_data"] }
+unicode-segmentation = "1"
+chrono = { version = "0.4", default-features = false }
+# Syntax colors (crate::conversation::highlight): syntect and bat's syntaxes,
+# with nsh-base's features, so the build shares nsh-base's copies.
+syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy", "dump-load"] }
+two-face = { version = "0.4.5", default-features = false, features = ["syntect-fancy"] }
+# PNGs of an image editor's marks (crate::viewers::raster): already in nsh's tree.
+png = "0.18"
+
+# Only for the gallery's runner: nsh's own build has serde_json keep object
+# keys in order (`preserve_order`), a runner nsh generates for an app with
+# crates does not, and the TSX tests read objects the host makes
+# (`Image.getSize`) as JSON. The gallery turns it on in its nsh.json.
+serde_json = { version = "1", optional = true, features = ["preserve_order"] }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFString", "CFLocale", "CFStringTokenizer"] }
+
+[features]
+runner-parity = ["dep:serde_json"]
+
+[dev-dependencies]
+nsh-engine.workspace = true
+nsh-testing.workspace = true
+serde_json = "1"
+
+[workspace]
+resolver = "3"
+members = ["crates/agentui"]
+default-members = [".", "crates/agentui"]
+exclude = ["examples/chat-rs", "tools/tsx2rs/classcheck"]
+
+[workspace.dependencies]
+nsh-core = "=0.8.1"
+nsh-base = "=0.8.1"
+nsh-engine = "=0.8.1"
+nsh-testing = "=0.8.1"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

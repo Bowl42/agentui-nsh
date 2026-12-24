@@ -1,0 +1,70 @@
+{
+  "source": "src/components/selection-actions.tsx",
+  "status": "partial",
+  "differences": [
+    "Native selection events carry text and geometry without markup (nsh-core 0.8.1 src/element/events.rs:126-156). Matching Markdown sources restore formatting for quotes and custom actions."
+  ],
+  "storyScenarios": [
+    {
+      "story": "selection-actions.stories.tsx:Quote",
+      "status": "test",
+      "evidence": "crates/agentui/tests/selection_actions.rs checks that quoting a Markdown passage preserves emphasis."
+    },
+    {
+      "story": "selection-actions.stories.tsx:AppAction",
+      "status": "test",
+      "evidence": "gallery/tests/selection.native.tsx activates Explain by Tab, Right and Enter. crates/agentui/src/components/selection_actions.rs checks UTF-16 fragments and page bounds."
+    },
+    {
+      "story": "selection-actions.stories.tsx:OutsideRegion",
+      "status": "test",
+      "evidence": "gallery/tests/selection.native.tsx: OutsideRegion ignores outside and cross-boundary native selections (macOS; node scripts/test-selection.ts). Native parent-owned cross-boundary selection replaces a DOM range; registered inner selection is the positive control."
+    },
+    {
+      "story": "selection-actions.stories.tsx:TooLong",
+      "status": "test",
+      "evidence": "gallery/tests/selection.native.tsx: TooLong shows its limit message and offers no Quote action (macOS; node scripts/test-selection.ts)."
+    },
+    {
+      "story": "selection-actions.stories.tsx:Escape",
+      "status": "test",
+      "evidence": "gallery/tests/selection.native.tsx: Escape dismisses and same-text reselection restores Tab and arrow action activation."
+    },
+    {
+      "story": "selection-actions.stories.tsx:QuoteCode",
+      "status": "gap",
+      "evidence": "crates/agentui/src/components/selection_actions.rs:202,227-236 reconstructs inline and fenced code from Markdown. The full code quote interaction still needs a dedicated check."
+    },
+    {
+      "story": "selection-actions.stories.tsx:ManyRegions",
+      "status": "test",
+      "evidence": "gallery/tests/selection.native.tsx: ManyRegions changes only the active native action surface among two hundred stable regions (macOS). Native selection routing replaces DOM document listeners; child mounts stay at 200 and switching leaves exactly one toolbar."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/selection_actions.rs",
+    "exports": [
+      "SelectionAction",
+      "SelectionActions",
+      "SelectionQuote"
+    ],
+    "face": [
+      "SelectionAction",
+      "SelectionActions",
+      "SelectionQuote"
+    ],
+    "evidence": [
+      "gallery/tests/selection.native.tsx",
+      "crates/agentui/tests/selection_actions.rs",
+      "crates/agentui/src/components/selection_actions.rs (unit tests)"
+    ],
+    "differences": [
+      "The actions are SelectionActions' children and the region's content its `content`: the actions sit in the bar's toolbar, where a slot cannot be placed (the face swaps them). Its ref is the region's selection commands (selectAll, clearSelection, reveal), not a whole ViewRef.",
+      "The named toolbar uses one enabled Tab stop in layout order. Arrows, Home and End move focus among actions.",
+      "A press holds the bar open across selection clearing until release. Completion lets the handler receive the event before dismissing the bar.",
+      "One bar shows at a time (agentui's module-wide shown region; the TSX library let each region keep its own).",
+      "Actions receive text, the UTF-16 start and optional page bounds. Registered Markdown sources restore formatting for matching offsets or unique text without an offset. Unmatched selections keep plain text (nsh-core 0.8.1 src/element/events.rs:126-156)."
+    ]
+  }
+}

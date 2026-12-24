@@ -1,0 +1,212 @@
+{
+  "source": "src/components/ui/code-block.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust owns folding, syntax highlighting, search marks and reveal. The gallery adapter also supports custom rendered lines and clipboard callbacks."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Plain",
+      "status": "test",
+      "evidence": "gallery/tests/code-reading.test.tsx: plain code without a header is the first keyboard focus target"
+    },
+    {
+      "story": "Wrap",
+      "status": "test",
+      "evidence": "gallery/tests/code-reading.test.tsx: wrapped code in a message stays inside the reading column. Native TextView wraps long lines within 320pt. The source play guards CSS custom-property inheritance during scrolling; native views have no inherited CSS scroll-fade variable to reset on every line. Scroll-edge fade parity is tracked separately by Height."
+    },
+    {
+      "story": "LineNumbers",
+      "status": "test",
+      "evidence": "gallery/tests/code-numbers.test.tsx: code line numbers correspond to source lines but stay out of copying"
+    },
+    {
+      "story": "StartLine",
+      "status": "test",
+      "evidence": "gallery/tests/code-numbers.test.tsx: code starting line offsets the gutter without changing source"
+    },
+    {
+      "story": "LongNumbers",
+      "status": "test",
+      "evidence": "gallery/tests/code-numbers.test.tsx: long code line numbers reserve the widest gutter in light; dark"
+    },
+    {
+      "story": "WithHeader",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code header copy is 28 points and copies the complete source by keyboard"
+    },
+    {
+      "story": "CopyLabels",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code copy labels use the caller words for successful feedback"
+    },
+    {
+      "story": "CopyFails",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code copy refused shows retryable failure"
+    },
+    {
+      "story": "NoClipboard",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code copy unavailable shows retryable failure"
+    },
+    {
+      "story": "CopyThenChanged",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code copy feedback resets when the source changes"
+    },
+    {
+      "story": "CopyFinishesLate",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: late code copy completion cannot mark replacement source copied"
+    },
+    {
+      "story": "Destructive",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: destructive code stays grayscale with medium title weight"
+    },
+    {
+      "story": "Diff",
+      "status": "test",
+      "evidence": "gallery/tests/code-line-variants.test.tsx: code line variants preserve grayscale distinctions in light; code line variants preserve grayscale distinctions in dark"
+    },
+    {
+      "story": "HighlightedLines",
+      "status": "test",
+      "evidence": "gallery/tests/code-line-variants.test.tsx: code line variants preserve grayscale distinctions in light; code line variants preserve grayscale distinctions in dark"
+    },
+    {
+      "story": "LineVariants",
+      "status": "test",
+      "evidence": "gallery/tests/code-line-variants.test.tsx: code line variants preserve grayscale distinctions in light; code line variants preserve grayscale distinctions in dark"
+    },
+    {
+      "story": "Height",
+      "status": "test",
+      "evidence": "gallery/tests/code-rest.test.tsx: Height scroll fades follow both owned axes without fading the header. Horizontal fades use the explicit lines renderer; native TextView internal horizontal offsets are not exposed."
+    },
+    {
+      "story": "Small",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: compact code normal and error surfaces match in light"
+    },
+    {
+      "story": "Empty",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: empty code retains its header and copies an empty source safely"
+    },
+    {
+      "story": "WithActions",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code header action toggles wrapping before the copy action"
+    },
+    {
+      "story": "ShowMore",
+      "status": "test",
+      "evidence": "gallery/tests/code-reading.test.tsx: code show-more toggles by keyboard and retains the complete copied source"
+    },
+    {
+      "story": "InMessage",
+      "status": "test",
+      "evidence": "gallery/tests/code-reading.test.tsx: wrapped code in a message stays inside the reading column"
+    },
+    {
+      "story": "Fold",
+      "status": "test",
+      "evidence": "gallery/tests/code-rest.test.tsx: Fold retains the twelve-line preview and sideways fades while toggling full source. Tests the explicit lines renderer, footer geometry, full-source copying and collapse."
+    },
+    {
+      "story": "FoldLabels",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: fold labels include line counts and a separately named collapse action"
+    },
+    {
+      "story": "FoldShort",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: code at the fold limit shows every line without fold controls"
+    },
+    {
+      "story": "FoldScrolled",
+      "status": "test",
+      "evidence": "gallery/tests/code-scrolled.test.tsx: scrolled code keeps its collapse action pinned and reveals the folded beginning. Sticky geometry is asserted on macOS; headless reports the flow position."
+    },
+    {
+      "story": "FoldFocus",
+      "status": "test",
+      "evidence": "gallery/tests/code-lines.test.tsx: FoldFocus expands when keyboard focus reaches an interactive hidden line. Uses the explicit renderer=\"lines\" path; explicit row rendering takes precedence over auto."
+    },
+    {
+      "story": "FoldWrapped",
+      "status": "test",
+      "evidence": "gallery/tests/code-lines.test.tsx: FoldWrapped clips at twelve visual lines while source gutters follow wrapped rows. Uses the explicit renderer=\"lines\" path; explicit row rendering takes precedence over auto."
+    },
+    {
+      "story": "FoldSteady",
+      "status": "test",
+      "evidence": "gallery/tests/code-lines.test.tsx: FoldSteady settles when the surrounding column widens and resets for shorter code. Uses the explicit renderer=\"lines\" path; explicit row rendering takes precedence over auto."
+    },
+    {
+      "story": "FoldStreaming",
+      "status": "test",
+      "evidence": "gallery/tests/code-block-variants.test.tsx: streaming folded code updates the count while retaining visible height"
+    },
+    {
+      "story": "FoldTouch",
+      "status": "test",
+      "evidence": "gallery/tests/code-touch.test.tsx: phone code fold bar and header collapse provide forty-four point targets. Verified headlessly and on the iOS simulator without mocked dimensions; the responsive fixture keeps the header inside the real phone viewport. Collapse and re-expand both pass."
+    },
+    {
+      "story": "FoldLong",
+      "status": "test",
+      "evidence": "gallery/tests/code-rest.test.tsx: FoldLong keeps five thousand lines copyable while materializing only the viewport. Native List virtualization replaces browser content-visibility; gutter width stays stable across expansion. gallery/tests/code-gutter.test.tsx: Markdown LongFence keeps code text x when five thousand lines expand; digit/renderer-boundary cases also cover 9/10, 99/100, 499/500/501 and 999/1000, wrapped and unwrapped."
+    },
+    {
+      "story": "FoldFound",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-find-fence.test.tsx: conversation Find expands a 5000-line fence and puts highlighted line 3000 on screen (light and dark). ConversationFind searches complete source, then revealLine expands and materializes the matching chunk below the sticky header. This is the native equivalent of beforematch; it does not depend on operating-system Find or hidden DOM nodes."
+    },
+    {
+      "story": "FoldLongStreaming",
+      "status": "test",
+      "evidence": "gallery/tests/code-rest.test.tsx: FoldLongStreaming appends beyond five hundred without materializing folded rest. Unmounted source replaces hidden DOM tail nodes; source copying and the unchanged twelve-line preview are verified."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/code_block.rs",
+    "exports": [
+      "CodeBlock",
+      "CodeBlockActions",
+      "CodeBlockContent",
+      "CodeBlockCopyButton",
+      "CodeBlockFooter",
+      "CodeBlockHeader",
+      "CodeBlockLine",
+      "CodeBlockRest",
+      "CodeBlockTitle"
+    ],
+    "face": [
+      "CodeBlock"
+    ],
+    "evidence": [
+      "gallery/tests/code-block-variants.test.tsx",
+      "gallery/tests/code-fold-frame.test.tsx",
+      "gallery/tests/code-line-variants.test.tsx",
+      "gallery/tests/code-numbers.test.tsx",
+      "gallery/tests/code-reading.test.tsx",
+      "gallery/tests/code-scrolled.test.tsx",
+      "gallery/tests/code-touch.test.tsx",
+      "gallery/tests/shell-running-screen.test.tsx",
+      "crates/agentui/tests/code_block.rs"
+    ],
+    "differences": [
+      "agentui's composition (CodeBlock, header, title, actions, content, lines, rest, footer); the TSX face maps the TSX library's single component onto it.",
+      "The gallery adapter forwards renderer, maxHeight, revealLine, revealInset, searchTerms and minCodeInset to CodeBlockContent. Caller-rendered lines use child slots.",
+      "The gallery CopyButton routes clipboard writes through JS. Native Rust callers can use CodeBlockCopyButton.",
+      "agentui's padding: 8pt over the code under a header, 12pt otherwise and under it (the TSX library had 8 and 8): a folded block of 12 lines is 260pt, a one-line block without a header 46pt; the tests read agentui's.",
+      "The folded box is `<id>:content` (agentui's pre), its code `<id>:code`; numbered text's numbers `<id>:numbers`, the code beside them `<id>:code`.",
+      "The language prop selects Rust syntax highlighting. Custom renderLine content supplies its own spans.",
+      "`labels.lines` is a function TSX cannot give Rust: the face gives the count as text (`countLabel`)."
+    ]
+  }
+}

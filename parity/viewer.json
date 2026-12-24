@@ -1,0 +1,114 @@
+{
+  "source": "src/components/viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "The frame composes native tools, path, zoom, find and sibling controls."
+  ],
+  "storyReview": {
+    "source": "src/stories/viewer.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-frame-stories.test.tsx: Viewer Default: breadcrumb actions and edge-to-edge content retain the frame contract"
+      },
+      "DeepPath": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-frame-stories.test.tsx: Viewer DeepPath: collapsed ancestors retain their names and callbacks"
+      },
+      "ToolGroups": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-frame-stories.test.tsx: Viewer ToolGroups: three separate 36-point islands and no empty tools"
+      },
+      "MoreClosed": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-frame-stories.test.tsx: Viewer MoreClosed: Escape returns focus without a tooltip until hover"
+      },
+      "DownloadLink": {
+        "status": "gap",
+        "missing": "The application handles download requests and supplies the file destination."
+      },
+      "Unsupported": {
+        "test": "gallery/tests/viewer-story-coverage.test.tsx: Viewer Unsupported: title and explanation remain visible"
+      },
+      "AmongOthers": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-frame-stories.test.tsx: Viewer AmongOthers: side callbacks and position centered twelve points from content bottom"
+      },
+      "AmongOthersFirst": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-frame-stories.test.tsx: Viewer AmongOthersFirst: first item has Next and position without Previous"
+      },
+      "Edits": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-edits.test.tsx: Viewer Edits: centered dock clamps dragging to content and Escape resets it"
+      },
+      "EditsNarrow": {
+        "status": "covered",
+        "test": "gallery/tests/viewer-edits.test.tsx: Viewer EditsNarrow: actions retain accessible names while hiding words"
+      },
+      "NoEdits": {
+        "test": "gallery/tests/viewer-story-coverage.test.tsx: Viewer NoEdits: no edit toolbar is exposed"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/viewer.rs",
+    "exports": [
+      "Viewer",
+      "ViewerToolbar",
+      "ViewerTool",
+      "ViewerBack",
+      "ViewerForward",
+      "ViewerPath",
+      "ViewerTools",
+      "ViewerToolGroup",
+      "ViewerAddToChat",
+      "ViewerDownload",
+      "ViewerMenu",
+      "ViewerFilter",
+      "ViewerFind",
+      "ViewerContent",
+      "ViewerStatusBar",
+      "ViewerActionBar",
+      "ViewerStatusButton",
+      "ViewerStatusValue",
+      "ViewerStatusText",
+      "ViewerStatusSeparator",
+      "ViewerFacts",
+      "ViewerZoom",
+      "ViewerEditButton",
+      "ViewerEditLabel",
+      "ViewerSiblings",
+      "ViewerFrame",
+      "ViewerUnsupported",
+      "ViewerLoading",
+      "ViewerError",
+      "ViewerOverlayLayout",
+      "ViewerEditsLayout"
+    ],
+    "face": [
+      "ViewerFrame",
+      "ViewerSiblings",
+      "ViewerError"
+    ],
+    "evidence": [
+      "crates/agentui/tests/viewers.rs (the bars and tools, the frame's nodes, the toolbar's zoom with in and out in its menu, the status bar's buttons, the edit bar dragged and Escape)",
+      "gallery/tests/viewer-frame-stories.test.tsx",
+      "gallery/tests/viewer-edits.test.tsx",
+      "gallery/tests/viewer-zoom-toolbar.test.tsx",
+      "gallery/tests/viewer-phone.test.tsx",
+      "gallery/tests/overlay-layout.test.tsx",
+      "gallery/tests/overlay-phone.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx",
+      "gallery/tests/media-failure.test.tsx",
+      "gallery/tests/pdf-pages.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's viewer.tsx (tools/tsx2rs; every declaration, ViewerFrame, ViewerPath, ViewerZoom, ViewerFind, ViewerFilter, ViewerFacts, ViewerSiblings, ViewerStatusValue and ViewerDownload included); the floating bar of edits (agentui's ViewerEditBar, not exported) is crate::viewers::edit_bar. ViewerLoading, ViewerError, ViewerOverlayLayout and ViewerEditsLayout (the TSX library's port-only parts) are crates/agentui/src/components/viewer_parts.rs.",
+      "A tool's tooltip is held by its button, More's menu by its trigger; ViewerTool's `pressed` is aria-pressed (agentui's grey), its touch hit area (`pointer-coarse:after:-inset-2`) the button's hit_slop on a coarse pointer.",
+      "ViewerFrame's toolbar zoom: crate::node::provided wraps it in a transparent ScopeProvider host so a TSX <ViewerZoom /> placed in its `zoom` slot reads ZoomInToolbar (Core::owner_above resolves a JS element's context from the nearest component host, nsh-core-0.8.1 src/core/components.rs:3168-3205).",
+      "The TSX faces (gallery/ui-faces.tsx) of ViewerFrame, ViewerSiblings and ViewerError only map TSX idioms (a handler given, function labels as templates) onto the Rust props."
+    ]
+  }
+}

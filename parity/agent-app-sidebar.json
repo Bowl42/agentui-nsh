@@ -1,0 +1,169 @@
+{
+  "source": "src/components/agent-app/agent-app-sidebar.tsx",
+  "status": "partial",
+  "differences": [
+    "The sidebar flattens the visible tree into rows. Its edge handles drag, press, arrows, Home and End. Row menus anchor at the action button."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-app-sidebar-tree:Default",
+      "status": "test",
+      "evidence": "gallery/tests/shell-tree-branches.test.tsx: Tree Default draws rounded branches outside the rows and retains parent navigation when folded. Native link current marks the selected destination; a folded parent announces its three descendants and their urgent status. Light/dark native captures verify the rounded elbows."
+    },
+    {
+      "story": "agent-app-sidebar-tree:OpensWhereTheReaderArrives",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar OpensWhereTheReaderArrives respects deliberate folds until arrival"
+    },
+    {
+      "story": "agent-app-sidebar-tree:ChildrenCountForTheirProject",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar ChildrenCountForTheirProject reopens every ancestor of a grandchild"
+    },
+    {
+      "story": "agent-app-sidebar-tree:ProjectsAsGroups",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar ProjectsAsGroups separates projects by 16pt and uses quiet group titles (font size, weight and color via headless spanStyle; native geometry checked)"
+    },
+    {
+      "story": "agent-app-sidebar-tree:TwoLinesUnderAFinger",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-detail-stories.test.tsx: TwoLinesUnderAFinger grows detail rows beyond the touch minimum (headless phone idiom; native iOS remains unverified). The port keeps a 44pt single-line target rather than source 40pt."
+    },
+    {
+      "story": "agent-app-sidebar-tree:MarkAtTheEnd",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-row-actions.test.tsx: MarkAtTheEnd reveals More on keyboard focus and pointer hover without covering status checks the resting 12pt inset, keyboard menu access, dismissal and pointer reveal."
+    },
+    {
+      "story": "agent-app-sidebar-tree:RowEndsInColumns",
+      "status": "test",
+      "evidence": "gallery/tests/shell-row-columns.test.tsx: Tree RowEndsInColumns aligns project actions with conversation marks under hover, focus and touch. All eight mixed rows share the More, New/mark and status columns; the second column is 28 points from More."
+    },
+    {
+      "story": "agent-app-sidebar-tree:RowEndsInColumnsRightToLeft",
+      "status": "test",
+      "evidence": "gallery/tests/shell-row-columns.test.tsx: Tree RowEndsInColumnsRightToLeft aligns project actions with conversation marks under hover, focus and touch. All eight mixed rows share the More, New/mark and status columns; the second column is 28 points from More."
+    },
+    {
+      "story": "agent-app-sidebar-groups:ProjectMode",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar ProjectMode lists projects and returns from locations by keyboard"
+    },
+    {
+      "story": "agent-app-sidebar-groups:GroupMode",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar GroupMode suppresses offline creation and aligns group actions"
+    },
+    {
+      "story": "agent-app-sidebar-groups:GroupModeList",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar GroupModeList routes project links before unassigned rows"
+    },
+    {
+      "story": "agent-app-sidebar-groups:OneGroup",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar OneGroup hides grouping controls and place headers"
+    },
+    {
+      "story": "agent-app-sidebar-groups:Controlled",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-stories.test.tsx: Sidebar Controlled reports grouping without changing the controlled value"
+    },
+    {
+      "story": "agent-app-sidebar-groups:PhoneGroups",
+      "status": "test",
+      "evidence": "gallery/tests/sidebar-groups-phone.test.tsx: Sidebar PhoneGroups switches grouping and closes after selection (headless phone idiom; iOS device remains unverified)"
+    },
+    {
+      "story": "agent-app-area-sidebar:Default",
+      "status": "test",
+      "evidence": "gallery/tests/area-sidebar-stories.test.tsx: Area sidebar Default routes counted rows and invokes New and Search shortcuts"
+    },
+    {
+      "story": "agent-app-area-sidebar:SameAsConversations",
+      "status": "test",
+      "evidence": "gallery/tests/area-sidebar-stories.test.tsx: Area sidebar SameAsConversations matches text typography and group/search offsets compares row and label heights, font size/weight and offsets from the text Search row."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_app_sidebar.rs",
+    "exports": [
+      "AgentAppSidebar",
+      "AgentAppAreaSidebar",
+      "AgentAppSidebarTitle",
+      "AgentAppConversationRow",
+      "SidebarEdge"
+    ],
+    "face": [
+      "AgentAppSidebar",
+      "AgentAppAreaSidebar",
+      "AgentAppSidebarTitle",
+      "AgentAppConversationRow"
+    ],
+    "evidence": [
+      "gallery/tests/agent-app-search-key.test.tsx",
+      "gallery/tests/area-sidebar-icons.test.tsx",
+      "gallery/tests/area-sidebar-stories.test.tsx",
+      "gallery/tests/layout.test.tsx",
+      "gallery/tests/panel-focus-stories.test.tsx",
+      "gallery/tests/phone-header-areas.test.tsx",
+      "gallery/tests/phone-pane.test.tsx",
+      "gallery/tests/phone-sidebar-actions.test.tsx",
+      "gallery/tests/rail-menu-stories.test.tsx",
+      "gallery/tests/rail-phone.test.tsx",
+      "gallery/tests/rail-stories.test.tsx",
+      "gallery/tests/shell-book.test.tsx",
+      "gallery/tests/shell-browser-titlebar.test.tsx",
+      "gallery/tests/shell-changes-geometry.test.tsx",
+      "gallery/tests/shell-changes-screen.test.tsx",
+      "gallery/tests/shell-design-chrome.test.tsx",
+      "gallery/tests/shell-design-composer.test.tsx",
+      "gallery/tests/shell-design-density.test.tsx",
+      "gallery/tests/shell-footer-stories.test.tsx",
+      "gallery/tests/shell-ios.native.tsx",
+      "gallery/tests/shell-labels-story.test.tsx",
+      "gallery/tests/shell-landscape.test.tsx",
+      "gallery/tests/shell-navigation.test.tsx",
+      "gallery/tests/shell-new-chat.test.tsx",
+      "gallery/tests/shell-phone-browser.test.tsx",
+      "gallery/tests/shell-phone-flow.test.tsx",
+      "gallery/tests/shell-resize.test.tsx",
+      "gallery/tests/shell-row-columns.test.tsx",
+      "gallery/tests/shell-running-screen.test.tsx",
+      "gallery/tests/shell-safe-insets.test.tsx",
+      "gallery/tests/shell-sidebar-complete.test.tsx",
+      "gallery/tests/shell-tabletop.test.tsx",
+      "gallery/tests/shell-thread-phone.test.tsx",
+      "gallery/tests/shell-thread-screen.test.tsx",
+      "gallery/tests/shell-thread-unfolded.test.tsx",
+      "gallery/tests/shell-titlebar.test.tsx",
+      "gallery/tests/shell-tree-branches.test.tsx",
+      "gallery/tests/shell-unfolded.test.tsx",
+      "gallery/tests/shell-utility-rail.test.tsx",
+      "gallery/tests/shell-workflow-stories.test.tsx",
+      "gallery/tests/shell.test.tsx",
+      "gallery/tests/sidebar-alignment-stories.test.tsx",
+      "gallery/tests/sidebar-detail-stories.test.tsx",
+      "gallery/tests/sidebar-groups-phone.test.tsx",
+      "gallery/tests/sidebar-open-count.test.tsx",
+      "gallery/tests/sidebar-options-stories.test.tsx",
+      "gallery/tests/sidebar-row-actions.test.tsx",
+      "gallery/tests/sidebar-status-columns.test.tsx",
+      "gallery/tests/sidebar-stories.test.tsx",
+      "gallery/tests/titlebar-pane-stories.test.tsx",
+      "crates/agentui/tests/shell.rs",
+      "crates/agentui/tests/rows_shell.rs"
+    ],
+    "differences": [
+      "Written by hand: the rows are one flat list made in one pass (crate::shell::sidebar_rows) in nsh's virtual_list keyed by row id; only rows near the viewport exist, a changed row rebinds alone, and `animate_fold` animates folding rows. Tree elbows and the lines of the levels above are drawn per row.",
+      "Callbacks given are flags beside the events (`newConversations`, `searchable`, `addable`; the face derives them). `href` is the addresses of the targets shown (`{ target, href }[]`; the face calls agentui's function), `projectsOpen` a `{ project, open }[]` (the face maps agentui's record). No `onNavigate`: a row with an address is an nsh-base Link opened by the app, its opening Select.",
+      "`projectMenu` and `conversationMenu` are renderers made in the row's DropdownMenu only while it opens; the \"...\" button shows wherever one is given. A secondary click, Shift+F10 or the Menu key on a row opens that menu at its button (not a held finger), not nsh-base's ContextMenu at the pointer.",
+      "Folds are FoldProvider's Rust store (keys `<id>:project`, `<id>:children`, `<id>:group`), else AgentApp's or the sidebar's own; arriving at `current` opens the projects and parents that hold it once.",
+      "Search binds Meta+K and Ctrl+K window-wide, over a focused editor too; the hint shows the OS's key.",
+      "AgentAppAreaSidebar takes sections of `{ id, label, items }`, an item's node icon drawn by `renderIcon`, a row's activation the Select(item id) event (the face calls each item's `onSelect`); no `title`. AgentAppSidebarTitle takes `title` and `chevron` with Press (the face maps children, `label` and `onClick`). AgentAppConversationRow takes `href` as an address, `hasNavigate`/`hasMenu` flags, `menu` as a slot and `menuLabel` as text (the face calls agentui's functions).",
+      "SidebarEdge is agentui's (the TSX library had none): AgentApp's sidebar edge, adjustable and named by its width; dragged (a touch responder), pressed or Enter/Space toggles, arrows by 16pt (64 with Shift), Home and End. Outside an AgentApp it is the ui sidebar's rail."
+    ]
+  }
+}

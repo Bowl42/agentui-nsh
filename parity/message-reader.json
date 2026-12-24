@@ -1,0 +1,45 @@
+{
+  "source": "src/components/message-reader.tsx",
+  "status": "partial",
+  "differences": [
+    "The reader searches Markdown sections and focuses navigated headings. At 768pt the outline moves beside the content."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: reader Default searches its own text and Escape closes"
+    },
+    {
+      "story": "Phone",
+      "status": "gap",
+      "evidence": "gallery/tests/reader-phone.test.tsx covers phone layout and navigation. crates/agentui/tests/message_reader.rs verifies heading focus headlessly. VoiceOver focus on iOS remains unverified."
+    },
+    {
+      "story": "SmallWindow",
+      "status": "test",
+      "evidence": "gallery/tests/reader-small.test.tsx checks the outline beside the text at 1010pt. The Rust layout switches at 768pt."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/message_reader.rs",
+    "exports": [
+      "MessageReader",
+      "messageSections"
+    ],
+    "face": [
+      "MessageReader"
+    ],
+    "evidence": [
+      "gallery/tests/reader-small.test.tsx",
+      "gallery/tests/reader-phone.test.tsx",
+      "gallery/tests/conversation-nav.test.tsx",
+      "crates/agentui/tests/message_reader.rs"
+    ],
+    "differences": [
+      "agentui's layout on the crate's modal: header with the inline find field always on the desktop (no button opens it), outline beside the text from 768pt, 2pt progress bar; phone header, find row and bottom bar as agentui's.",
+      "ATX headings outside fences split the source into Markdown sections. The reader maps matches to sections, marks the active match and focuses the target heading on navigation."
+    ]
+  }
+}

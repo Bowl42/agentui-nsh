@@ -1,0 +1,71 @@
+{
+  "source": "src/components/conversation-find.tsx",
+  "status": "partial",
+  "differences": [
+    "The floating find bar reports reveal requests to its owner. The gallery adapter coordinates async reveal and scrolling."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: find Default wraps and streaming does not select a new message"
+    },
+    {
+      "story": "FoldedRun",
+      "status": "test",
+      "evidence": "gallery/tests/find-folds.test.tsx: FoldedRun reveals work step details and run before scrolling to its result. Native hosts explicitly expand ancestors through onReveal rather than DOM beforematch bubbling."
+    },
+    {
+      "story": "ClampedMessage",
+      "status": "test",
+      "evidence": "gallery/tests/find-folds.test.tsx: ClampedMessage expands the matched message and reveals its exact result. Host onReveal opens Clamp and reveals a measured native match ref; no DOM ancestor discovery is implied."
+    },
+    {
+      "story": "FoldedCode",
+      "status": "test",
+      "test": "gallery/tests/markdown-find-fence.test.tsx: conversation Find expands a 5000-line fence and puts highlighted line 3000 on screen light / dark",
+      "evidence": "ConversationFind.onNavigate and Markdown.findMatch map the source match into CodeBlock.revealLine. The test checks one result, expansion, visibility below the header and search tint; the old no-line-reveal limitation no longer applies."
+    },
+    {
+      "story": "EscapeRestoresFocus",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: find Escape clears search and returns control"
+    },
+    {
+      "story": "Controlled",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-find-stories.test.tsx: Controlled external toggle focuses search and close notifies the owner"
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-find-stories.test.tsx: Labels supply search placeholder match counts and enabled navigation"
+    }
+  ],
+  "tests": [
+    "gallery/tests/conversation-data.test.tsx: table converters quote delimiters and search caps normalized data"
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/conversation_find.rs",
+    "exports": [
+      "ConversationFind",
+      "findConversationMatches"
+    ],
+    "face": [
+      "ConversationFind"
+    ],
+    "evidence": [
+      "gallery/tests/conversation-find-stories.test.tsx",
+      "gallery/tests/find-folds.test.tsx",
+      "gallery/tests/markdown-find-fence.test.tsx",
+      "gallery/tests/conversation-nav.test.tsx",
+      "crates/agentui/tests/conversation_find.rs"
+    ],
+    "differences": [
+      "Open, agentui's floating find bar (ViewerFind's look) with agentui's labels; closed, the TSX library's ghost trigger button; no excerpt under the bar.",
+      "Going to a match is a Reveal event the face carries out (onReveal awaited, scroller jump, onNavigate): Rust cannot hold the JS scroller handle or await a promise. The count label function is said by the face from a Status event.",
+      "ConversationFind uses the SearchHighlight matcher for case folding and NFKC compatibility forms. It reports original UTF-16 ranges and provides the selected item and range to folded content."
+    ]
+  }
+}

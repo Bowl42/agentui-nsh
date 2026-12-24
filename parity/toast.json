@@ -1,0 +1,60 @@
+{
+  "source": "src/components/ui/toast.tsx",
+  "status": "partial",
+  "differences": [
+    "The gallery manager exposes toast, promise and dismiss operations. The native viewport accounts for safe areas."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/toast-manager.test.tsx: toast manager replaces a loading notification and expires it"
+    },
+    {
+      "story": "WithAction",
+      "status": "test",
+      "evidence": "gallery/tests/toast-stories.test.tsx: toast action replaces the archived notification exactly once"
+    },
+    {
+      "story": "PromiseToast",
+      "status": "test",
+      "evidence": "gallery/tests/toast-stories.test.tsx: toast promise replaces loading with fulfillment or rejection"
+    },
+    {
+      "story": "Types",
+      "status": "test",
+      "evidence": "gallery/tests/toast-stories.test.tsx: toast severities have individually named dismiss actions"
+    },
+    {
+      "story": "TopEnd",
+      "status": "test",
+      "evidence": "gallery/tests/toast-stories.test.tsx: top-end toast sits below a pinned card and clears the requested inset"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/toast.rs",
+    "exports": [
+      "Toast",
+      "ToastStack",
+      "Toaster"
+    ],
+    "face": [
+      "Toaster",
+      "Toast"
+    ],
+    "evidence": [
+      "gallery/tests/toast-manager.test.tsx",
+      "gallery/tests/toast-stories.test.tsx",
+      "crates/agentui/tests/shell.rs",
+      "crates/agentui/tests/ui_primitives.rs"
+    ],
+    "differences": [
+      "Toaster is agentui's, generated, over crate::shell::toast (base-ui's manager on nsh-base's ToastManager and ToastStack). Toast and ToastStack (crates/agentui/src/ui/toast_parts.rs) are the TSX library's standalone parts on nsh-base's. The face sets Toast's `dismissible` when `onDismissRequest` is given.",
+      "The TSX library's `toast()`, `toast.promise()` and `toast.dismiss()` are the face's. They keep a JS list of items, which the Toaster (`items`) mirrors into a manager of its own. Actions are JS elements given back by `renderAction`, and each close (button, swipe, Escape, timeout) is reported by `Dismiss` so the list drops it. Rust callers use `ui::toast()` (add, update, close, promise) or a `toastManager`.",
+      "The Toaster's toasts take agentui's look, not the TSX library's Toast. They are 384pt wide (on a phone, the width less 16pt each side) with agentui's marks (CheckmarkCircle02, MultiplicationSignCircle, a turning Loading03). The close label is \"Close toast\" (\"Dismiss notification\" in the TSX library), and at most three show. A toast swipes away down or right at the bottom, up or right at the top.",
+      "The default timeout is base-ui's 5 s (the TSX library's: 4 s); `timeout: 0` and loading toasts stay until closed or replaced.",
+      "The viewport keeps 16pt from the safe area's top or bottom as well as `insetEnd` from the end; the TSX library kept 16pt from the window's edge."
+    ]
+  }
+}

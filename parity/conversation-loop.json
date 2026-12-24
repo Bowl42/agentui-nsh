@@ -1,0 +1,23 @@
+{
+  "source": "src/stories/agent-turn.stories.tsx",
+  "status": "partial",
+  "differences": [
+    "The loop is an application fixture that composes the Rust conversation parts and supplies simulated events."
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/tests/conversation_loop.rs",
+    "exports": [],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/conversation_loop.rs",
+      "gallery/tests/conversation-loop-layout.test.tsx",
+      "gallery/tests/agent-turn.test.tsx",
+      "gallery/tests/composer-extras.test.tsx"
+    ],
+    "differences": [
+      "A story, not a component: the loop (type, send, stream, stop, fail, retry, one request card) is app code over MessageScroller, UserMessage, AgentTurn, MessageError, AgentRequest and Composer. It runs from Rust alone in crates/agentui/tests/conversation_loop.rs (stopped there by the composer's own Stop, beside the follow-up send while the turn runs; fail and restart are the test's buttons, as the story's); the gallery's `conversation-loop` page drives the same Rust components from its own state.",
+      "Extended memory, update-rate and scaled reading benchmarks are bench/, not this loop. iOS is not yet verified."
+    ]
+  }
+}

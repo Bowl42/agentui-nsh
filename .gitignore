@@ -1,0 +1,21 @@
+# nsh build output and generated types
+.nsh/
+target/
+dist/
+
+# Test artifacts (screenshots, traces) unless committed on purpose under docs/
+*.trace.txt
+**/out/*
+!gallery/out/.gitkeep
+
+# OS and editor files
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Secrets never go in the repository
+.env
+.env.*
+*.pem
+*.key

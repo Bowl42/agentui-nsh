@@ -1,0 +1,237 @@
+{
+  "$comment": "agentui rule pack: what is specific to agentui. Hooks of its own (src/hooks, src/lib) and how the TSX port resolved each; its icon set; its utilities from src/index.css (@utility) and how the port lowers them. Tokens come from this repository's theme.json, generated from agentui's theme.",
+  "modules": {
+    "@hugeicons/react": "icons",
+    "@hugeicons/core-free-icons": "icons",
+    "@shadcn/react/": "primitive",
+    "lexical": "external",
+    "@lexical/": "external",
+    "shiki": "external",
+    "shiki/": "external",
+    "streamdown": "external",
+    "@streamdown/": "external",
+    "@tanstack/react-virtual": "external",
+    "uqr": "external",
+    "date-fns": "external",
+    "ai": "external"
+  },
+  "classHelpers": [],
+  "variantHelpers": [],
+  "primitives": {
+    "@hugeicons/react#HugeiconsIcon": {
+      "nsh": "icon(IconName::..)",
+      "how": "element",
+      "note": "the `icon` prop names the icon: `Copy01Icon` \u2192 IconName::Copy01"
+    },
+    "@shadcn/react/questionnaire#Questionnaire.*": {
+      "nsh": "agentui's questionnaire",
+      "how": "manual"
+    }
+  },
+  "hooks": {
+    "*#useIsMobile": {
+      "scheme": "env:platform.idiom",
+      "sound": true,
+      "note": "platform idiom phone, not window width"
+    },
+    "*#useTouchFirst": {
+      "scheme": "env:platform.idiom",
+      "sound": true,
+      "note": "phone or pad idiom"
+    },
+    "*#useVisualViewport": {
+      "scheme": "env:keyboard",
+      "sound": false,
+      "note": "keyboard_height()/safe_area(): the port keeps content clear of the keyboard natively"
+    },
+    "*#useKeyboardInset": {
+      "scheme": "env:keyboard",
+      "sound": true,
+      "note": "keyboard_height()"
+    },
+    "*#useFollowEnd": {
+      "scheme": "port:use-follow-end",
+      "sound": true,
+      "note": "the port's useFollowEnd over a Scroll ref (src/ui/use-follow-end.ts)"
+    },
+    "*#useHighlightedCode": {
+      "scheme": "port:use-highlighted-code",
+      "sound": true,
+      "note": "nsh_base syntax highlighting instead of shiki"
+    },
+    "*#useOverflow": {
+      "scheme": "on-layout",
+      "sound": false,
+      "note": "content vs box size: onLayout of both"
+    },
+    "*#useShimmerPause": {
+      "scheme": "drop",
+      "sound": true,
+      "note": "a CSS animation pause: nsh's animations stop with their view"
+    },
+    "*#useFold": {
+      "scheme": "custom-hook",
+      "sound": true
+    },
+    "*#useFullScreen": {
+      "scheme": "manual",
+      "sound": false,
+      "note": "browser full screen"
+    }
+  },
+  "utilities": {
+    "motion-fade": {
+      "status": "typed",
+      "rust": ".transition_opacity().duration(motion::FADE).ease_bezier(ease::UI)"
+    },
+    "motion-hover": {
+      "status": "typed",
+      "rust": ".transition_colors().duration(motion::HOVER).ease_bezier(ease::UI)"
+    },
+    "motion-pop": {
+      "status": "typed",
+      "rust": "an enter motion (fade + zoom) on the overlay"
+    },
+    "motion-size": {
+      "status": "typed",
+      "rust": ".transition_all().duration(motion::SIZE).ease_bezier(ease::UI)"
+    },
+    "motion-slide": {
+      "status": "typed",
+      "rust": ".transition_transform().duration(motion::SLIDE).ease_bezier(ease::SLIDE)"
+    },
+    "animate-highlight": {
+      "status": "typed",
+      "rust": "a keyframe animation (Animation)"
+    },
+    "animate-wait-in": {
+      "status": "typed",
+      "rust": "a delayed fade-in motion"
+    },
+    "bg-checkerboard": {
+      "status": "css-only",
+      "construct": "background-image"
+    },
+    "bg-dot-grid": {
+      "status": "css-only",
+      "construct": "background-image"
+    },
+    "pb-safe": {
+      "status": "typed",
+      "rust": ".pb_safe_area()"
+    },
+    "grid-cols-icon": {
+      "status": "typed",
+      "rust": ".grid_template_columns(\"auto 1fr\")"
+    },
+    "grid-cols-icon-end": {
+      "status": "typed",
+      "rust": ".grid_template_columns(\"1fr auto\")"
+    },
+    "code-comment": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-function": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-keyword": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-number": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-property": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-string": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-tag": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "code-type": {
+      "status": "prop",
+      "rust": "syntax token colour"
+    },
+    "shadow-float": {
+      "status": "typed",
+      "rust": ".shadow(shadows::FLOAT)"
+    },
+    "shadow-raised": {
+      "status": "typed",
+      "rust": ".shadow(shadows::RAISED)"
+    },
+    "shadow-dialog": {
+      "status": "typed",
+      "rust": ".shadow(shadows::DIALOG)"
+    },
+    "shadow-md": {
+      "status": "typed",
+      "rust": ".shadow(shadows::FLOAT)"
+    },
+    "shadow-lg": {
+      "status": "typed",
+      "rust": ".shadow(shadows::FLOAT)"
+    },
+    "font-heading": {
+      "status": "typed",
+      "rust": ".font_family(theme().font_sans)"
+    },
+    "touch-target": {
+      "status": "css-only",
+      "construct": "pseudo-element"
+    },
+    "rounded-composer": {
+      "status": "typed",
+      "rust": ".rounded(theme().number(\"radius-composer\"))"
+    },
+    "max-w-column": {
+      "status": "typed",
+      "rust": ".max_w(theme().number(\"column\"))"
+    }
+  },
+  "variants": {
+    "short": "media"
+  },
+  "utilityPrefixes": {
+    "bottom-safe-offset-": {
+      "status": "typed",
+      "rust": ".bottom(safe_area().bottom + ..)"
+    },
+    "top-safe-offset-": {
+      "status": "typed",
+      "rust": ".top(safe_area().top + ..)"
+    },
+    "pb-safe-or-": {
+      "status": "typed",
+      "rust": ".pb_safe_area_plus(..)"
+    },
+    "pt-safe-or-": {
+      "status": "typed",
+      "rust": ".pt_safe_area_plus(..)"
+    },
+    "max-h-dvh-": {
+      "status": "typed",
+      "rust": ".max_h(window().height - ..)"
+    },
+    "max-w-span-": {
+      "status": "typed",
+      "rust": ".max_w(px(..))"
+    },
+    "w-span-": {
+      "status": "typed",
+      "rust": ".w(px(..))"
+    },
+    "grid-cols-fill-": {
+      "status": "typed",
+      "rust": ".grid_template_columns(..)"
+    }
+  }
+}

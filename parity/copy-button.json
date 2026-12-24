@@ -1,0 +1,58 @@
+{
+  "source": "src/components/copy-button.tsx",
+  "status": "partial",
+  "differences": [
+    "The button accepts text, HTML or image data and supports asynchronous copy completion."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/copy-button-stories.test.tsx: Default keeps hovered copied feedback then resets without intercepting another control. Native clipboard content, accessible success label, hovered tooltip text and two-second reset are checked; copy-announcement.test.tsx verifies the announcement channel. code-geometry.test.tsx retains the Embedded Escape regression."
+    },
+    {
+      "story": "ShowLabel",
+      "status": "test",
+      "evidence": "gallery/tests/copy-button-stories.test.tsx: ShowLabel reserves feedback width without a tooltip"
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "evidence": "gallery/tests/copy-announcement.test.tsx: Labels sends the custom copied word to native announcement. VoiceOver playback remains unverified."
+    },
+    {
+      "story": "Fails",
+      "status": "test",
+      "evidence": "gallery/tests/copy-announcement.test.tsx: Fails announces native clipboard refusal and resets without success (headless Clipboard.writeText stand-in); gallery/tests/copy-button-stories.test.tsx: Fails presents a destructive failure icon (light/dark macOS captures inspected), plus rejected CopyData reset coverage."
+    },
+    {
+      "story": "ValueChanged",
+      "status": "test",
+      "evidence": "gallery/tests/copy-button-stories.test.tsx: ValueChanged copies the replacement immediately and resets its feedback. Native announcement clearing remains platform-owned."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/copy_button.rs",
+    "exports": [
+      "CopyButton"
+    ],
+    "face": [
+      "CopyButton"
+    ],
+    "evidence": [
+      "gallery/tests/copy-button-stories.test.tsx",
+      "gallery/tests/copy-announcement.test.tsx",
+      "gallery/tests/qr-stories.test.tsx",
+      "gallery/tests/scroller-content.test.tsx",
+      "crates/agentui/tests/leaves.rs"
+    ],
+    "differences": [
+      "Its value is text (`value`) with an optional `html` form and an `image` address (agentui's CopyData of text/html and image types): nsh's clipboard takes text, HTML and an image. The face keeps `string | CopyData | CopyData[]`. It reads text/plain and text/html Blobs in JS, writes them with Clipboard, and answers the button's `CopyRequest` (`asyncCopy`) with `finishCopy`; other types fail. A changed non-string value bumps `valueVersion`, which resets the feedback.",
+      "The copy, tick and failure icons cross-fade and shrink to 75% (agentui's motion-fade); the TSX library swapped them at once.",
+      "`size` is a Button size, agentui's icon-sm by default; the face maps the TSX library's xs/sm/default/lg to the icon sizes when no label shows.",
+      "It announces its result itself; with `asyncCopy` the face announces once the write settles.",
+      "Rust callers also have `copy_provider` (async text and HTML) and `hit_slop`. An image copied by address is fetched into a data: URI and reported as copied, because the host reports no refusal of an image."
+    ]
+  }
+}

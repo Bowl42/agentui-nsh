@@ -1,0 +1,72 @@
+{
+  "source": "src/components/ui/context-menu.tsx",
+  "status": "partial",
+  "differences": [
+    "The native menu shares item styling with DropdownMenu. Touch uses the sheet presentation."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/context-menu.test.tsx: context menu right click opens icon shortcut rows and keyboard selects; Checks secondary click, disabled row, keyboard selection and Escape dismissal."
+    },
+    {
+      "story": "Phone",
+      "status": "test",
+      "evidence": "gallery/tests/context-menu-phone.test.tsx: phone context menu opens by long press with touch rows and dismisses after selection. Checks sheetTitle, full-width bottom placement and 44pt row; headless phone, iOS device unverified."
+    },
+    {
+      "story": "WithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/context-menu.test.tsx: context menu arrows skip disabled rows and toggle checked choices; Up enters the final destructive action and Enter selects it."
+    },
+    {
+      "story": "WithShortcuts",
+      "status": "test",
+      "evidence": "gallery/tests/context-menu.test.tsx: context menu right click opens icon shortcut rows and keyboard selects; Checks Command C shortcut text beside Copy."
+    },
+    {
+      "story": "WithSubmenu",
+      "status": "gap",
+      "evidence": "gallery/tests/context-menu.test.tsx covers item selection. The generic headless Right then Enter test in native-overlay-gaps.test.tsx is skipped. Verify the context-menu keyboard sequence."
+    },
+    {
+      "story": "WithCheckboxesAndRadio",
+      "status": "test",
+      "evidence": "gallery/tests/context-menu.test.tsx: context menu arrows skip disabled rows and toggle checked choices; Space toggles the checkbox; arrows and Enter choose Pro."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/context_menu.rs",
+    "exports": [
+      "ContextMenu",
+      "ContextMenuCheckboxItem",
+      "ContextMenuGroup",
+      "ContextMenuItem",
+      "ContextMenuLabel",
+      "ContextMenuRadioGroup",
+      "ContextMenuRadioItem",
+      "ContextMenuSeparator",
+      "ContextMenuShortcut",
+      "ContextMenuSub",
+      "ContextMenuSubContent",
+      "ContextMenuSubTrigger"
+    ],
+    "face": [
+      "ContextMenuSubTrigger"
+    ],
+    "evidence": [
+      "gallery/tests/context-menu.test.tsx",
+      "gallery/tests/context-menu-phone.test.tsx",
+      "crates/agentui/tests/shell.rs"
+    ],
+    "differences": [
+      "agentui's parts, generated: its own items, checkbox and radio items (a RadioGroup holds the value), Label, Group, Shortcut and Sub/SubTrigger/SubContent; the TSX library re-exported DropdownMenu's Item, Sub, Label and Separator.",
+      "ContextMenu holds its `trigger` (agentui's ContextMenuTrigger children) on nsh-base's ContextMenu (crate::popup::held_context_menu): secondary click, a held finger, Shift+F10 or the Menu key. Its `title` is the TSX library's `sheetTitle`, shown first on a phone only.",
+      "Its popup takes agentui's classes only: the TSX library's opacity-0 starting and ending classes and overlay style are not set.",
+      "SubContent renders its trigger row with the SubTrigger text or composed children. Native menus manage submenu navigation.",
+      "ContextMenuShortcut is not made on a phone."
+    ]
+  }
+}

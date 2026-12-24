@@ -1,0 +1,77 @@
+{
+  "source": "src/components/ui/avatar.tsx",
+  "status": "partial",
+  "differences": [
+    "Avatar owns its image, fallback and status changes. Initials retain a named image role."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-stories.test.tsx: local avatar image exposes its accessible name"
+    },
+    {
+      "story": "Sizes",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-stories.test.tsx: avatar sizes keep 24 32 and 40 point bounds with matching initials"
+    },
+    {
+      "story": "Fallback",
+      "status": "gap",
+      "evidence": "Native Avatar keeps a labelled image role for initials; source fallback removes the image role. gallery/tests/avatar.test.tsx: avatar has labelled initials and overflow count"
+    },
+    {
+      "story": "WithBadge",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-badges.test.tsx: avatar dot plus and check badges follow all three avatar sizes"
+    },
+    {
+      "story": "BadgeStates",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-stories.test.tsx: avatar warning badge uses the warning background token"
+    },
+    {
+      "story": "Group",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-stories.test.tsx: avatar groups overlap by eight points in source reading order"
+    },
+    {
+      "story": "GroupWithCount",
+      "status": "test",
+      "evidence": "gallery/tests/avatar.test.tsx: avatar has labelled initials and overflow count"
+    },
+    {
+      "story": "GroupWithIconCount",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-stories.test.tsx: avatar icon count has a spoken overflow label"
+    },
+    {
+      "story": "InEmpty",
+      "status": "test",
+      "evidence": "gallery/tests/avatar-stories.test.tsx: avatar group is centered above empty state title"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/avatar.rs",
+    "exports": [
+      "Avatar",
+      "AvatarFallback",
+      "AvatarBadge",
+      "AvatarGroup",
+      "AvatarGroupCount"
+    ],
+    "evidence": [
+      "gallery/tests/avatar-stories.test.tsx",
+      "gallery/tests/avatar-badges.test.tsx",
+      "gallery/tests/avatar.test.tsx",
+      "gallery/tests/message-stories.test.tsx",
+      "gallery/tests/media-parts.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's avatar parts on nsh-base's avatar and avatar group, in the TSX library's single-component shape (api.json `native: \"avatar\"`): `src`, `name`, `size`, `fallback`, children over the picture, `onStatusChange`; AvatarImage's classes are the image's, AvatarFallback's the fallback's (per size).",
+      "The overlay ring uses Lighten in dark mode and Darken in light mode. Badge and group count glyphs follow avatar size. The native root keeps the Image role for named initials (nsh-base 0.8.1 src/avatar.rs:154-160).",
+      "agentui's idiom in the fixtures: a badge's icon is its child (not the TSX `icon`), AvatarGroupCount is named by `accessibilityLabel` (not `label`) and sized by its group (not `size`). AvatarGroup shows every avatar unless `limit` (the TSX library's `limit`, `total` and `overflow` kept)."
+    ]
+  }
+}

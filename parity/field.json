@@ -1,0 +1,108 @@
+{
+  "source": "src/components/ui/field.tsx",
+  "status": "partial",
+  "differences": [
+    "Fields supply control names. Error and description text are separate parts. Responsive orientation follows measured group width."
+  ],
+  "storyScenarios": [
+    {
+      "story": "InputFields",
+      "status": "test",
+      "evidence": "gallery/tests/field-remaining.test.tsx checks the input name, absent description and typing after label activation."
+    },
+    {
+      "story": "WithError",
+      "status": "gap",
+      "evidence": "The gallery checks the invalid border. The accessibility snapshot omits invalid (nsh-testing 0.8.1 src/screen.rs:425-457), although the state type includes it (nsh-core 0.8.1 src/props.rs:239)."
+    },
+    {
+      "story": "TextareaField",
+      "status": "test",
+      "evidence": "gallery/tests/field-stories.test.tsx checks the textarea name, absent description and multiline input."
+    },
+    {
+      "story": "SelectFields",
+      "status": "test",
+      "evidence": "gallery/tests/field.test.tsx: field associates selector and checkbox labels checks the Model name and placeholder after hover."
+    },
+    {
+      "story": "CheckboxFields",
+      "status": "test",
+      "evidence": "gallery/tests/field.test.tsx checks checkbox naming. gallery/tests/label-activation.test.tsx checks that a separate Label inside a Field toggles the checkbox once and respects disabled state."
+    },
+    {
+      "story": "RadioFields",
+      "status": "test",
+      "evidence": "gallery/tests/field-remaining.test.tsx: radio field names its group and preserves exclusive selection"
+    },
+    {
+      "story": "SwitchFields",
+      "status": "test",
+      "evidence": "gallery/tests/field-stories.test.tsx: switch fields name their control and preserve disabled settings"
+    },
+    {
+      "story": "SliderField",
+      "status": "test",
+      "evidence": "gallery/tests/field-stories.test.tsx checks the slider name, absent description and fractional steps."
+    },
+    {
+      "story": "Horizontal",
+      "status": "test",
+      "evidence": "gallery/tests/field-stories.test.tsx: horizontal field places its named input beside label and help"
+    },
+    {
+      "story": "Form",
+      "status": "test",
+      "evidence": "gallery/tests/field-stories.test.tsx: field form collects values and separates create import and cancel callbacks"
+    },
+    {
+      "story": "Responsive",
+      "status": "test",
+      "evidence": "gallery/tests/field-responsive.test.tsx: responsive fields follow their group width and retain edited values"
+    },
+    {
+      "story": "ResponsiveNarrow",
+      "status": "test",
+      "evidence": "gallery/tests/field-responsive.test.tsx: responsive fields stack at phone width without losing label activation; desktop shrink is covered by responsive fields follow their group width and retain edited values"
+    },
+    {
+      "story": "SeparatorInACard",
+      "status": "test",
+      "evidence": "gallery/tests/field-remaining.test.tsx: separator words expose their card surface in light. Native words are transparent between sibling rules, revealing the card surface without a background mask."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/field.rs",
+    "exports": [
+      "FieldSet",
+      "FieldLegend",
+      "FieldGroup",
+      "Field",
+      "FieldContent",
+      "FieldLabel",
+      "FieldTitle",
+      "FieldDescription",
+      "FieldSeparator",
+      "FieldError"
+    ],
+    "face": [
+      "FieldLabel",
+      "FieldLegend"
+    ],
+    "evidence": [
+      "gallery/tests/field-stories.test.tsx",
+      "gallery/tests/field-remaining.test.tsx",
+      "gallery/tests/auth-page-stories.test.tsx",
+      "gallery/tests/invalid-controls.test.tsx",
+      "gallery/tests/choice-stories.test.tsx",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "Generated from agentui's field parts. A Field names its control directly: a Label without `htmlFor` and a control without an `id` in it are associated through the Field (crate::label::direct), with no id registry; `htmlFor`/`id` still work (measured: 1,000 label-and-input pairs 31–33 ms to mount and 10 ms to update directly, 32–39 and 12–14 through the registry, the Field's component included).",
+      "agentui's plain HTML associates no description or error with the control; the crate's FieldDescription and FieldError register with their Field (crate::label::describes; the error only while it shows a message), and the crate's NumberInput reads them as the TSX library's fieldAccessibility did (tests/fields.rs); the generated controls do not; a FieldSet is named by its legend's `text` (crate::label::legend; the FieldLegend face passes string children as it); `data-invalid` is the Field's `invalid`. FieldError shows its children, else its `errors`' non-empty messages (the same one once, several as a bulleted list); an error whose messages are all empty neither shows nor describes the control, as the TSX library's filter.",
+      "The responsive orientation's container queries read the FieldGroup's measured width; FieldLabel's choice-card checked look follows a checked control inside it.",
+      "Field disabled state dims labels. Descriptions account for an adjacent legend and the last sibling, and horizontal descriptions balance within the available width."
+    ]
+  }
+}

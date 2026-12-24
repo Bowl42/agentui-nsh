@@ -1,0 +1,53 @@
+{
+  "source": "src/components/message-error.tsx",
+  "status": "ported",
+  "differences": [
+    "The error supports text or rich title and description slots. The adapter derives retryable from the callback."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Default",
+      "status": "test",
+      "test": "gallery/tests/message-error.test.tsx: Default aligns Continue with the title and invokes each action once"
+    },
+    {
+      "story": "Retrying",
+      "coverage": "Manual-clock test advances countdown to Retrying while retaining attempt text.",
+      "test": "gallery/tests/message-error.test.tsx: message error countdown never retries on its own",
+      "status": "test"
+    },
+    {
+      "story": "Statuses",
+      "status": "test",
+      "coverage": "gallery/tests/status-compositions.test.tsx: Statuses names all six errors with four distinct static marks and an inert retry spinner"
+    },
+    {
+      "story": "NothingOnItsOwn",
+      "coverage": "Manual-clock test asserts zero retry callbacks after countdown expires.",
+      "test": "gallery/tests/message-error.test.tsx: message error countdown never retries on its own",
+      "status": "test"
+    },
+    {
+      "story": "Narrow",
+      "status": "test",
+      "test": "gallery/tests/message-error.test.tsx: message error narrow actions follow the words and share their start"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/message_error.rs",
+    "exports": [
+      "MessageError"
+    ],
+    "face": [
+      "MessageError"
+    ],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs",
+      "gallery/tests/conversation-loop-layout.test.tsx"
+    ],
+    "differences": [
+      "The adapter sets retryable when onRetry is supplied. Text titles and descriptions use values, and rich content uses titleSlot and descriptionSlot."
+    ]
+  }
+}

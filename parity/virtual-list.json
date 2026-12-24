@@ -1,0 +1,56 @@
+{
+  "source": "src/components/virtual-list.tsx",
+  "status": "partial",
+  "differences": [
+    "The native list measures and recycles keyed rows. Scroll methods replace the browser actions ref."
+  ],
+  "storyReview": {
+    "source": "src/stories/virtual-list.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "gap",
+        "missing": "The keyed list measures variable-height rows. Per-row position and set size are outside the accessibility snapshot (nsh-testing 0.8.1 src/screen.rs:425-457)."
+      },
+      "ScrollToKey": {
+        "test": "gallery/tests/viewer-story-coverage.test.tsx: VirtualList ScrollToKey: reveal a recycled item and report a missing key"
+      },
+      "Remeasures": {
+        "status": "covered",
+        "test": "gallery/tests/list-measure.test.tsx: VirtualList Remeasures: notes and reading size remeasure contiguous rows"
+      },
+      "HiddenThenShown": {
+        "test": "gallery/tests/virtual-list-stories.test.tsx: VirtualList HiddenThenShown: variable row positions survive hiding without unmounting"
+      },
+      "Filtered": {
+        "test": "gallery/tests/virtual-list-stories.test.tsx: VirtualList Filtered: filtering at the end clamps to populated nonoverlapping rows"
+      },
+      "FractionalHeights": {
+        "status": "covered",
+        "test": "gallery/tests/list-measure.test.tsx: VirtualList FractionalHeights: measured fractions do not accumulate clipping at a keyed jump"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/virtual_list.rs",
+    "exports": [
+      "VirtualList"
+    ],
+    "face": [
+      "VirtualList"
+    ],
+    "evidence": [
+      "crates/agentui/tests/rows_viewers.rs",
+      "crates/agentui/tests/virtual_list_keys.rs",
+      "gallery/tests/list-measure.test.tsx",
+      "gallery/tests/virtual-list-stories.test.tsx",
+      "gallery/tests/viewer-story-coverage.test.tsx"
+    ],
+    "differences": [
+      "nsh's virtualized List instead of TanStack's virtualizer: rows measured natively (fractional heights kept), keys keep a row's cell and size; nsh decides how many rows past the view exist (agentui's `overscan`).",
+      "`actionsRef` is the list's methods (`scrollToKey`, `scrollToIndex`, `scrollToOffset`); `scrollToKey`'s `align: \"auto\"` (agentui's default, the least scroll) places the row at the start: nsh's list places a row at a fraction of the view only (nsh-core-0.8.1 src/core/list.rs:1890-1893). Its boolean is answered at once by the face from the items, as a Rust method's answer reaches JS as a Promise (nsh-macros-0.8.1 src/lib.rs:1726-1728). The face's `VirtualListActions` (with `scrollToKey`'s options) replaces the frozen type in the gallery's entry (scripts/index.ts).",
+      "The list is a `list` to screen readers with an optional label; agentui's div has no role.",
+      "iOS is not yet verified."
+    ]
+  }
+}

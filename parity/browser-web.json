@@ -1,0 +1,78 @@
+{
+  "source": "src/components/browser-web.tsx",
+  "status": "partial",
+  "differences": [
+    "A WebView displays the document. The host owns navigation and device emulation. Browser iframe sandbox and allow attributes do not transfer."
+  ],
+  "storyReview": {
+    "source": "src/stories/browser-web.stories.tsx",
+    "stories": {
+      "Browsing": {
+        "status": "covered",
+        "test": "gallery/tests/browser-browsing.test.tsx: BrowserWeb Browsing: one toolbar contains address web tools and external browser action"
+      },
+      "AgentUsing": {
+        "status": "covered",
+        "test": "gallery/tests/browser-agent.test.tsx: BrowserWeb AgentUsing: target and cursor cover the page until reader takeover"
+      },
+      "PointAtElement": {
+        "status": "covered",
+        "test": "gallery/tests/browser-pick.test.tsx: BrowserWeb PointAtElement: selected element and request reach the caller with screenshot intent; gallery/tests/browser-pick.native.js: real WKWebView hit testing and request submission"
+      },
+      "Console": {
+        "status": "covered",
+        "test": "gallery/tests/browser-diagnostics.test.tsx: BrowserWeb Console: compact rows show complete hover text and scoped error actions"
+      },
+      "Network": {
+        "status": "covered",
+        "test": "gallery/tests/browser-diagnostics.test.tsx: BrowserWeb Network: counts status timing failed treatment and filter survive reopening"
+      },
+      "NetworkOnly": {
+        "test": "gallery/tests/browser-web.test.tsx: BrowserWeb NetworkOnly: five requests and a header without diagnostic tabs"
+      },
+      "RefreshNetwork": {
+        "test": "gallery/tests/browser-web.test.tsx: BrowserWeb RefreshNetwork: refresh belongs only to the network panel"
+      },
+      "Device": {
+        "status": "covered",
+        "test": "gallery/tests/browser-device.test.tsx: BrowserWeb Device: presets fit the stage and rotation preserves the native page"
+      },
+      "NotRunning": {
+        "status": "covered",
+        "test": "gallery/tests/browser-not-running.test.tsx: BrowserWeb NotRunning: another address takes focus and recent pages preserve back history; gallery/tests/browser-integration.test.tsx: Browser LocalAddresses: host forms normalize through address input without navigation to the host"
+      },
+      "ResolveAddress": {
+        "test": "gallery/tests/browser-web.test.tsx: BrowserWeb ResolveAddress: recent search and typed address both use caller resolution"
+      },
+      "LoadFailed": {
+        "test": "gallery/tests/browser-web.test.tsx: BrowserWeb LoadFailed: reason and Retry call the owner"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/browser_web.rs",
+    "exports": [
+      "BrowserAddressStatus",
+      "BrowserWebTools",
+      "BrowserWebPage"
+    ],
+    "face": [
+      "BrowserWebPage"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/browser_web.rs (unit tests: hosts, labels' words, devices, errors, kind_of, request_failed, device_layout, evaluated element parsing)",
+      "crates/agentui/tests/viewers.rs (web tools, BrowserWebPage agent bar/target/cursor/take-over, device bezel & rotation, console & network drawer, not-running & load-failed notices)",
+      "gallery/tests: browser-web.test.tsx, browser-agent, browser-diagnostics, browser-device, browser-browsing, browser-not-running, browser-pick"
+    ],
+    "differences": [
+      "Written by hand from agentui's browser-web.tsx: nsh's WebView replaces the iframe (inline html through web_view_html with no base URL, so inline fixtures run offline), BrowserRemotePage shows remote frames, Image shows screenshots.",
+      "The iframe's sandbox and allow are not applied: nsh's WebView has no equivalent (nsh-core 0.8.1 element/host.rs:1642-1880 lists its props).",
+      "The dark scheme is applied by injecting a script on load and when view.dark changes (inject_java_script), as the WebView has no color-scheme prop.",
+      "agentui's error: true is failed; onViewChange gives the whole view with the change merged. BrowserStage keeps the WebView mounted across device preset and rotation changes.",
+      "The console drawer's filter belongs to the drawer, as agentui's BrowserConsole state: it is cleared when the drawer closes.",
+      "Picking answers with the caller's inspection (InspectRequest, answered by resolve_inspect; the TSX face wires the async inspectElement) or, without one, WebView.evaluate hit testing.",
+      "Roles and labels come from nsh accessibility props (browser_web.rs props) rather than ARIA attributes; the TSX face maps remote surfaces through renderRemoteSurface, copyRemoteSelection through writeCopy and reload/back/forward/stop through actionsRef."
+    ]
+  }
+}

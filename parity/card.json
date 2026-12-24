@@ -1,0 +1,80 @@
+{
+  "source": "src/components/ui/card.tsx",
+  "status": "partial",
+  "differences": [
+    "Card parts use native views. The gallery adapter maps the legacy spacing, scrolling, media and edge-to-edge options."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/card-stories.test.tsx: default card shares header content and footer insets"
+    },
+    {
+      "story": "Small",
+      "status": "test",
+      "evidence": "gallery/tests/card-stories.test.tsx: sm card shares header content and footer insets"
+    },
+    {
+      "story": "HeaderAndFooterBorders",
+      "status": "test",
+      "evidence": "gallery/tests/card-boundaries.test.tsx: bordered card header reserves spacing before its rule and separates body and footer"
+    },
+    {
+      "story": "ContentEdgeToEdge",
+      "status": "test",
+      "evidence": "gallery/tests/card-compositions.test.tsx: card edge-to-edge terms region takes keyboard focus and scrolls inside its card"
+    },
+    {
+      "story": "CustomSpacing",
+      "status": "test",
+      "evidence": "gallery/tests/card-compositions.test.tsx: card custom spacing follows keyboard selection across header content and footer"
+    },
+    {
+      "story": "Login",
+      "status": "test",
+      "evidence": "gallery/tests/display-keyboard.test.tsx: display actions and fields preserve sequential keyboard interaction; FieldLabel names Email; Tab focuses it and typing retains sam@example.com."
+    },
+    {
+      "story": "WithAction",
+      "status": "test",
+      "evidence": "gallery/tests/card-stories.test.tsx: card header action clears long title and description and remains operable"
+    },
+    {
+      "story": "WithImage",
+      "status": "test",
+      "evidence": "gallery/tests/card-compositions.test.tsx: card image keeps its accessible name aspect ratio and full content width"
+    },
+    {
+      "story": "ScrollsPastTheWindow",
+      "status": "test",
+      "evidence": "gallery/tests/card-boundaries.test.tsx: scrollable card caps at sixty percent of the window and takes keyboard focus"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/card.rs",
+    "exports": [
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardDescription",
+      "CardAction",
+      "CardContent",
+      "CardFooter"
+    ],
+    "evidence": [
+      "gallery/tests/card-stories.test.tsx",
+      "gallery/tests/card-boundaries.test.tsx",
+      "gallery/tests/card-compositions.test.tsx",
+      "gallery/tests/primitive-edges.test.tsx",
+      "crates/agentui/tests/ui_primitives.rs"
+    ],
+    "differences": [
+      "Generated from agentui's card: `--card-spacing` is the root's size its parts read (a context), the header a grid (`grid-cols-[1fr_auto]` while it has a CardAction, the action at column 2 spanning two rows), `rounded-t-xl`/`rounded-b-xl` typed.",
+      "agentui's edge is a ring that takes no room: the insets are 16 and 12, where the TSX library's border made them 17 and 13 (card-stories asserts agentui's).",
+      "The gallery Card adapter handles spacing, media, scrolling and edgeToEdge composition in gallery/ui-faces.tsx.",
+      "firstImage and lastImage identify edges for flush placement and clipping because opaque children expose no image kind (nsh-core 0.8.1 src/element/builder.rs:3107-3146,3179-3199). CardHeader measures its container, sizes implicit rows to content and pads a bottom border. CardAction aligns to the end."
+    ]
+  }
+}

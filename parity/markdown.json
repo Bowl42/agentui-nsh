@@ -1,0 +1,288 @@
+{
+  "source": "src/components/markdown.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust extends TextView with heading targets, in-text search, syntax-colored fences and tables that can extend beyond the prose lane in MessageScroller. A completed Mermaid fence requests an app renderer."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Answer",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-answer.test.tsx: Answer keeps mixed prose list hierarchy and code actions"
+    },
+    {
+      "story": "Streaming",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: Streaming preserves two unfinished list items"
+    },
+    {
+      "story": "StreamingCaret",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: StreamingCaret follows the answer and disappears when animation stops"
+    },
+    {
+      "story": "Rhythm",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-rhythm.test.tsx: Rhythm keeps paragraph heading and list gaps on the four-point grid"
+    },
+    {
+      "story": "Type",
+      "status": "gap",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx verifies CJK text metrics and inline code. Browser line breaks differ. Native TextStyle exposes letter spacing with no CSS text-autospace equivalent (nsh-core 0.8.1 src/style.rs:1134-1208)."
+    },
+    {
+      "story": "PhoneLines",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: PhoneLines uses sixteen-point text on twenty-eight-point lines at narrow width"
+    },
+    {
+      "story": "Content",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-sources.test.tsx: Content sources preserve note text and show each destination host (light and dark); Citation marks reveal their own source in a short reading viewport. Native mark activation replaces browser fragment navigation."
+    },
+    {
+      "story": "Spacing",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx: Spacing preserves heading list quote table and rule gaps"
+    },
+    {
+      "story": "TableAndCode",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-table-code.test.tsx: TableAndCode aligns numeric columns and keeps the seven-line code header and gutter. Checks right-aligned columns, tabular numeric widths, seven source lines, the 36pt header and actual code text at 40pt inside the border using Markdown’s minCodeInset."
+    },
+    {
+      "story": "LongCode",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: LongCode reads fence title copies all lines expands collapses and opens source"
+    },
+    {
+      "story": "LongFence",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-long-fence.test.tsx: LongFence previews twelve lines and expands a bounded portion while copying all source; asserts stable code x across expansion. gallery/tests/markdown-find-fence.test.tsx: conversation Find expands a 5000-line fence and puts highlighted line 3000 on screen light/dark. Full source stays searchable and copyable; native 64-line viewport chunks replace browser 250-line reveal batches and hidden-until-found nodes."
+    },
+    {
+      "story": "Diagram",
+      "status": "gap",
+      "evidence": "The host supplies Mermaid rendering. gallery/tests/markdown-diagrams.test.tsx verifies the SVG adapter, palette and source toggle."
+    },
+    {
+      "story": "DiagramFailed",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-diagrams.test.tsx: DiagramFailed shows a muted failure and code without a diagram toggle. Caller-supplied renderer contract, verified headless and macOS."
+    },
+    {
+      "story": "DiagramStreaming",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-diagrams.test.tsx: DiagramStreaming does not ask the renderer for an unfinished fence. Caller-supplied renderer contract, verified headless and macOS."
+    },
+    {
+      "story": "MathInline",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-math.test.tsx: MathInline MathBlock MathDark inherit prose ink in light. Typesetting verified on macOS; headless omits the math feature."
+    },
+    {
+      "story": "MathBlock",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-math.test.tsx checks inline and block formula spans against prose ink in both schemes. Native glyph rasterization needs visual verification."
+    },
+    {
+      "story": "MathFailed",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-math.test.tsx: MathFailed keeps malformed TeX visible in monospace. Typesetting verified on macOS; headless omits the math feature."
+    },
+    {
+      "story": "MathStreaming",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-math.test.tsx: MathStreaming shows unfinished source until the closing delimiter arrives. Typesetting verified on macOS; headless omits the math feature."
+    },
+    {
+      "story": "MathWide",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-wide-math.test.tsx: MathWide bounds the answer and exposes a focusable horizontal formula. Native horizontal scrolling verified; focusable is set on the named Formula group."
+    },
+    {
+      "story": "MathCopy",
+      "status": "gap",
+      "evidence": "Formula-only and partial-paragraph TeX selection copying remain unverified."
+    },
+    {
+      "story": "MathDark",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-math.test.tsx: MathInline MathBlock MathDark inherit prose ink in dark. Typesetting verified on macOS; headless omits the math feature."
+    },
+    {
+      "story": "StreamingFade",
+      "status": "gap",
+      "evidence": "The incremental renderer preserves completed content. Per-block entrance fades remain unverified."
+    },
+    {
+      "story": "FinishedNoFade",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: FinishedNoFade starts completed paragraphs fully opaque"
+    },
+    {
+      "story": "HeadingOffset",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-sequences.test.tsx: HeadingOffset changes semantic levels without changing the visual heading size"
+    },
+    {
+      "story": "CodeWrap",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: CodeWrap toggles long fenced lines in both directions"
+    },
+    {
+      "story": "CodeWrapByDefault",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: CodeWrap default exposes only the long fence toggle"
+    },
+    {
+      "story": "CodeWrapOnlyWhenLong",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: CodeWrap short exposes only the long fence toggle"
+    },
+    {
+      "story": "CodeWrapByDefaultShort",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: CodeWrap default-short exposes only the long fence toggle"
+    },
+    {
+      "story": "LongPath",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: LongPath wraps within a narrow conversation"
+    },
+    {
+      "story": "WrappingInlineCode",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: WrappingInlineCode keeps the code treatment across wrapped lines"
+    },
+    {
+      "story": "ChipPunctuation",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-inline-adornments.test.tsx: ChipPunctuation keeps the trailing period inside the chip baseline box. linkIsChip selects custom renderLink results to group with following punctuation; ordinary links and inline code retain native text wrapping."
+    },
+    {
+      "story": "WideTable",
+      "status": "gap",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx covers wrapping. The 384pt cell limit and keyboard scrolling still need verification."
+    },
+    {
+      "story": "CjkTable",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-layout.test.tsx: CjkTable keeps short labels on one line and scrolls long columns"
+    },
+    {
+      "story": "TableCopy",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: TableCopy preserves aligned Markdown and HTML together"
+    },
+    {
+      "story": "TableFullScreen",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-full-table.test.tsx: TableFullScreen keeps heading and size visible while reading later rows (light and dark). macOS verifies initial keyboard scrolling; both hosts verify fixed heading, scrolling rows, count, actions, Escape and keyboard reopening."
+    },
+    {
+      "story": "TableHeader",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-blocks.test.tsx: TableHeader keeps row count and both actions above the first table row"
+    },
+    {
+      "story": "TableSpread",
+      "status": "test",
+      "evidence": "crates/agentui/tests/markdown.rs: wide_table_breaks_out_inside_message_scroller_up_to_72rem. gallery/tests/markdown-prose-layout.test.tsx checks the constrained case."
+    },
+    {
+      "story": "TableSpreadNoRoom",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx: WideTable wraps long cells and TableSpreadNoRoom stays in its lane (light and dark); constrained native Markdown retains lane width and leading edge while its cells scroll."
+    },
+    {
+      "story": "TableStreamingRows",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-controls.test.tsx: TableStreamingRows withholds partial headers and rows but preserves fence pipes"
+    },
+    {
+      "story": "TableStreaming",
+      "status": "gap",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx checks completed rows and a stable constrained lane. Per-row entrance fades and monotonic width growth remain unverified."
+    },
+    {
+      "story": "ListFrom98",
+      "status": "gap",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx checks numbering and alignment. The exact gutter transition at three digits remains unverified."
+    },
+    {
+      "story": "SyntaxColours",
+      "status": "test",
+      "evidence": "crates/agentui/tests/markdown.rs checks the agentui syntax colors on complete and streaming fences."
+    },
+    {
+      "story": "LinkIcons",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-inline-adornments.test.tsx: LinkIcons renders three fourteen-point inline decorations beside native links. Explicit Japanese/Latin links and an autolink receive 14pt caller icons with 2pt side spacing; geometry checks first-line centering within 1pt and native light/dark captures were inspected."
+    },
+    {
+      "story": "BulletsCentred",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-prose-layout.test.tsx: BulletsCentred aligns nested and wrapped markers to the first prose line; BulletsCentred also aligns compact twenty-point prose. proseSize=2sm replaces React ancestor typography overrides."
+    },
+    {
+      "story": "AppLinks",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-app-links.test.tsx: AppLinks keeps allowed destinations in caller chips and blocks other protocols. linkProtocols and renderLink replace React anchor overrides; native light/dark captures inspected."
+    },
+    {
+      "story": "StreamedBlocks",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-sequences.test.tsx: StreamedBlocks kept output equals fresh output through footnotes and replacement"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/markdown.rs",
+    "exports": [
+      "Markdown"
+    ],
+    "face": [
+      "Markdown"
+    ],
+    "evidence": [
+      "crates/agentui/tests/markdown.rs",
+      "gallery/tests/markdown-answer.test.tsx",
+      "gallery/tests/markdown-app-links.test.tsx",
+      "gallery/tests/markdown-blocks.test.tsx",
+      "gallery/tests/markdown-controls.test.tsx",
+      "gallery/tests/markdown-diagrams.test.tsx",
+      "gallery/tests/markdown-find-fence.test.tsx",
+      "gallery/tests/markdown-full-table.test.tsx",
+      "gallery/tests/markdown-inline-adornments.test.tsx",
+      "gallery/tests/markdown-inline-code-chip.test.tsx",
+      "gallery/tests/markdown-layout.test.tsx",
+      "gallery/tests/markdown-long-fence.test.tsx",
+      "gallery/tests/markdown-long-runs.test.tsx",
+      "gallery/tests/markdown-math.test.tsx",
+      "gallery/tests/markdown-outline.test.tsx",
+      "gallery/tests/markdown-page.test.tsx",
+      "gallery/tests/markdown-prose-layout.test.tsx",
+      "gallery/tests/markdown-rhythm.test.tsx",
+      "gallery/tests/markdown-sequences.test.tsx",
+      "gallery/tests/markdown-sources.test.tsx",
+      "gallery/tests/markdown-streaming.test.tsx",
+      "gallery/tests/markdown-table-code.test.tsx",
+      "gallery/tests/markdown-table-design.test.tsx",
+      "gallery/tests/markdown-wide-math.test.tsx",
+      "gallery/tests/code-gutter.test.tsx",
+      "gallery/tests/plan-keyboard.test.tsx"
+    ],
+    "differences": [
+      "On nsh-base's TextView (its incremental Markdown reader), agentui's prose as the parts' classes; fenced code is agentui's CodeBlock, colored by agentui's highlighter on syntect (crate::conversation::highlight).",
+      "Streaming, an open fence at the end is a code block of its own that grows in place; an open `mermaid` fence is its code until it closes.",
+      "Headings are agentui's: a plugin reads them as custom nodes shown as a header of their level (plus `headingOffset`, at most 6), named by their words, spaced by what comes before (first, after a heading, after a rule). An implementation choice: TextView's own headings take classes by level (nsh-base-0.8.1 src/text_view/parts.rs:75-88), but agentui's carry ids, refs for the outline and that spacing. `observeHeadings` reports them (`Headings`), and the ref measures them and scrolls to one; a MessageOutline around it finds them itself.",
+      "A parsed `document`, find (`findMatch`, `findQuery`/`findActive`), the streaming caret, math, links (TextView's opening, `links=\"report\"` with `LinkPress`, `linkProtocols`, `renderLink`, `linkIcon`, chips), footnote sources, long unbroken runs and tables run in Rust. A TSX `linkIsChip` predicate is evaluated by the face over the source's URLs (`chipUrls`): a component's props are values, renderers, slots, children or items (nsh-core-0.8.1 src/element/component.rs:215-229; a renderer only returns an element, src/element/renderer.rs:25-31), so no TSX function returning a value reaches Rust.",
+      "Tables are TextView's with agentui's table header over each (its size, copy as Markdown and HTML, full screen in a dialog), drawn in markdown.rs rather than table-preview's; a wide table breaks out of the column inside a MessageScroller up to min(scroller - 7rem, 72rem).",
+      "Diagrams (`renderDiagram`): a finished `mermaid` fence asks `DrawDiagram` with agentui's theme colors; the face awaits the app's renderer and answers on the ref (`diagramDrawn`, `diagramFailed`), as Rust awaits a JS promise only through a Callback (nsh-core-0.8.1 src/element/callback.rs:277-279), which a component's props cannot hold (src/element/component.rs:215-229). Rust draws agentui's diagram code block (a `mermaid` title, the Show code icon toggle with `aria-pressed` and the copy button in its header, the image centered at its size, numbered code until it is drawn, a muted failure footer) and drops an answer to a request no longer shown.",
+      "A fenced block's wrap toggle shows while its longest line, in the code's monospaced advance, is wider than the block beside its gutter (agentui's useLongLines measures the DOM); its open button (onOpenCode given: `openable`) emits OpenCode with the fence's title.",
+      "iOS is not yet verified.",
+      "Long runs fold after 1024 consecutive non-whitespace characters in every script. CoreText shapes runs and selects line breaks. Native letter spacing does not implement CSS text-autospace (nsh-core 0.8.1 src/style.rs:1134-1190 and nsh-platform-macos 0.8.1 src/text.rs:615-627,906-933,1181)."
+    ]
+  }
+}

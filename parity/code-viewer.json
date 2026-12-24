@@ -1,0 +1,87 @@
+{
+  "source": "src/components/code-viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "The viewer uses Rust code rendering and find state. Caller line variants are data and the adapter samples the formatter for each line."
+  ],
+  "storyReview": {
+    "source": "src/stories/code-viewer.stories.tsx",
+    "stories": {
+      "Find": {
+        "test": "gallery/tests/code-viewer-stories.test.tsx: CodeViewer Find: scoped shortcut Enter reverse navigation and Escape restoration"
+      },
+      "GoToLine": {
+        "status": "covered",
+        "test": "gallery/tests/code-geometry.test.tsx: CodeViewer GoToLine: a folded target unfolds selects and clamps to the final line"
+      },
+      "Folding": {
+        "status": "gap",
+        "missing": "Rust computes fold ranges and exposes fold and unfold methods. Verify the enlarged touch targets and accessible names for individual gutter controls."
+      },
+      "Json": {
+        "test": "gallery/tests/code-viewer-stories.test.tsx: CodeViewer Json: format toggles copied text and preserves the original"
+      },
+      "NotJson": {
+        "test": "gallery/tests/viewer-story-coverage.test.tsx: CodeViewer NotJson: source code has no JSON formatting action"
+      },
+      "Wrap": {
+        "status": "covered",
+        "test": "gallery/tests/code-geometry.test.tsx: CodeViewer Wrap: callback accompanies removal of horizontal overflow"
+      },
+      "LineVariants": {
+        "status": "covered",
+        "test": "gallery/tests/code-geometry.test.tsx: CodeViewer LineVariants: removed lines are subdued and struck while neighboring lines retain syntax"
+      },
+      "Labels": {
+        "test": "gallery/tests/code-viewer-stories.test.tsx: CodeViewer Labels: find navigation empty results and line targets use caller words"
+      },
+      "Scrolls": {
+        "status": "covered",
+        "test": "gallery/tests/code-geometry.test.tsx: CodeViewer Scrolls: the matched line lies wholly inside the editor viewport"
+      },
+      "ControlledWrap": {
+        "test": "gallery/tests/code-viewer-stories.test.tsx: CodeViewer ControlledWrap: caller and toolbar both change the pressed state"
+      },
+      "FindInLongFile": {
+        "status": "covered",
+        "test": "gallery/tests/code-long.test.tsx: CodeViewer FindInLongFile: query changes preserve app line computations and virtualize native rows"
+      },
+      "Embedded": {
+        "status": "covered",
+        "test": "gallery/tests/code-geometry.test.tsx: CodeViewer Embedded: shared toolbar copy find wrap and file facts have no nested code card"
+      },
+      "LongPaste": {
+        "status": "covered",
+        "test": "gallery/tests/code-long.test.tsx: CodeViewer LongPaste: plain log facts find line and caller quote action remain available"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/code_viewer.rs",
+    "exports": [
+      "CodeViewer"
+    ],
+    "face": [
+      "CodeViewer"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/code_viewer.rs (unit test: indentation folds, JSON formatting, :line, labels)",
+      "crates/agentui/tests/viewers.rs (embedded JSON formatted, wrapped, found, stepped, :line, closed; a block's find)",
+      "crates/agentui/tests/rows_viewers.rs (10,000 lines: open 13.2 ms against the editor alone 12.3 ms; :10000 typed 17.3 ms against one scroll 5.4 ms)",
+      "gallery/tests/code-viewer-stories.test.tsx",
+      "gallery/tests/code-long.test.tsx",
+      "gallery/tests/code-geometry.test.tsx",
+      "gallery/tests/viewer-story-coverage.test.tsx",
+      "gallery/tests/viewers.test.tsx",
+      "crates/agentui/src/components/code_viewer.rs (unit tests)"
+    ],
+    "differences": [
+      "The read-only native Editor virtualizes numbered rows with wrapping and indentation folds. Shared agentui syntax spans supply token colors. The gutter uses muted marker ink and the editor supplies the fold glyphs (nsh-base 0.8.1 src/editor/parts.rs:59-68).",
+      "The find is agentui's: its matches (textMatches) and `:line`, the match gone to selected and revealed in the middle, the others drawn by the editor's search highlight (bg-mark, bg-mark-current), the line gone to by a decoration. Ctrl or Cmd+F while the focus is in it.",
+      "A block's code is as tall as its lines (the editor's min/max rows), shrinking in a column; embedded it fills its frame. formatJson keeps numbers and strings as written (JSON.stringify writes them anew).",
+      "lineVariant is data (`lineVariants`, the face asks the function once per line); function labels from TSX are templates the face fills with markers (matchesTemplate, lineTemplate, linesTemplate). Port-only ids: code-surface (a press focuses the code), code-editor, code-find (ViewerFind's root).",
+      "Embedded mode passes tools and controls as direct ViewerFrame slot fills so CodeViewer's own TSX slots (actions, controls) resolve under CodeViewer's instance rather than ViewerFrame's. The editor is the viewer's: TSX's port-only `editorRef` is CodeViewerMethods (the face hands the ref on), which code-geometry drives."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tsx2rs",
+  "private": true,
+  "type": "module",
+  "description": "React TSX to nsh Rust: the front end and its reports. Runs with node's type stripping; TypeScript comes from $TSX2RS_TYPESCRIPT, this directory's node_modules, or the input project's.",
+  "scripts": {
+    "all": "node src/cli.ts all",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

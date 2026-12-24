@@ -1,0 +1,12 @@
+import type { ComponentProps, ReactElement } from "react";
+type Part<P = {}> = (props: ComponentProps<"div"> & P) => ReactElement;
+export const Root: (props: { open?: boolean; onOpenChange?: (open: boolean) => void; children?: import("react").ReactNode }) => ReactElement;
+export const Portal: (props: { children?: import("react").ReactNode }) => ReactElement;
+export const Trigger: Part<{ asChild?: boolean }>;
+export const Content: Part<{ sideOffset?: number }>;
+export const Group: Part;
+export const Item: Part<{ inset?: boolean; disabled?: boolean }>;
+export const CheckboxItem: Part<{ checked?: boolean }>;
+export const ItemIndicator: Part;
+export const Label: Part<{ inset?: boolean }>;
+export const Separator: Part;

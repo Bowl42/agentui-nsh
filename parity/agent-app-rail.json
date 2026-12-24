@@ -1,0 +1,90 @@
+{
+  "source": "src/components/agent-app/agent-app-rail.tsx",
+  "status": "partial",
+  "differences": [
+    "Rail areas use native links and actions. Link activation carries the address without browser modifier flags (nsh-base 0.8.1 src/link.rs:72-77)."
+  ],
+  "storyScenarios": [
+    {
+      "story": "agent-app-rail:Default",
+      "status": "test",
+      "evidence": "gallery/tests/rail-stories.test.tsx: Rail Default aligns the inset bar and footer and remains after sidebar collapse"
+    },
+    {
+      "story": "agent-app-rail:Routes",
+      "status": "gap",
+      "evidence": "Native link activation reports the address. Browser modifier flags are outside the LinkEvent payload (nsh-base 0.8.1 src/link.rs:72-77)."
+    },
+    {
+      "story": "agent-app-rail:PlainSidebar",
+      "status": "test",
+      "evidence": "gallery/tests/rail-stories.test.tsx: Rail PlainSidebar keeps its first area level with the plain topbar"
+    },
+    {
+      "story": "agent-app-rail:Phone",
+      "status": "test",
+      "evidence": "gallery/tests/rail-phone.test.tsx: Rail Phone routes from one sheet menu into a plain sidebar (headless phone idiom; iOS device unverified)"
+    },
+    {
+      "story": "agent-app-rail:Toggle",
+      "status": "test",
+      "evidence": "gallery/tests/rail-stories.test.tsx: Rail Toggle changes pressed state without claiming the selected area"
+    },
+    {
+      "story": "agent-app-rail:PhoneToggle",
+      "status": "test",
+      "evidence": "gallery/tests/rail-phone.test.tsx: Rail PhoneToggle keeps its sheet open until an area is chosen (headless phone idiom; skipped on macOS)"
+    },
+    {
+      "story": "agent-app-rail:Brand",
+      "status": "test",
+      "evidence": "gallery/tests/rail-stories.test.tsx: Rail Brand tiles letters while the custom logo fills its own mark"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_app_rail.rs",
+    "exports": [
+      "AgentAppRail",
+      "AgentAppRailBrand",
+      "AgentAppRailFooter",
+      "AgentAppRailItem",
+      "AgentAppRailMenu"
+    ],
+    "face": [
+      "AgentAppRailBrand",
+      "AgentAppRailItem"
+    ],
+    "evidence": [
+      "gallery/tests/layout.test.tsx",
+      "gallery/tests/phone-header-areas.test.tsx",
+      "gallery/tests/rail-menu-stories.test.tsx",
+      "gallery/tests/rail-phone.test.tsx",
+      "gallery/tests/rail-stories.test.tsx",
+      "gallery/tests/shell-book.test.tsx",
+      "gallery/tests/shell-browser-titlebar.test.tsx",
+      "gallery/tests/shell-changes-geometry.test.tsx",
+      "gallery/tests/shell-changes-screen.test.tsx",
+      "gallery/tests/shell-design-composer.test.tsx",
+      "gallery/tests/shell-footer-stories.test.tsx",
+      "gallery/tests/shell-ios.native.tsx",
+      "gallery/tests/shell-landscape.test.tsx",
+      "gallery/tests/shell-phone-browser.test.tsx",
+      "gallery/tests/shell-resize.test.tsx",
+      "gallery/tests/shell-safe-insets.test.tsx",
+      "gallery/tests/shell-tabletop.test.tsx",
+      "gallery/tests/shell-thread-phone.test.tsx",
+      "gallery/tests/shell-thread-screen.test.tsx",
+      "gallery/tests/shell-thread-unfolded.test.tsx",
+      "gallery/tests/shell-unfolded.test.tsx",
+      "gallery/tests/shell.test.tsx",
+      "crates/agentui/tests/shell.rs"
+    ],
+    "differences": [
+      "Written by hand beside AgentApp. The rail is AgentApp's `rail` renderer, drawn where it shows: a 48pt column, or a bar at the sidebar's foot on a phone or with `railPlacement=\"sidebar\"` (AgentAppRailMenu); its parts learn their place from RailMode or, for a JS rail, from the layout.",
+      "The bar's fit (one row, squeezed or wrapped; names or icons only) is crate::shell::rail_fit over each item's measured room and its name's width by the text engine.",
+      "AgentAppRailItem's `icon` is an IconName; with `href` it is an nsh-base Link opened by the app whose opening is its Press (the face calls `onClick` and `onPress`); `disabled` blocks buttons and links in both placements. Links omit `onNavigate` and modified clicks (nsh-base 0.8.1 link.rs:72-77). Pressed on a phone (not a switch with `pressed`), it closes the sidebar's sheet.",
+      "AgentAppRailBrand's letters are `letters` (the face passes string children), drawn on a filled tile; else its `children` are the app's own mark, 24pt in a 32pt place."
+    ]
+  }
+}

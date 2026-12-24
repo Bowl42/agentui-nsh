@@ -1,0 +1,80 @@
+{
+  "source": "src/components/image-editor.tsx",
+  "status": "partial",
+  "differences": [
+    "The native editor measures the image, applies zoom and pan, and renders marks with SVG. The app answers mark requests."
+  ],
+  "storyReview": {
+    "source": "src/stories/image-editor.stories.tsx",
+    "stories": {
+      "Zoom": {
+        "status": "gap",
+        "missing": "gallery/tests/image-editor.test.tsx checks fit, actual size and keyboard zoom. Nearest-neighbor sampling at 300% remains unverified."
+      },
+      "Move": {
+        "status": "gap",
+        "missing": "The drag and tiny-motion cases are tested. Modifier-wheel zoom is implemented in image_editor.rs:1793. Trackpad anchoring needs native verification."
+      },
+      "Mark": {
+        "status": "covered",
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor Mark: lasso and brush strokes preserve source points and undo independently; existing rectangle, keyboard Escape and thin-slip tests in the same suite cover the remaining play steps."
+      },
+      "MarkNarrow": {
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor Labels and MarkNarrow: translated controls fit a single narrow row"
+      },
+      "MarkFails": {
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor MarkFails and MarkFailsSilently: busy action retains marks on failure"
+      },
+      "MarkFailsSilently": {
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor MarkFails and MarkFailsSilently: busy action retains marks on failure"
+      },
+      "ViewOnly": {
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor Zoom and ViewOnly: fit actual size buttons and caller actions"
+      },
+      "Shown": {
+        "status": "covered",
+        "test": "gallery/tests/image-shown.test.tsx: ImageEditor Shown: supplied highlight aligns with the image and fades away"
+      },
+      "Failed": {
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor Failed: centered explanation keeps caller actions"
+      },
+      "Labels": {
+        "test": "gallery/tests/image-editor.test.tsx: ImageEditor Labels and MarkNarrow: translated controls fit a single narrow row"
+      },
+      "Images": {
+        "status": "covered",
+        "test": "gallery/tests/image-export.native.js with gallery/tests/image-export-pixels.py: native PNG dimensions, rectangle/brush transparency, tint and untouched pixels; gallery/tests/image-editor.test.tsx: ImageEditor Images: mark bounds include brush radius and clamp to image"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/image_editor.rs",
+    "exports": [
+      "ImageEditor"
+    ],
+    "face": [
+      "ImageEditor"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/image_editor.rs (unit test: mark bounds with a brush's radius and agentui's empty bounds, rectangles in whole pixels, fit, slips, the wheel's factor, labels, the marks' SVG)",
+      "gallery/tests/image-editor.test.tsx (zoom buttons and keys, view only, marking: rectangle, lasso and brush, undo, clear, Escape, slips; the app's action awaited, failing with and without a message; labels and the narrow bar; the failed image; dragging pans and a click zooms)",
+      "gallery/tests/image-shown.test.tsx",
+      "crates/agentui/src/viewers/raster.rs (unit tests: the mask black with the marks cut out and as large as the image, the annotated image tinted once and fitted to its edge, a brush's round stroke and dot, pixelated blocks with hard edges within the limits, bytes that are no image)",
+      "gallery/tests/media-images.test.tsx",
+      "gallery/tests/media-stand-in.test.tsx",
+      "gallery/tests/media-touch.test.tsx",
+      "gallery/tests/browser-media.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's image-editor.tsx (pinned to its source hash). The zoomed image scrolls in a vertical scroll holding a horizontal one (nsh's scroll views scroll one way: nsh-core-0.8.1 src/element/host.rs:321-322 `scroll()` vertical, :962-963 `Scroll::horizontal`). The frame is the touch responder (the mouse's too): a finger is placed in it by its page position and the frame's (measured as it lays out and as a press begins), whatever view it landed on; it claims nothing over the marks' buttons. A finger (a touch pointer) is claimed only while marking, as agentui leaves touch scrolling to the page and takes no touch as a click to zoom or a drag (a pinch's fingers lifted no longer zoom in a step; on a touch screen a finger's tap is no click). The headless runner reports app.press as a touch on a desktop too, so on a desktop a press still clicks. Its size: an inline SVG's from its markup, a data: address's from its bytes (undecodable ones fail, as <img>); others as the image loads.",
+      "The marks are an SVG of agentui's Sketch markup in the image's pixels; strokes meant to be as thin at any zoom are their widths divided by the scale. Ink is agentui's text-neutral-900.",
+      "onMark is the Mark event with a reply (crate::answer): the button waits; a failure's message shows (empty: sendFailed). A TSX handler cannot answer: its face awaits the promise and calls markDone or markFailed (port-only answersByMethods).",
+      "zoom ('fit' or a scale) is zoomControlled and zoom (None fits); labels.zoom from TSX is two templates (zoomTemplate, zoomFitTemplate). In a viewer the tools fill the viewer's bar of edits (ViewerEditSlot's Target) or float under the image; docked (ViewerEditDocked) Mark comes first and the actions sit in the bar.",
+      "The highlight is the mask drawn in the page's colour at 70% over the changed image (a template image's tint: its opaque pixels), held 0.8 s then faded over 1.2 s (reduced motion: held, then gone); agentui masks a dimming layer with CSS mask-image.",
+      "Not taken: toolsContainer (a DOM element to portal into: a viewer's tools go to its bar of edits instead), crossOrigin (an image source is a URI, its size and bytes, with no request headers or credentials policy: nsh-core-0.8.1 src/element/asset.rs:116-125, src/image/cache.rs:42). Outside a viewer the image is drawn on agentui's checkerboard (`checkered`).",
+      "markImages and paintMarks are crate::viewers::raster::{mark_images, paint_marks}, Rust functions; the TSX face's markImages (gallery/ui-faces.tsx:3208-3236) is agentui's, Blob in and Blobs out, through the ImageEditor's markImages method (a data: URI each way): the image's bytes in, PNG bytes out, the mask as large as the image, the annotated image at most edge long with the marks painted solid and laid over at the tint at once. They draw with nsh's own rasterizer (resvg: an SVG of the marks over the image as a data: <image>, PNG, JPEG, GIF or WebP; an SVG image drawn to a PNG first) and encode with png, both in nsh's tree; memory is bounded by nsh's raster limits (8192 a side, 2^24 pixels), a larger image drawn smaller. Synchronous (agentui's is async for createImageBitmap): an app may run it off the UI thread. imageRendering pixelated from 300%: a raster image enlarged without smoothing, made once per source, whether a data: URI, a local file (a path or file://) or a remote http(s):// or asset:/ address fetched (crates/agentui/src/components/image_editor.rs:1386-1435)."
+    ]
+  }
+}

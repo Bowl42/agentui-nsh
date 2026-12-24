@@ -1,0 +1,39 @@
+{
+  "source": "src/components/ui/navigation-menu.tsx",
+  "status": "partial",
+  "differences": [
+    "A named navigation landmark and toolbar share a popup. Hover switches panels and link activation dismisses the popup."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/navigation-menus.test.tsx covers Escape, arrow traversal and link selection. crates/agentui/tests/shell.rs checks shared popup switching."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/navigation_menu.rs",
+    "exports": [
+      "NavigationMenu",
+      "NavigationMenuContent",
+      "NavigationMenuIndicator",
+      "NavigationMenuItem",
+      "NavigationMenuLink",
+      "NavigationMenuList",
+      "NavigationMenuTrigger"
+    ],
+    "face": [
+      "NavigationMenu"
+    ],
+    "evidence": [
+      "gallery/tests/navigation-menus.test.tsx",
+      "crates/agentui/tests/shell.rs"
+    ],
+    "differences": [
+      "agentui's parts, generated: a named navigation landmark, NavigationMenuList on nsh-base's Toolbar, and each NavigationMenuContent a held popup holding its `trigger` (crate::shell::navigation_menu). One panel is open at a time. A 50 ms pointer rest opens or closes one, and switching between triggers while one is open is instant. Escape returns to the trigger, and a link's press closes the panel.",
+      "The TSX library's data API (`label`, `items`, `onNavigate`) is the face's. It builds the bar from nsh/base Toolbar and Popover around NavigationMenuTrigger and NavigationMenuLink (`openWith=\"app\"`), and opens a panel on a 50 ms pointer rest or a press (the TSX library opened on a press only). It focuses the first enabled link on open and gives the focus back to the trigger after Escape. Links are one column.",
+      "Panels share a popup and switch on pointer movement. The indicator tracks the open trigger and clears on close or removal. Link activation closes the panel."
+    ]
+  }
+}

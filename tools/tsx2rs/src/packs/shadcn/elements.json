@@ -1,0 +1,1672 @@
+{
+  "$comment": "The back end's lowering of DOM tags and base-ui/Radix parts to nsh elements (core/rust/emit.ts ElementRule). rust: the constructor; calls: what it always gets; data: its data attributes as conditions on the component's props; props: attributes it takes as an nsh prop (TS name -> Rust method); consumes: attributes that only drive `data`; children: false when it takes none. stateVariants: data/aria attribute variants the nsh element keeps as its own state. classes: class tokens the element reads otherwise (a table cell's `align-middle` is its column's `justify-center`). The base layer of shadcn/ui gives every border the `border` color (`* { border-color: var(--border) }`): a border width without a color takes it. roles: ARIA roles → nsh's AccessibilityRole (nsh has no live `status` role: a busy indicator, agentui's role=\"status\" spinner, is a progress bar to screen readers). forward: the props a {...props} spread passes to the element, declared on the component under their nsh names. baseTextColor: the color the base layer gives the body's text (`@apply text-foreground`). A forward with an event is a callback: the component's Event enum gets the variant and the element's handler emits it. textRuns: the element places text runs of its children in text nodes, as a view does. A forward with an empty method declares the prop for the classes that read it (aria-invalid: → the invalid prop). showWhen: a part base-ui renders only while the component's controlled value holds (an Indicator). anchor: base-ui's multi-part model on nsh's overlay (rules.md, section 10); transparent: no element of its own; maps: attribute values through a table. label: HTML's label (crate::label: htmlFor names and activates the control with that id; peer-disabled: is that control's disabled state). labelled: a control a Label names by its id; next: the value a label press asks for ($ is the value), select: a group member asks to be checked, focus: an input takes the focus. group: a value a group keeps and provides its members (base-ui's RadioGroup); member: a part checked while its group's value is its own. methods: React's ref forwarded to it is the component's methods (this crate type's). A forward's `also` sets more methods from the same prop (`@name` reads another forwarded prop); an event forward's `arg` passes the handler's value. popup: base-ui's popups on crate::popup (rules.md, section 10): root owns the open state, trigger/hover-trigger is the press (hover) target carrying the anchor, positioner an overlay shown while open (nsh-base's Sheet on a phone with agentui's `sheet`), hint a hover-opened overlay. naming: a popup's Title (Description), whose text names (describes) its dialog. parts: an nsh-base element whose parts take class strings (a switch's track and thumb): the element's own classes and its children parts' go there as classes nsh's parser applies with the element's states (data-checked: is checked:), data and group-data conditions resolved against the props, calc() evaluated. menu-trigger/menu/sub-trigger: base-ui's Menu on nsh-base's menu (rules.md, section 10): the Trigger is nsh-base's menu, the Positioner's placement and the Popup's classes (menuPopup: as that menu's class string) and children registered for it; sub-trigger is nsh-base's submenu with the item as its trigger. indicatorHost: an item whose indicator part (indicator) is its nsh-base item's indicator slot, the element around it its indicator classes. rootKind: a popup root's extra parts (hover: a hover card's delays and pointer; sub: a submenu's row). legend: HTML's fieldset named by its legend (crate::label::legend): the legend's text (a `text` prop, string children through the TSX face) names the fieldset around it.",
+  "elements": {
+    "#host#div": {
+      "rust": "view()"
+    },
+    "#host#span": {
+      "rust": "view()"
+    },
+    "#host#nsh-text": {
+      "$comment": "A line of inline runs (a span of spans, emit.ts inlineRun): one text, each run a span of it.",
+      "rust": "text(\"\")",
+      "calls": [
+        ".flex_shrink(1.0)"
+      ]
+    },
+    "#host#nsh-span": {
+      "$comment": "A run of a line of inline runs (emit.ts inlineRun): a span of its text.",
+      "rust": "text(\"\")"
+    },
+    "#host#section": {
+      "rust": "view()"
+    },
+    "#host#nav": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Navigation)"
+      ],
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "optional_label",
+          "show": "$",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      }
+    },
+    "#host#header": {
+      "rust": "view()"
+    },
+    "#host#main": {
+      "rust": "view()"
+    },
+    "#host#footer": {
+      "rust": "view()"
+    },
+    "#host#ul": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::List)"
+      ]
+    },
+    "#host#ol": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::List)"
+      ]
+    },
+    "#host#li": {
+      "rust": "view()"
+    },
+    "#host#kbd": {
+      "rust": "view()"
+    },
+    "#host#pre": {
+      "$comment": "HTML's preformatted text: its lines as written, unwrapped (white-space: pre; nsh's text keeps its spaces).",
+      "rust": "view()",
+      "calls": [
+        ".whitespace_nowrap()"
+      ]
+    },
+    "#host#img": {
+      "$comment": "HTML's image: nsh's image of its `src` (a URL); `alt` its name, an empty one decorative. Laid out by its classes, as a replaced element.",
+      "rust": "image($src)",
+      "consumes": [
+        "src",
+        "alt",
+        "draggable",
+        "decoding",
+        "loading"
+      ],
+      "children": false
+    },
+    "@base-ui/react/separator#Separator": {
+      "rust": "view()",
+      "calls": [
+        ".accessible(false)"
+      ],
+      "data": {
+        "data-horizontal": {
+          "prop": "orientation",
+          "is": "horizontal"
+        },
+        "data-vertical": {
+          "prop": "orientation",
+          "is": "vertical"
+        },
+        "data-[orientation=horizontal]": {
+          "prop": "orientation",
+          "is": "horizontal"
+        },
+        "data-[orientation=vertical]": {
+          "prop": "orientation",
+          "is": "vertical"
+        }
+      },
+      "consumes": [
+        "orientation"
+      ],
+      "children": false
+    },
+    "#host#table": {
+      "rust": "nsh_base::table()",
+      "props": {
+        "aria-label": "accessibility_label"
+      },
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      }
+    },
+    "#host#thead": {
+      "rust": "nsh_base::table_header()"
+    },
+    "#host#tbody": {
+      "rust": "nsh_base::table_body()"
+    },
+    "#host#tfoot": {
+      "rust": "nsh_base::table_footer()"
+    },
+    "#host#tr": {
+      "rust": "nsh_base::table_row()"
+    },
+    "#host#th": {
+      "rust": "nsh_base::table_head()",
+      "classes": {
+        "align-middle": "justify-center"
+      }
+    },
+    "#host#td": {
+      "rust": "nsh_base::table_cell()",
+      "classes": {
+        "align-middle": "justify-center"
+      }
+    },
+    "#host#caption": {
+      "rust": "nsh_base::table_caption()"
+    },
+    "@base-ui/react/button#Button": {
+      "rust": "crate::press::press_button()",
+      "textRuns": true,
+      "forward": {
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Show the destructive border and ring (`aria-invalid`)."
+        },
+        "aria-haspopup": {
+          "name": "hasPopup",
+          "rust": "bool",
+          "method": "has_popup",
+          "doc": "Announce a popup on a plain button and keep the trigger fixed while pressed (`aria-haspopup`)."
+        },
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No presses, shown disabled."
+        },
+        "onClick": {
+          "name": "onPress",
+          "event": "Press",
+          "method": "on_press",
+          "doc": "It was pressed (`onClick`)."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "aria-pressed": {
+          "name": "pressed",
+          "rust": "Option<bool>",
+          "method": "pressed",
+          "doc": "On or off (`aria-pressed`): a toggle button, which screen readers say is pressed or not, and `aria-pressed:` styles follow; `None`, a plain button (crate::press)."
+        },
+        "aria-current": {
+          "name": "current",
+          "rust": "bool",
+          "method": "selected",
+          "doc": "The current one of a set (`aria-current`, a page's row): screen readers say it is selected, as React Native's `accessibilityState.selected` (nsh-base's button has no current state)."
+        },
+        "aria-expanded": {
+          "name": "expanded",
+          "rust": "Option<bool>",
+          "method": "expanded",
+          "doc": "Expanded or collapsed (`aria-expanded`), for a button that shows something: `None` says neither. The element it shows is the host prop `accessibilityControls` (`aria-controls`)."
+        },
+        "aria-busy": {
+          "name": "busy",
+          "rust": "bool",
+          "method": "busy",
+          "doc": "Busy (`aria-busy`): what it starts is under way (a list's next rows loading)."
+        },
+        "hitSlop": {
+          "name": "hitSlop",
+          "rust": "f32",
+          "method": "hit_slop",
+          "doc": "Extra press area on each side, in points (agentui's touch hit areas: `pointer-coarse:after:-inset-N`, `touch-target`)."
+        }
+      }
+    },
+    "#host#button": {
+      "rust": "nsh_base::button()",
+      "textRuns": true,
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No presses, shown disabled."
+        },
+        "onClick": {
+          "name": "onPress",
+          "event": "Press",
+          "method": "on_press",
+          "doc": "It was pressed (`onClick`)."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      }
+    },
+    "#host#a": {
+      "rust": "nsh_base::link()",
+      "textRuns": true,
+      "forward": {
+        "onClick": {
+          "name": "onPress",
+          "event": "Press",
+          "method": "on_press",
+          "doc": "It was pressed (`onClick`)."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No presses, shown disabled."
+        }
+      }
+    },
+    "@base-ui/react/toggle#Toggle": {
+      "rust": "nsh_base::toggle()",
+      "textRuns": true,
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        }
+      },
+      "controlled": [
+        {
+          "value": "pressed",
+          "default": "defaultPressed",
+          "event": "onPressedChange",
+          "variant": "PressedChange",
+          "arg": "pressed",
+          "rust": "bool",
+          "doc": "Pressed",
+          "method": "pressed",
+          "handler": "on_change",
+          "argType": "bool",
+          "from": "*$"
+        }
+      ]
+    },
+    "@base-ui/react/switch#Switch.Root": {
+      "rust": "nsh_base::switch()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        }
+      },
+      "controlled": [
+        {
+          "value": "checked",
+          "default": "defaultChecked",
+          "event": "onCheckedChange",
+          "variant": "CheckedChange",
+          "arg": "checked",
+          "rust": "bool",
+          "doc": "Checked",
+          "method": "checked",
+          "handler": "on_change",
+          "argType": "bool",
+          "from": "*$"
+        }
+      ],
+      "parts": {
+        "self": "track_class",
+        "@base-ui/react/switch#Switch.Thumb": "thumb_class"
+      },
+      "labelled": {
+        "next": "!$"
+      }
+    },
+    "@base-ui/react/switch#Switch.Thumb": {
+      "rust": "view()",
+      "omit": true
+    },
+    "@base-ui/react/checkbox#Checkbox.Root": {
+      "rust": "nsh_base::checkbox()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "rust": "bool",
+          "method": "indeterminate",
+          "doc": "Neither checked nor unchecked."
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "invalid",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        }
+      },
+      "controlled": [
+        {
+          "value": "checked",
+          "default": "defaultChecked",
+          "event": "onCheckedChange",
+          "variant": "CheckedChange",
+          "arg": "checked",
+          "rust": "bool",
+          "doc": "Checked",
+          "method": "checked",
+          "handler": "on_change",
+          "argType": "bool",
+          "from": "*$"
+        }
+      ],
+      "labelled": {
+        "next": "props.indeterminate.get_untracked() || !$"
+      }
+    },
+    "@base-ui/react/checkbox#Checkbox.Indicator": {
+      "rust": "view()",
+      "showWhen": "checked"
+    },
+    "@base-ui/react/radio#Radio.Root": {
+      "rust": "nsh_base::radio()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        }
+      },
+      "member": {
+        "value": "value",
+        "doc": "The value it stands for in its RadioGroup (checked while the group's value is it)."
+      },
+      "labelled": {
+        "select": true
+      }
+    },
+    "@base-ui/react/radio#Radio.Indicator": {
+      "rust": "view()",
+      "showWhen": "checked"
+    },
+    "@base-ui/react/radio-group#RadioGroup": {
+      "rust": "nsh_base::radio_group()",
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "",
+          "doc": "No changes to any of its items, shown disabled."
+        }
+      },
+      "group": {
+        "value": "value",
+        "default": "defaultValue",
+        "event": "onValueChange",
+        "variant": "ValueChange",
+        "arg": "value",
+        "rust": "SharedString",
+        "doc": "The value of the checked item"
+      }
+    },
+    "@base-ui/react/input#Input": {
+      "rust": "nsh_core::element::input()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "optional_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "rust": "Option<SharedString>",
+          "method": "placeholder",
+          "doc": "What it shows while empty.",
+          "show": "$.unwrap_or_default().to_string()"
+        },
+        "type": {
+          "name": "type",
+          "rust": "Option<SharedString>",
+          "method": "masked",
+          "doc": "Its kind (`type`): `password` masks the text; `email`, `tel`, `url` and `number` pick the keyboard.",
+          "show": "$.as_deref() == Some(\"password\")",
+          "also": [
+            {
+              "method": "keyboard_type",
+              "show": "crate::text_input::keyboard($.as_deref(), @inputMode.as_deref())"
+            }
+          ]
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "rust": "bool",
+          "method": "readonly",
+          "doc": "Shown, not editable (`readOnly`)."
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "rust": "Option<SharedString>",
+          "method": "keyboard_type",
+          "doc": "The keyboard it asks for (HTML's `inputMode`: `numeric`, `decimal`, `email`, `tel`, `url`).",
+          "show": "crate::text_input::keyboard(None, $.as_deref())"
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "rust": "Option<SharedString>",
+          "method": "return_key_type",
+          "doc": "What the Return key says (HTML's `enterKeyHint`: `done`, `go`, `next`, `search`, `send`).",
+          "show": "crate::text_input::return_key($.as_deref())"
+        },
+        "autoCapitalize": {
+          "name": "autoCapitalize",
+          "rust": "Option<SharedString>",
+          "method": "auto_capitalize",
+          "doc": "What it capitalizes (HTML's `autoCapitalize`: `none`/`off`, `sentences`, `words`, `characters`).",
+          "show": "crate::text_input::capitalize($.as_deref())"
+        },
+        "autoCorrect": {
+          "name": "autoCorrect",
+          "rust": "Option<SharedString>",
+          "method": "auto_correct",
+          "doc": "Whether it corrects spelling (`autoCorrect`: `off` turns it off).",
+          "show": "$.as_deref() != Some(\"off\")"
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "event": "Submit",
+          "method": "on_submit",
+          "doc": "Return in the field: its text (HTML's implicit submission of its form; nsh's `onSubmit`).",
+          "arg": {
+            "name": "value",
+            "rust": "SharedString",
+            "argType": "str",
+            "from": "SharedString::from($.to_owned())"
+          },
+          "form": true
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "event": "Focus",
+          "method": "on_focus",
+          "doc": "It took the keyboard focus (`onFocus`)."
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "event": "Blur",
+          "method": "on_blur",
+          "doc": "It lost the keyboard focus (`onBlur`)."
+        }
+      },
+      "controlled": [
+        {
+          "value": "value",
+          "default": "defaultValue",
+          "event": "onValueChange",
+          "variant": "ValueChange",
+          "arg": "value",
+          "rust": "SharedString",
+          "doc": "The text",
+          "method": "value",
+          "handler": "on_change",
+          "argType": "str",
+          "from": "SharedString::from($.to_owned())",
+          "show": "$.to_string()"
+        }
+      ],
+      "consumes": [
+        "type",
+        "size"
+      ],
+      "children": false,
+      "labelled": {
+        "focus": true
+      },
+      "methods": "crate::text_input::TextInputMethods"
+    },
+    "#host#input": {
+      "rust": "nsh_core::element::input()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "optional_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "rust": "Option<SharedString>",
+          "method": "placeholder",
+          "doc": "What it shows while empty.",
+          "show": "$.unwrap_or_default().to_string()"
+        },
+        "type": {
+          "name": "type",
+          "rust": "Option<SharedString>",
+          "method": "masked",
+          "doc": "Its kind (`type`): `password` masks the text; `email`, `tel`, `url` and `number` pick the keyboard.",
+          "show": "$.as_deref() == Some(\"password\")",
+          "also": [
+            {
+              "method": "keyboard_type",
+              "show": "crate::text_input::keyboard($.as_deref(), @inputMode.as_deref())"
+            }
+          ]
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "rust": "bool",
+          "method": "readonly",
+          "doc": "Shown, not editable (`readOnly`)."
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "rust": "Option<SharedString>",
+          "method": "keyboard_type",
+          "doc": "The keyboard it asks for (HTML's `inputMode`: `numeric`, `decimal`, `email`, `tel`, `url`).",
+          "show": "crate::text_input::keyboard(None, $.as_deref())"
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "rust": "Option<SharedString>",
+          "method": "return_key_type",
+          "doc": "What the Return key says (HTML's `enterKeyHint`: `done`, `go`, `next`, `search`, `send`).",
+          "show": "crate::text_input::return_key($.as_deref())"
+        },
+        "autoCapitalize": {
+          "name": "autoCapitalize",
+          "rust": "Option<SharedString>",
+          "method": "auto_capitalize",
+          "doc": "What it capitalizes (HTML's `autoCapitalize`: `none`/`off`, `sentences`, `words`, `characters`).",
+          "show": "crate::text_input::capitalize($.as_deref())"
+        },
+        "autoCorrect": {
+          "name": "autoCorrect",
+          "rust": "Option<SharedString>",
+          "method": "auto_correct",
+          "doc": "Whether it corrects spelling (`autoCorrect`: `off` turns it off).",
+          "show": "$.as_deref() != Some(\"off\")"
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "event": "Submit",
+          "method": "on_submit",
+          "doc": "Return in the field: its text (HTML's implicit submission of its form; nsh's `onSubmit`).",
+          "arg": {
+            "name": "value",
+            "rust": "SharedString",
+            "argType": "str",
+            "from": "SharedString::from($.to_owned())"
+          },
+          "form": true
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "event": "Focus",
+          "method": "on_focus",
+          "doc": "It took the keyboard focus (`onFocus`)."
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "event": "Blur",
+          "method": "on_blur",
+          "doc": "It lost the keyboard focus (`onBlur`)."
+        }
+      },
+      "controlled": [
+        {
+          "value": "value",
+          "default": "defaultValue",
+          "event": "onChange",
+          "variant": "Change",
+          "arg": "value",
+          "rust": "SharedString",
+          "doc": "The text",
+          "method": "value",
+          "handler": "on_change",
+          "argType": "str",
+          "from": "SharedString::from($.to_owned())",
+          "show": "$.to_string()"
+        }
+      ],
+      "consumes": [
+        "type",
+        "size"
+      ],
+      "children": false,
+      "labelled": {
+        "focus": true
+      },
+      "methods": "crate::text_input::TextInputMethods"
+    },
+    "#host#textarea": {
+      "rust": "nsh_core::element::input().multiline(true)",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No changes, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "optional_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "rust": "Option<SharedString>",
+          "method": "placeholder",
+          "doc": "What it shows while empty.",
+          "show": "$.unwrap_or_default().to_string()"
+        },
+        "aria-invalid": {
+          "name": "invalid",
+          "rust": "bool",
+          "method": "",
+          "doc": "Its value is invalid (`aria-invalid`): shown and told to screen readers."
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "rust": "bool",
+          "method": "readonly",
+          "doc": "Shown, not editable (`readOnly`)."
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "rust": "Option<SharedString>",
+          "method": "keyboard_type",
+          "doc": "The keyboard it asks for (HTML's `inputMode`: `numeric`, `decimal`, `email`, `tel`, `url`).",
+          "show": "crate::text_input::keyboard(None, $.as_deref())"
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "rust": "Option<SharedString>",
+          "method": "return_key_type",
+          "doc": "What the Return key says (HTML's `enterKeyHint`: `done`, `go`, `next`, `search`, `send`).",
+          "show": "crate::text_input::return_key($.as_deref())"
+        },
+        "autoCapitalize": {
+          "name": "autoCapitalize",
+          "rust": "Option<SharedString>",
+          "method": "auto_capitalize",
+          "doc": "What it capitalizes (HTML's `autoCapitalize`: `none`/`off`, `sentences`, `words`, `characters`).",
+          "show": "crate::text_input::capitalize($.as_deref())"
+        },
+        "autoCorrect": {
+          "name": "autoCorrect",
+          "rust": "Option<SharedString>",
+          "method": "auto_correct",
+          "doc": "Whether it corrects spelling (`autoCorrect`: `off` turns it off).",
+          "show": "$.as_deref() != Some(\"off\")"
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "event": "Submit",
+          "method": "on_submit",
+          "doc": "Return in the field: its text (HTML's implicit submission of its form; nsh's `onSubmit`).",
+          "arg": {
+            "name": "value",
+            "rust": "SharedString",
+            "argType": "str",
+            "from": "SharedString::from($.to_owned())"
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "event": "Focus",
+          "method": "on_focus",
+          "doc": "It took the keyboard focus (`onFocus`)."
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "event": "Blur",
+          "method": "on_blur",
+          "doc": "It lost the keyboard focus (`onBlur`)."
+        }
+      },
+      "controlled": [
+        {
+          "value": "value",
+          "default": "defaultValue",
+          "event": "onChange",
+          "variant": "Change",
+          "arg": "value",
+          "rust": "SharedString",
+          "doc": "The text",
+          "method": "value",
+          "handler": "on_change",
+          "argType": "str",
+          "from": "SharedString::from($.to_owned())",
+          "show": "$.to_string()"
+        }
+      ],
+      "children": false,
+      "labelled": {
+        "focus": true
+      },
+      "methods": "crate::text_input::TextInputMethods"
+    },
+    "#host#label": {
+      "rust": "view()",
+      "label": true
+    },
+    "@base-ui/react/tooltip#Tooltip.Provider": {
+      "rust": "",
+      "transparent": true
+    },
+    "@base-ui/react/tooltip#Tooltip.Root": {
+      "rust": "view()",
+      "anchor": "provide"
+    },
+    "@base-ui/react/tooltip#Tooltip.Trigger": {
+      "rust": "view()",
+      "anchor": "host",
+      "textRuns": true
+    },
+    "@base-ui/react/tooltip#Tooltip.Portal": {
+      "rust": "",
+      "transparent": true
+    },
+    "@base-ui/react/tooltip#Tooltip.Positioner": {
+      "rust": "overlay()",
+      "anchor": "overlay",
+      "calls": [
+        ".hint(std::time::Duration::ZERO)",
+        ".pointer_events(PointerEvents::None)"
+      ],
+      "props": {
+        "side": "placement",
+        "align": "align",
+        "sideOffset": "offset"
+      },
+      "maps": {
+        "side": {
+          "top": "Placement::Top",
+          "bottom": "Placement::Bottom",
+          "left": "Placement::Left",
+          "right": "Placement::Right",
+          "inline-start": "Placement::Left",
+          "inline-end": "Placement::Right"
+        },
+        "align": {
+          "start": "Align::Start",
+          "center": "Align::Center",
+          "end": "Align::End"
+        }
+      },
+      "consumes": [
+        "alignOffset"
+      ],
+      "convert": {
+        "sideOffset": "px($)"
+      }
+    },
+    "@base-ui/react/tooltip#Tooltip.Popup": {
+      "rust": "view()"
+    },
+    "@base-ui/react/tooltip#Tooltip.Arrow": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/preview-card#PreviewCard.Root": {
+      "rust": "",
+      "popup": "root",
+      "rootKind": "hover"
+    },
+    "@base-ui/react/preview-card#PreviewCard.Trigger": {
+      "rust": "",
+      "popup": "hover-trigger"
+    },
+    "@base-ui/react/preview-card#PreviewCard.Portal": {
+      "rust": "",
+      "transparent": true
+    },
+    "@base-ui/react/preview-card#PreviewCard.Backdrop": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/preview-card#PreviewCard.Arrow": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/preview-card#PreviewCard.Positioner": {
+      "rust": "overlay()",
+      "popup": "hint",
+      "props": {
+        "side": "placement",
+        "align": "align",
+        "sideOffset": "offset"
+      },
+      "maps": {
+        "side": {
+          "top": "Placement::Top",
+          "bottom": "Placement::Bottom",
+          "left": "Placement::Left",
+          "right": "Placement::Right",
+          "inline-start": "Placement::Left",
+          "inline-end": "Placement::Right"
+        },
+        "align": {
+          "start": "Align::Start",
+          "center": "Align::Center",
+          "end": "Align::End"
+        }
+      },
+      "convert": {
+        "sideOffset": "px($)"
+      },
+      "consumes": [
+        "alignOffset",
+        "anchor"
+      ]
+    },
+    "@base-ui/react/preview-card#PreviewCard.Popup": {
+      "rust": "view()",
+      "consumes": [
+        "tabIndex"
+      ]
+    },
+    "@base-ui/react/popover#Popover.Root": {
+      "rust": "",
+      "popup": "root"
+    },
+    "@base-ui/react/popover#Popover.Trigger": {
+      "rust": "",
+      "popup": "trigger"
+    },
+    "@base-ui/react/popover#Popover.Portal": {
+      "rust": "",
+      "transparent": true
+    },
+    "@base-ui/react/popover#Popover.Backdrop": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/popover#Popover.Arrow": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/popover#Popover.Positioner": {
+      "rust": "overlay()",
+      "popup": "positioner",
+      "props": {
+        "side": "placement",
+        "align": "align",
+        "sideOffset": "offset"
+      },
+      "maps": {
+        "side": {
+          "top": "Placement::Top",
+          "bottom": "Placement::Bottom",
+          "left": "Placement::Left",
+          "right": "Placement::Right",
+          "inline-start": "Placement::Left",
+          "inline-end": "Placement::Right"
+        },
+        "align": {
+          "start": "Align::Start",
+          "center": "Align::Center",
+          "end": "Align::End"
+        }
+      },
+      "convert": {
+        "sideOffset": "px($)"
+      },
+      "consumes": [
+        "alignOffset",
+        "anchor"
+      ]
+    },
+    "@base-ui/react/popover#Popover.Popup": {
+      "rust": "view()",
+      "calls": [
+        ".popup_dialog()"
+      ],
+      "uses": [
+        "crate::popup::PopupParts"
+      ],
+      "consumes": [
+        "tabIndex"
+      ]
+    },
+    "@base-ui/react/popover#Popover.Title": {
+      "rust": "view()",
+      "naming": "title",
+      "calls": [
+        ".role(AccessibilityRole::Header)"
+      ]
+    },
+    "@base-ui/react/popover#Popover.Description": {
+      "rust": "view()",
+      "naming": "description"
+    },
+    "@base-ui/react/dialog#Dialog.Root": {
+      "rust": "",
+      "popup": "root"
+    },
+    "@base-ui/react/dialog#Dialog.Trigger": {
+      "rust": "",
+      "popup": "trigger"
+    },
+    "@base-ui/react/dialog#Dialog.Portal": {
+      "rust": "",
+      "popup": "modal"
+    },
+    "@base-ui/react/dialog#Dialog.Backdrop": {
+      "rust": "view()",
+      "popup": "backdrop"
+    },
+    "@base-ui/react/dialog#Dialog.Popup": {
+      "rust": "scroll()",
+      "popup": "modal-popup",
+      "consumes": [
+        "tabIndex"
+      ],
+      "calls": [
+        ".popup_modal()"
+      ],
+      "uses": [
+        "crate::popup::PopupParts"
+      ]
+    },
+    "@base-ui/react/dialog#Dialog.Close": {
+      "rust": "",
+      "popup": "close"
+    },
+    "@base-ui/react/dialog#Dialog.Title": {
+      "rust": "view()",
+      "naming": "title",
+      "calls": [
+        ".role(AccessibilityRole::Header)"
+      ]
+    },
+    "@base-ui/react/dialog#Dialog.Description": {
+      "rust": "view()",
+      "naming": "description"
+    },
+    "@base-ui/react/drawer#Drawer.Close": {
+      "rust": "",
+      "popup": "close"
+    },
+    "@base-ui/react/drawer#Drawer.Title": {
+      "rust": "view()",
+      "naming": "title",
+      "calls": [
+        ".role(AccessibilityRole::Header)"
+      ]
+    },
+    "@base-ui/react/drawer#Drawer.Description": {
+      "rust": "view()",
+      "naming": "description"
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Root": {
+      "rust": "",
+      "popup": "root"
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Trigger": {
+      "rust": "",
+      "popup": "trigger"
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Portal": {
+      "rust": "",
+      "popup": "modal",
+      "alert": true
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Backdrop": {
+      "rust": "view()",
+      "popup": "backdrop"
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Popup": {
+      "rust": "scroll()",
+      "popup": "modal-popup",
+      "consumes": [
+        "tabIndex"
+      ],
+      "calls": [
+        ".popup_modal()"
+      ],
+      "uses": [
+        "crate::popup::PopupParts"
+      ]
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Close": {
+      "rust": "",
+      "popup": "close"
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Title": {
+      "rust": "view()",
+      "naming": "title",
+      "calls": [
+        ".role(AccessibilityRole::Header)"
+      ]
+    },
+    "@base-ui/react/alert-dialog#AlertDialog.Description": {
+      "rust": "view()",
+      "naming": "description"
+    },
+    "@base-ui/react/menu#Menu.Root": {
+      "rust": "",
+      "popup": "root",
+      "rootKind": "sub"
+    },
+    "@base-ui/react/menu#Menu.Portal": {
+      "rust": "",
+      "transparent": true
+    },
+    "@base-ui/react/menu#Menu.Backdrop": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/menu#Menu.Arrow": {
+      "rust": "",
+      "omit": true
+    },
+    "@base-ui/react/menu#Menu.Trigger": {
+      "rust": "",
+      "popup": "menu-trigger"
+    },
+    "@base-ui/react/menu#Menu.Positioner": {
+      "rust": "nsh_base::menu()",
+      "popup": "menu",
+      "props": {
+        "side": "placement",
+        "align": "align",
+        "sideOffset": "offset"
+      },
+      "maps": {
+        "side": {
+          "top": "Placement::Top",
+          "bottom": "Placement::Bottom",
+          "left": "Placement::Left",
+          "right": "Placement::Right",
+          "inline-start": "Placement::Left",
+          "inline-end": "Placement::Right"
+        },
+        "align": {
+          "start": "Align::Start",
+          "center": "Align::Center",
+          "end": "Align::End"
+        }
+      },
+      "convert": {
+        "sideOffset": "px($)"
+      },
+      "consumes": [
+        "alignOffset",
+        "anchor"
+      ]
+    },
+    "@base-ui/react/menu#Menu.Popup": {
+      "rust": "",
+      "menuPopup": "popup_class"
+    },
+    "@base-ui/react/menu#Menu.Group": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Group)"
+      ]
+    },
+    "@base-ui/react/menu#Menu.GroupLabel": {
+      "rust": "view()",
+      "textRuns": true
+    },
+    "@base-ui/react/menu#Menu.Item": {
+      "rust": "nsh_base::menu_item()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "Not chosen: no presses, shown disabled."
+        },
+        "onClick": {
+          "name": "onPress",
+          "event": "Press",
+          "method": "on_select",
+          "doc": "It was chosen (`onClick`)."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "closeOnClick": {
+          "name": "closeOnClick",
+          "rust": "bool",
+          "default": "true",
+          "method": "close_on_select",
+          "doc": "Choosing it closes the menu (base-ui's `closeOnClick`; default true)."
+        },
+        "aria-description": {
+          "name": "accessibilityDescription",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_description",
+          "doc": "What screen readers read after its name (agentui's `aria-describedby` to its description; TSX: a string `description`, through the face)."
+        }
+      },
+      "textRuns": true
+    },
+    "@base-ui/react/menu#Menu.CheckboxItem": {
+      "rust": "nsh_base::menu_item()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "Not chosen: no presses, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "closeOnClick": {
+          "name": "closeOnClick",
+          "rust": "bool",
+          "default": "true",
+          "method": "close_on_select",
+          "doc": "Choosing it closes the menu (base-ui's `closeOnClick`; default true)."
+        },
+        "aria-description": {
+          "name": "accessibilityDescription",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_description",
+          "doc": "What screen readers read after its name (agentui's `aria-describedby` to its description; TSX: a string `description`, through the face)."
+        }
+      },
+      "controlled": [
+        {
+          "value": "checked",
+          "default": "defaultChecked",
+          "event": "onCheckedChange",
+          "variant": "CheckedChange",
+          "arg": "checked",
+          "rust": "bool",
+          "doc": "Checked",
+          "method": "checked",
+          "show": "Some($)",
+          "handler": "on_select",
+          "argType": "",
+          "from": "!$"
+        }
+      ],
+      "indicatorHost": true,
+      "textRuns": true
+    },
+    "@base-ui/react/menu#Menu.CheckboxItemIndicator": {
+      "rust": "",
+      "indicator": true
+    },
+    "@base-ui/react/menu#Menu.RadioGroup": {
+      "groupContext": "crate::popup::MenuRadioValue",
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Group)"
+      ],
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "",
+          "doc": "None of its items can be chosen."
+        }
+      },
+      "group": {
+        "value": "value",
+        "default": "defaultValue",
+        "event": "onValueChange",
+        "variant": "ValueChange",
+        "arg": "value",
+        "rust": "SharedString",
+        "doc": "The value of the checked item"
+      }
+    },
+    "@base-ui/react/menu#Menu.RadioItem": {
+      "groupContext": "crate::popup::MenuRadioValue",
+      "rust": "nsh_base::menu_item()",
+      "calls": [
+        ".role(Some(AccessibilityRole::MenuItemRadio))"
+      ],
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "Not chosen: no presses, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        },
+        "closeOnClick": {
+          "name": "closeOnClick",
+          "rust": "bool",
+          "default": "true",
+          "method": "close_on_select",
+          "doc": "Choosing it closes the menu (base-ui's `closeOnClick`; default true)."
+        },
+        "aria-description": {
+          "name": "accessibilityDescription",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_description",
+          "doc": "What screen readers read after its name (agentui's `aria-describedby` to its description; TSX: a string `description`, through the face)."
+        }
+      },
+      "member": {
+        "value": "value",
+        "doc": "The value it stands for in its RadioGroup (checked while the group's value is it).",
+        "show": "Some($)",
+        "handler": "on_select"
+      },
+      "indicatorHost": true,
+      "textRuns": true
+    },
+    "@base-ui/react/menu#Menu.RadioItemIndicator": {
+      "rust": "",
+      "indicator": true
+    },
+    "@base-ui/react/menu#Menu.Separator": {
+      "rust": "nsh_base::menu_separator()",
+      "children": false
+    },
+    "@base-ui/react/menu#Menu.SubmenuRoot": {
+      "rust": "",
+      "popup": "root",
+      "rootKind": "sub"
+    },
+    "@base-ui/react/menu#Menu.SubmenuTrigger": {
+      "rust": "nsh_base::menu_item()",
+      "popup": "sub-trigger",
+      "calls": [
+        ".close_on_select(false)"
+      ],
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "Not chosen: no presses, shown disabled."
+        }
+      },
+      "textProp": true
+    },
+    "@base-ui/react/tabs#Tabs.Root": {
+      "rust": "view()",
+      "consumes": [
+        "orientation"
+      ],
+      "group": {
+        "value": "value",
+        "default": "defaultValue",
+        "event": "onValueChange",
+        "variant": "ValueChange",
+        "arg": "value",
+        "rust": "SharedString",
+        "doc": "The value of the current tab"
+      }
+    },
+    "@base-ui/react/tabs#Tabs.List": {
+      "rust": "nsh_base::tabs()",
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call the list (`aria-label`)."
+        }
+      }
+    },
+    "@base-ui/react/tabs#Tabs.Tab": {
+      "rust": "nsh_base::tab()",
+      "forward": {
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No presses, shown disabled."
+        },
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      },
+      "member": {
+        "value": "value",
+        "doc": "The value it stands for in its Tabs (selected while the Tabs' value is it).",
+        "method": "selected",
+        "handler": "on_press"
+      },
+      "textRuns": true
+    },
+    "@base-ui/react/tabs#Tabs.Panel": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::TabPanel)"
+      ],
+      "member": {
+        "value": "value",
+        "doc": "The value of the tab it is the content of (shown while the Tabs' value is it).",
+        "method": ""
+      },
+      "textRuns": true,
+      "hiddenUnless": "checked"
+    },
+    "@base-ui/react/accordion#Accordion.Root": {
+      "rust": "nsh_base::accordion()",
+      "controlled": [
+        {
+          "value": "value",
+          "default": "defaultValue",
+          "event": "onValueChange",
+          "variant": "ValueChange",
+          "arg": "value",
+          "rust": "Vec<SharedString>",
+          "doc": "The open items' values",
+          "method": "value",
+          "handler": "on_change",
+          "argType": "Vec<SharedString>",
+          "from": "$.clone()"
+        }
+      ],
+      "forward": {
+        "multiple": {
+          "name": "multiple",
+          "rust": "bool",
+          "method": "multiple",
+          "doc": "Several items open at once (base-ui's `multiple`)."
+        },
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "Every item is disabled."
+        }
+      },
+      "expanded": "values"
+    },
+    "@base-ui/react/accordion#Accordion.Item": {
+      "rust": "nsh_base::accordion_item()",
+      "forward": {
+        "value": {
+          "name": "value",
+          "rust": "SharedString",
+          "method": "value",
+          "doc": "What identifies the item in its Accordion's value."
+        },
+        "disabled": {
+          "name": "disabled",
+          "rust": "bool",
+          "method": "disabled",
+          "doc": "No presses, shown disabled."
+        }
+      },
+      "expanded": "item"
+    },
+    "@base-ui/react/accordion#Accordion.Header": {
+      "rust": "nsh_base::accordion_header()"
+    },
+    "@base-ui/react/accordion#Accordion.Trigger": {
+      "rust": "nsh_base::accordion_trigger()",
+      "forward": {
+        "aria-label": {
+          "name": "accessibilityLabel",
+          "rust": "Option<SharedString>",
+          "method": "accessibility_label",
+          "doc": "What screen readers call it (`aria-label`)."
+        }
+      },
+      "textRuns": true
+    },
+    "@base-ui/react/accordion#Accordion.Panel": {
+      "rust": "nsh_base::accordion_panel()",
+      "calls": [
+        ".reveal(true)"
+      ],
+      "textRuns": true
+    },
+    "#host#p": {
+      "rust": "view()"
+    },
+    "#host#legend": {
+      "rust": "view()",
+      "legend": "legend"
+    },
+    "#host#fieldset": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Group)"
+      ],
+      "legend": "fieldset"
+    },
+    "#host#dl": {
+      "rust": "view()"
+    },
+    "#host#dt": {
+      "rust": "view()"
+    },
+    "#host#dd": {
+      "rust": "view()"
+    },
+    "#host#mark": {
+      "rust": "text(\"\")"
+    },
+    "#host#output": {
+      "rust": "view()"
+    },
+    "#host#h1": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Header)",
+        ".accessibility_level(1)"
+      ]
+    },
+    "#host#h2": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Header)",
+        ".accessibility_level(2)"
+      ]
+    },
+    "#host#h3": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Header)",
+        ".accessibility_level(3)"
+      ]
+    },
+    "#host#h4": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Header)",
+        ".accessibility_level(4)"
+      ]
+    },
+    "#host#h5": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Header)",
+        ".accessibility_level(5)"
+      ]
+    },
+    "#host#h6": {
+      "rust": "view()",
+      "calls": [
+        ".role(AccessibilityRole::Header)",
+        ".accessibility_level(6)"
+      ]
+    }
+  },
+  "stateVariants": {
+    "data-disabled": {
+      "element": "disabled_style"
+    },
+    "aria-disabled": {
+      "element": "disabled_style"
+    },
+    "data-checked": {
+      "refine": "checked"
+    },
+    "data-indeterminate": {
+      "refine": "indeterminate"
+    },
+    "data-pressed": {
+      "refine": "aria_pressed"
+    },
+    "aria-pressed": {
+      "refine": "aria_pressed"
+    },
+    "data-open": {
+      "refine": "expanded"
+    },
+    "data-popup-open": {
+      "refine": "expanded"
+    },
+    "aria-expanded": {
+      "refine": "expanded"
+    },
+    "data-selected": {
+      "refine": "selected"
+    },
+    "aria-selected": {
+      "refine": "selected"
+    },
+    "data-active": {
+      "refine": "selected"
+    }
+  },
+  "baseBorderColor": "border",
+  "roles": {
+    "button": "Button",
+    "link": "Link",
+    "img": "Image",
+    "heading": "Header",
+    "alert": "Alert",
+    "status": "Progressbar",
+    "progressbar": "Progressbar",
+    "group": "Group",
+    "list": "List",
+    "table": "Table",
+    "row": "Row",
+    "cell": "Cell",
+    "tab": "Tab",
+    "tablist": "Tablist",
+    "switch": "Switch",
+    "checkbox": "Checkbox",
+    "radio": "Radio",
+    "radiogroup": "Radiogroup",
+    "slider": "Adjustable",
+    "toolbar": "Toolbar",
+    "menu": "Menu",
+    "menuitem": "Menuitem",
+    "dialog": "Dialog",
+    "alertdialog": "AlertDialog",
+    "navigation": "Navigation",
+    "region": "Region",
+    "separator": null,
+    "presentation": null,
+    "none": null
+  },
+  "baseTextColor": "foreground",
+  "breakpoints": {
+    "$comment": "Tailwind breakpoints by nsh's platform idiom, not window width: sm (640) and md (768) are a pad or a desktop, lg and up a desktop; max-* the rest. in-data-phone-sheet: inside a popup presented as a sheet (agentui's data-phone-sheet), which nsh-base's menus and agentui's popovers are on a phone: the phone idiom. pointer-coarse: a finger's idiom (a phone or a pad); pointer-fine: the desktop's. short: agentui's `@custom-variant short` (a window at most 30rem tall), the window's height.",
+    "sm": "!matches!(idiom(), Idiom::Phone)",
+    "md": "!matches!(idiom(), Idiom::Phone)",
+    "lg": "matches!(idiom(), Idiom::Desktop)",
+    "xl": "matches!(idiom(), Idiom::Desktop)",
+    "2xl": "matches!(idiom(), Idiom::Desktop)",
+    "max-sm": "matches!(idiom(), Idiom::Phone)",
+    "max-md": "matches!(idiom(), Idiom::Phone)",
+    "max-lg": "!matches!(idiom(), Idiom::Desktop)",
+    "in-data-phone-sheet": "matches!(idiom(), Idiom::Phone)",
+    "pointer-coarse": "!matches!(idiom(), Idiom::Desktop)",
+    "pointer-fine": "matches!(idiom(), Idiom::Desktop)",
+    "short": "window().height.0 <= 480.0"
+  }
+}

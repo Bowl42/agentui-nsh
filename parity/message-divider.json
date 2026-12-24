@@ -1,0 +1,35 @@
+{
+  "source": "src/components/message-divider.tsx",
+  "status": "partial",
+  "differences": [
+    "The divider exposes busy state while running and dispatches its action separately."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Default",
+      "status": "test",
+      "test": "gallery/tests/event-divider.test.tsx: Default divider action invokes its callback and Compaction keeps only the running row busy",
+      "touchTest": "gallery/tests/event-divider-phone.test.tsx: Default divider action accepts taps above and below its text for a 40pt target"
+    },
+    {
+      "story": "Compaction",
+      "status": "test",
+      "test": "gallery/tests/event-divider.test.tsx: Default divider action invokes its callback and Compaction keeps only the running row busy"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/message_divider.rs",
+    "exports": [
+      "MessageDivider",
+      "MessageDividerAction"
+    ],
+    "evidence": [
+      "crates/agentui/tests/leaves.rs"
+    ],
+    "differences": [
+      "Generated from agentui's message-divider: `aria-busy` while running is its accessibility state's busy.",
+      "The gallery exercises the native divider through agentui-nsh. Rust coverage includes crates/agentui/tests/leaves.rs."
+    ]
+  }
+}

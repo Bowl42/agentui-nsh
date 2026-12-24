@@ -1,0 +1,70 @@
+{
+  "source": "src/components/cover-page.tsx",
+  "status": "partial",
+  "differences": [
+    "The cover uses native layout and keyboard insets inside its host."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dialogs.test.tsx covers basic desktop interaction; source geometry assertions and mobile scenarios remain unverified."
+    },
+    {
+      "story": "cover-page.stories.tsx:InASystemRow",
+      "status": "test",
+      "evidence": "gallery/tests/cover-system.test.tsx: InASystemRow clears top and trailing system items without double-insetting a pane"
+    },
+    {
+      "story": "cover-page.stories.tsx:Keyboard",
+      "status": "test",
+      "evidence": "gallery/tests/cover-keyboard.test.tsx: Keyboard keeps header and search fixed and the last row above the keyboard. Headless keyboard-frame simulation; native iOS not verified."
+    },
+    {
+      "story": "cover-page.stories.tsx:InAPane",
+      "status": "test",
+      "evidence": "gallery/tests/cover-pane.test.tsx: InAPane covers only the measured pane and follows resizing (headless and macOS)."
+    },
+    {
+      "story": "cover-page.stories.tsx:InAgentApp",
+      "status": "test",
+      "evidence": "gallery/tests/cover-agent-app.test.tsx: InAgentApp covers the main pane and leaves the sidebar beside it"
+    },
+    {
+      "story": "v0.1.55 shell bottom inset",
+      "status": "test",
+      "evidence": "gallery/tests/cover-bottom-inset.test.tsx: CoverPage inherits shell bottom inset without padding a raised pane twice verifies a 40pt shell inset shared by dock and cover, adjusted for the dock frame margin, then zero extra padding for a pane ending 60pt above the window bottom."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/cover_page.rs",
+    "exports": [
+      "CoverPage",
+      "CoverPageHeader",
+      "CoverPageAction",
+      "CoverPageTitle",
+      "CoverPageBack",
+      "CoverPageClose",
+      "CoverPageBody",
+      "CoverPageSearch",
+      "CoverPageFooter"
+    ],
+    "face": [
+      "CoverPage"
+    ],
+    "evidence": [
+      "gallery/tests/cover-pane.test.tsx",
+      "gallery/tests/cover-keyboard.test.tsx",
+      "gallery/tests/cover-system.test.tsx",
+      "gallery/tests/cover-bottom-inset.test.tsx",
+      "gallery/tests/cover-agent-app.test.tsx",
+      "gallery/tests/field-phone.test.tsx"
+    ],
+    "differences": [
+      "agentui's parts; the gallery's TSX CoverPage (title, start, action, search, header, footer props) is a face over them (gallery/cover-page-face.tsx).",
+      "The pane it covers is a box given (`container`, the TSX library's), not agentui's CoverPageContainer measured from the DOM; the shell's insets are `system_insets` (agentui's --agent-app-titlebar-top/-end and --agent-app-inset-bottom), the keyboard's height `keyboard` (port-only, else nsh's).",
+      "A page takes its pane's corners (agentui's `useBox` radius): the container's `radius`, which AgentApp sets to its inset card's, or the `container` box's."
+    ]
+  }
+}

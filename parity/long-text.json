@@ -1,0 +1,61 @@
+{
+  "source": "src/components/long-text.tsx",
+  "status": "partial",
+  "differences": [
+    "The fold ellipsis is a separate decorative element. The caller supplies the surrounding layout."
+  ],
+  "storyScenarios": [
+    {
+      "story": "InAnAnswer",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-long-runs.test.tsx: InAnAnswer folds a 256 KiB run and reveals sixteen KiB per press"
+    },
+    {
+      "story": "Base64",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-long-runs.test.tsx: Base64 folds both inline code and prose without expanding the lane"
+    },
+    {
+      "story": "InALink",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-long-runs.test.tsx: InALink truncates only the visible address without disclosure controls"
+    },
+    {
+      "story": "Words",
+      "status": "test",
+      "evidence": "gallery/tests/long-words.test.tsx: Words keeps ordinary prose without long-run disclosure"
+    },
+    {
+      "story": "InASentMessage",
+      "status": "test",
+      "evidence": "gallery/tests/composer-long-sent.test.tsx: InASentMessage folds pasted base64 inside UserMessageText with bounded layout (headless/macOS): 256 KiB input, 512-character preview, whole-source copy and repeated layout below 50ms. UserMessageText block opts out of native inline-span wrapping; the fixture raises the outer line cap to expose the nested disclosure."
+    },
+    {
+      "story": "Streamed",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-long-runs.test.tsx: Streamed bounds every eight KiB chunk through 128 KiB"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/long_text.rs",
+    "exports": [
+      "LongRun",
+      "LongText"
+    ],
+    "face": [],
+    "evidence": [
+      "gallery/tests/scroller-content.test.tsx",
+      "gallery/tests/composer-long-sent.test.tsx",
+      "crates/agentui/tests/leaves.rs",
+      "crates/agentui/tests/composer_polish.rs",
+      "gallery/tests/viewer-labels.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui. A folded run's ellipsis is an element of its own, hidden from screen readers, not appended to the text. LongText has no wrapping View: its texts and runs are placed in the caller's element.",
+      "LongRun has no `code` or `prose` look (the TSX library's): Markdown folds its runs with its own (crate::components::markdown), and ComposerMessage folds through LongText.",
+      "LongText forwards labels.longRunMore to LongRun with the current remaining character count. longRunCopy supplies the copy label. Pending function labels are empty until the asynchronous reply (nsh-core 0.8.1 src/element/callback.rs:227-237,269-294).",
+      "Copy all is CopyButton at agentui's icon-xs."
+    ]
+  }
+}

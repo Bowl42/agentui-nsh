@@ -1,0 +1,151 @@
+{
+  "source": "src/components/agent-request.tsx",
+  "status": "partial",
+  "differences": [
+    "The action list is data and the request supplies layout context to its children. An explicit readOnly value takes precedence over the decided state."
+  ],
+  "stories": {
+    "src/stories/agent-request.stories.tsx": [
+      {
+        "story": "Approve",
+        "status": "test",
+        "test": "gallery/tests/request-geometry.test.tsx: Approve exposes its description and command well and honors caller Escape"
+      },
+      {
+        "story": "Decided",
+        "status": "test",
+        "test": "gallery/tests/request-stories.test.tsx: Decided starts as a 28pt summary and reveals command without actions"
+      },
+      {
+        "story": "Denied",
+        "status": "test",
+        "test": "gallery/tests/request-stories.test.tsx: Denied reopens the original command from its named summary"
+      },
+      {
+        "story": "Ask",
+        "status": "test",
+        "test": "gallery/tests/request-question.test.tsx: Ask submits a choice and reopens immutable selected options"
+      },
+      {
+        "story": "Asking",
+        "status": "test",
+        "test": "gallery/tests/request-question.test.tsx: Asking names and describes the card and numbers its two radio choices"
+      },
+      {
+        "story": "AskingSeveral",
+        "status": "test",
+        "test": "gallery/tests/request-question.test.tsx: AskingSeveral toggles four independent checkboxes"
+      },
+      {
+        "story": "Phone",
+        "status": "test",
+        "test": "gallery/tests/request-geometry.test.tsx: Phone puts the primary approval above equal secondary actions and status",
+        "verification": "Passes headless with the iOS idiom. macOS explicitly skips this platform-specific fixture; device iOS is not yet verified."
+      },
+      {
+        "story": "Notice",
+        "status": "test",
+        "test": "gallery/tests/request-stories.test.tsx: Notice has no toggle and places the error before its action"
+      },
+      {
+        "story": "OneRow",
+        "status": "test",
+        "test": "gallery/tests/request-geometry.test.tsx: OneRow centers both compact titles and actions with a 16 point trailing inset"
+      },
+      {
+        "story": "Collapse",
+        "status": "test",
+        "test": "gallery/tests/request-question.test.tsx: Collapse preserves a radio choice and restores the original card height"
+      },
+      {
+        "story": "CollapseLabels",
+        "status": "test",
+        "test": "gallery/tests/request-stories.test.tsx: CollapseLabels names both directions of the same disclosure"
+      }
+    ],
+    "src/stories/agent-request-review.stories.tsx": [
+      {
+        "story": "Default",
+        "status": "test",
+        "test": "gallery/tests/request-review-complete.test.tsx: Default review contains long paths and overflows vertically with exact row descriptions"
+      },
+      {
+        "story": "Keys",
+        "status": "test",
+        "test": "gallery/tests/request-review-complete.test.tsx: Keys enters from select-all with Tab and emits exact IDs while revealing End"
+      },
+      {
+        "story": "SelectAll",
+        "status": "test",
+        "test": "gallery/tests/agent-request.test.tsx: review select all excludes disabled items and keeps their selected state",
+        "coverage": "Checks exact ordered callback IDs for all and none, retaining the disabled selected row."
+      },
+      {
+        "story": "Decided",
+        "status": "gap",
+        "test": "gallery/tests/request-review-complete.test.tsx: Decided review preserves every checked state and never calls selection handlers",
+        "reason": "Immutable rows refuse mutations and use a Read only hint. The accessibility state omits read-only (nsh-core 0.8.1 src/props.rs:213-241)."
+      },
+      {
+        "story": "ToRead",
+        "status": "gap",
+        "test": "gallery/tests/request-review-complete.test.tsx: ToRead exposes a named list and keyboard navigation reveals its final row",
+        "reason": "Plain rows are text groups within a list. The role set omits listitem (nsh-core 0.8.1 src/props.rs:33-151)."
+      },
+      {
+        "story": "Phone",
+        "status": "test",
+        "test": "gallery/tests/request-review-complete.test.tsx: Phone review bounds 32 touch rows and keeps its footer inside the viewport",
+        "verification": "Passes headless with the iOS idiom. macOS explicitly skips this platform-specific fixture; device iOS is not yet verified."
+      }
+    ]
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_request.rs",
+    "exports": [
+      "AgentRequest",
+      "AgentRequestAnswer",
+      "AgentRequestContent",
+      "AgentRequestDescription",
+      "AgentRequestError",
+      "AgentRequestFooter",
+      "AgentRequestHeader",
+      "AgentRequestOption",
+      "AgentRequestOptions",
+      "AgentRequestQuestion",
+      "AgentRequestReview",
+      "AgentRequestStatus",
+      "AgentRequestTitle"
+    ],
+    "face": [
+      "AgentRequest",
+      "AgentRequestReview"
+    ],
+    "evidence": [
+      "gallery/tests/agent-request.test.tsx",
+      "gallery/tests/request-geometry.test.tsx",
+      "gallery/tests/request-question.test.tsx",
+      "gallery/tests/request-rebuilt-actions.test.tsx",
+      "gallery/tests/request-review-complete.test.tsx",
+      "gallery/tests/request-shortcuts.test.tsx",
+      "gallery/tests/request-stories.test.tsx",
+      "gallery/tests/composer-takeover-questions.test.tsx",
+      "gallery/tests/composer-takeover-waiting.test.tsx",
+      "gallery/tests/composer-takeover-phone.test.tsx",
+      "gallery/tests/questionnaire-navigation.test.tsx",
+      "gallery/tests/shell-running-screen.test.tsx",
+      "gallery/tests/composer-extras.test.tsx",
+      "crates/agentui/tests/agent_request.rs"
+    ],
+    "differences": [
+      "`actions` are data: an action pressed is an `Action` event with its place, and the face calls that action's `onPress`.",
+      "Request parts and the embedded Questionnaire read the request layout from Rust context.",
+      "agentui's card where the TSX library's differed: its content past the icon's column, a 12pt top inset with no header row (a `header`, agentui's AgentRequestHeader, is a 40pt bar across the top), the chevron at the card's corner turning over as it folds, the decided row out by its padding (`-mx-2`), 40pt under a finger, the footer reaching the card's edges and, narrow, the last action across above the others, the status under them.",
+      "AgentRequestHeader is agentui's (an icon, words and a note) placed by the request as its `header`; the TSX library's was a column of questions.",
+      "A one-row card's title stays on its line (an ellipsis rather than a wrap): agentui's one row is 44pt by design.",
+      "`readOnly: false` keeps a decided review editable (agentui's `readOnly ?? decided`); the TSX library's decided request always made it read only.",
+      "The function label `count` cannot cross: the face says it (`countLabel`)."
+    ]
+  }
+}

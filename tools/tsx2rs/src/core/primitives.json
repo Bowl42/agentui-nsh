@@ -1,0 +1,731 @@
+{
+  "$comment": "The platform primitive layer: what a React component library uses instead of the DOM. Elements stay the library's DOM elements with Tailwind (div, button, ...): the compiler maps those already. Where React Native has the API, the primitive copies it (name, props, event shape) and its web implementation follows react-native-web's; where RN has none it says so. Each primitive has a hand-written nsh Rust implementation; the compiler maps a use to it by rule. `nsh` names are nsh-core / nsh-base 0.8 (checked in their sources); `differs` is where nsh's semantics are not RN's. `absorbs` lists the DOM purposes (core/dom-uses.ts) and listener events it replaces. Generic: no library's names.",
+  "primitives": [
+    {
+      "name": "element nodes: getBoundingClientRect, offset*, focus, blur",
+      "group": "element",
+      "rn": "RN 0.88 element nodes: a host ref is a DOM-like element with getBoundingClientRect() (synchronous), offsetLeft/Top/Width/Height, offsetParent, clientWidth/Height, scrollTop/Left/Width/Height, focus(), blur(); measure/measureInWindow/measureLayout are its legacy API",
+      "api": "const ref = useRef<HTMLDivElement>(null); <div ref={ref}/>; ref.current.getBoundingClientRect(), ref.current.offsetWidth, ref.current.focus(), ref.current.blur() (the subset RN 0.88's element nodes and the DOM share)",
+      "web": "the DOM itself: the same element methods, synchronous, which fits the pre-paint contract (section 3)",
+      "nsh": "element_ref(); .element_ref(&r); ElementRef::focus, blur, measure (a Measurement), reveal, set_accessibility_focus, focus_back",
+      "differs": "nsh's ElementRef::measure is a future (TSX: a Promise), so a synchronous getBoundingClientRect read becomes on_layout where the box relative to the parent is enough, or an await",
+      "absorbs": [
+        "focus",
+        "measure"
+      ],
+      "origin": "rn",
+      "source": "react-native core 0.88 (element nodes); measure/measureInWindow are legacy",
+      "item": {
+        "name": "element",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "onLayout",
+      "group": "element",
+      "rn": "View's onLayout({ nativeEvent: { layout: { x, y, width, height } } })",
+      "api": "useOnLayout(ref, (e) => setBox(e.nativeEvent.layout)) on any element (a prop on the library's own wrappers)",
+      "web": "react-native-web: asynchronous, after paint (a shared ResizeObserver, each notification measured in setTimeout(0)); its layout is the untransformed box (offsetWidth/Height and the offset chain) relative to the parent element. Ours measures synchronously before paint (section 3), for size changes only: ResizeObserver does not report moves, so a position-only change does not fire on the web (RN fires on any frame change)",
+      "nsh": ".on_layout(move |b: &Bounds| ..) (TSX onLayout({ bounds: { origin, size } }))",
+      "differs": "the event is { bounds: { origin, size } }, not nativeEvent.layout: the compiler maps the field names",
+      "absorbs": [
+        "resize-observer"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-on-layout",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "ScrollView",
+      "group": "component",
+      "rn": "ScrollView: horizontal, onScroll({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }), scrollEventThrottle, onMomentumScrollEnd, scrollTo({ x, y, animated }), scrollToEnd, keyboardDismissMode, pagingEnabled, snapToInterval, maintainVisibleContentPosition",
+      "api": "<ScrollView className onScroll scrollEventThrottle={16} maintainVisibleContentPosition={{ minIndexForVisible: 0 }} ref>…</ScrollView>; ref.scrollTo({ y }), ref.scrollToEnd()",
+      "web": "react-native-web: a div with overflow auto; with scrollEventThrottle 0 it emits only a start and an end event (after 100 ms idle), so keep scrollEventThrottle={16}; it implements neither maintainVisibleContentPosition nor snapToInterval and never fires onMomentumScrollEnd: following the end is the library's own logic, once, here",
+      "nsh": "scroll() with horizontal, content_inset, paging (pagingEnabled; snapping by its snap settings), on_scroll (ScrollEvent), on_scroll_end, KeyboardDismissMode; ElementRef::scroll_to_offset, scroll_to_end, measure_scroll_position; watch_scroll",
+      "differs": "ScrollEvent is { offset, contentSize, size }, not nativeEvent.contentOffset/layoutMeasurement; no scrollEventThrottle (events per frame); following the end is follow_end on virtual_list, not maintainVisibleContentPosition; maintainVisibleContentPosition needs minIndexForVisible and its autoscrollToTopThreshold scrolls to the top (following the end in RN is an inverted list, or onContentSizeChange → scrollToEnd)",
+      "absorbs": [
+        "scroll"
+      ],
+      "events": [
+        "scroll",
+        "scrollend",
+        "wheel"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "scroll-view",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "FlatList",
+      "group": "component",
+      "rn": "FlatList / VirtualizedList: data, renderItem, keyExtractor, onEndReached, onEndReachedThreshold, inverted, maintainVisibleContentPosition, initialScrollIndex, numColumns, onViewableItemsChanged, viewabilityConfig, ref.scrollToIndex, onStartReached, onStartReachedThreshold (initialScrollIndex needs getItemLayout; scrollToIndex needs getItemLayout or onScrollToIndexFailed)",
+      "api": "<FlatList data renderItem={({ item, index, separators }) => ..} keyExtractor onEndReached onStartReached inverted maintainVisibleContentPosition={{ minIndexForVisible: 0 }} initialScrollIndex getItemLayout onViewableItemsChanged ref/>",
+      "web": "react-native-web: VirtualizedList in JS over its ScrollView (windowing by measured cells); inverted by a scaleY(-1) transform; it ignores maintainVisibleContentPosition",
+      "nsh": "virtual_list(count, row): estimated_item_size, inverted, follow_end, on_viewable_items_change (Viewability), ListLayout for columns; ElementRef::scroll_to_index (TSX List: each, children, keyExtractor, initialScrollIndex, initialScrollAtEnd, onLoadMore, onViewableItemsChange)",
+      "differs": "rows are recycled natively and get accessors (signals) of the item and index, not values; data/renderItem are each/children in TSX; onEndReached is onLoadMore; maintainVisibleContentPosition exists (TSX) as follow_end (Rust), and prepending keeps the visible rows in place",
+      "absorbs": [
+        "viewability"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "flat-list",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "Pressable",
+      "group": "interaction",
+      "rn": "Pressable: onPress, onPressIn, onPressOut, onLongPress, delayLongPress, hitSlop, disabled",
+      "api": "the library's <button>/<a> keep onClick, which maps to onPress; other press areas take usePressable(ref, { onPressIn, onPressOut, onLongPress, hitSlop })",
+      "web": "react-native-web: its PressResponder over pointer and keyboard events",
+      "nsh": "nsh_base::button() / .on_press, .on_long_press, .hit_slop; PressEvent",
+      "differs": "nsh's press is the platform's (a cancelled press does not fire); hitSlop is an EdgeInsets",
+      "absorbs": [],
+      "events": [
+        "click",
+        "mousedown",
+        "mouseup"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-pressable",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "PanResponder",
+      "group": "interaction",
+      "rn": "const pan = useRef(PanResponder.create({ onStartShouldSetPanResponder, onMoveShouldSetPanResponder, onPanResponderGrant, onPanResponderMove(e, { dx, dy, vx, vy, … }), onPanResponderRelease, onPanResponderTerminate })).current; <View {...pan.panHandlers}/>",
+      "api": "const pan = usePanResponder({ onMove: (e, g) => .., onRelease }) (our hook over PanResponder.create, activating on move); <div {...pan.panHandlers}/>",
+      "web": "react-native-web: its responder system over pointer events",
+      "nsh": ".on_pan(..) (PanEvent, PanActivation, PanDirection); .on_responder_grant / .on_responder_move; TSX PanResponder",
+      "differs": "nsh recognises pans natively (activation distance, direction) before the handler runs",
+      "absorbs": [
+        "pointer"
+      ],
+      "events": [
+        "pointermove",
+        "pointerup",
+        "pointercancel",
+        "pointerdown",
+        "touchmove",
+        "touchend",
+        "touchstart",
+        "mousemove",
+        "touchcancel"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-pan-responder",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "onHoverIn / onHoverOut",
+      "group": "interaction",
+      "rn": "Pressable's onHoverIn / onHoverOut",
+      "api": "useHover(ref, { onHoverIn, onHoverOut }); for styling, Tailwind hover:",
+      "web": "react-native-web: pointerenter/leave for mouse pointers",
+      "nsh": ".on_mouse_enter / .on_mouse_leave; `.hover(|s| ..)` for styling",
+      "differs": "none of note",
+      "absorbs": [],
+      "events": [
+        "pointerenter",
+        "pointerleave",
+        "mouseenter",
+        "mouseleave"
+      ],
+      "origin": "rn-desktop",
+      "source": "react-native-macos / react-native-windows: View's onMouseEnter / onMouseLeave; Pressable's onHoverIn / onHoverOut in core",
+      "item": {
+        "name": "use-hover",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "onFocus / onBlur (within)",
+      "group": "interaction",
+      "rn": "onFocus / onBlur on focusable views (react-native-web adds them to View)",
+      "api": "useFocusWithin(ref, { onFocus, onBlur }) // focus entering or leaving the subtree",
+      "web": "focusin/focusout with relatedTarget",
+      "nsh": ".on_focus_in / .on_focus_out / .on_focus_change; `.focus_within(|s| ..)`",
+      "differs": "RN has no focus-within; nsh does",
+      "absorbs": [],
+      "events": [
+        "focusin",
+        "focusout",
+        "focus",
+        "blur"
+      ],
+      "origin": "rn-desktop",
+      "source": "react-native-macos / react-native-windows: focusable Views with onFocus / onBlur",
+      "item": {
+        "name": "use-focus-within",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "onKeyDown / keyDownEvents",
+      "group": "interaction",
+      "rn": "none (TextInput's onKeyPress only; react-native-web adds onKeyDown to View)",
+      "api": "<div onKeyDown={(e) => ..} keyDownEvents={[{ key: 'k', metaKey: true }, { key: 'Escape' }]}/>: onKeyDown fires for every key on the focused element; keyDownEvents lists the keys whose default handling is blocked, matched exactly on all four modifiers (absent = false) (react-native-macos); app-wide: useKeyDown(handler) and Mod are additions",
+      "web": "a keydown listener on the element or window, matching bindings (Mod = Meta on Apple, Ctrl elsewhere), skipping isComposing",
+      "nsh": ".keymap(..) on the element; on_key / on_key_with for the window; .on_key_down; KeyEvent",
+      "differs": "nsh binds keys by name (keymap) and resolves Mod per platform; the event is a KeyEvent, not nativeEvent",
+      "absorbs": [],
+      "events": [
+        "keydown",
+        "keyup",
+        "keypress"
+      ],
+      "origin": "rn-desktop",
+      "source": "react-native-macos: View's onKeyDown / onKeyUp and keyDownEvents / keyUpEvents (validKeysDown survives only in a compatibility layer); react-native-windows keys its handled events by code ('KeyK'), not key",
+      "item": {
+        "name": "use-key-down",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "context menu",
+      "group": "interaction",
+      "rn": "none usable: react-native-windows' Flyout/Popup are deprecated and absent from the New Architecture; @react-native-menu/menu has no macOS or web",
+      "api": "shadcn's context-menu (base-ui ContextMenu: Root, Trigger, Content, Item …), as the registry ships it; the shadcn pack maps it to nsh_base::context_menu() by rule",
+      "web": "base-ui's ContextMenu",
+      "nsh": ".on_context_menu(..) (ContextMenuEvent), .on_long_press; nsh-base ContextMenu",
+      "differs": "none: not a primitive of its own, a registry component mapped by the pack",
+      "absorbs": [],
+      "events": [
+        "contextmenu"
+      ],
+      "origin": "shadcn",
+      "source": "shadcn/ui context-menu (base-ui)",
+      "item": {
+        "name": "use-context-menu",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "TextInput props",
+      "group": "text",
+      "rn": "TextInput: onChangeText, onSubmitEditing, selection, onSelectionChange, onKeyPress, multiline, placeholder, submitBehavior ('submit' | 'blurAndSubmit' | 'newline'; blurOnSubmit is deprecated; multiline defaults to 'newline')",
+      "api": "the library's <input>/<textarea> take onChangeText, onSubmitEditing, submitBehavior (Enter-to-send is submitBehavior=\"submit\"), selection, onSelectionChange (from onChange, Enter in onKeyDown, selectionStart/End); onCompositionChange({ composing }) for IME (not RN's: RN leaves IME to the platform); key handlers skip while composing",
+      "web": "react-native-web: onChange → onChangeText(e.target.value), Enter → onSubmitEditing, selectionStart/End; it skips submit while composing and honours submitBehavior",
+      "nsh": "input(): on_change, on_submit, on_selection_change, on_composition_change; ElementRef::set_selection, select_all, insert_text (on_composition_change: { composing, text })",
+      "differs": "nsh's events are { value }, { text }, { start, end } (TSX onChange/onSubmit/onSelectionChange), not onChangeText(text) and nativeEvent",
+      "absorbs": [],
+      "events": [
+        "input",
+        "beforeinput",
+        "compositionstart",
+        "compositionend"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-text-input",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "Text props: numberOfLines, onTextLayout, selectable",
+      "group": "text",
+      "rn": "Text: numberOfLines, ellipsizeMode, onTextLayout({ nativeEvent: { lines } }), selectable",
+      "api": "on the library's text elements: <p numberOfLines={3} onTextLayout={(e) => setClamped(e.nativeEvent.lines.map((l) => l.text).join('') !== source)} selectable/>: the lines are the rendered ones, capped at numberOfLines, so lines.length never exceeds it; detect a clamp by the lines' text, or by measuring an unclamped copy",
+      "web": "react-native-web: numberOfLines 1 is nowrap + ellipsis, more is -webkit-line-clamp; onTextLayout only from 0.22.0-rc.0 (not stable 0.21.4), before paint, one Range per character (costly on long text)",
+      "nsh": "text(..).number_of_lines(n).on_text_layout(..) (TextLayoutLine), .selectable(true)",
+      "differs": "nsh's onTextLayout gives { lines } with each line's text and box, as RN's does",
+      "absorbs": [],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-text-layout",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "useTextSelection",
+      "group": "text",
+      "rn": "none for Text (TextInput's onSelectionChange only)",
+      "api": "const sel = useTextSelection(ref) // { text, markdown, rect } | null, the selection inside ref turned into text (and markdown for rendered content); selectAll(ref), clearSelection(ref)",
+      "web": "selectionchange on document, limited to the ref's subtree; Range.getBoundingClientRect",
+      "nsh": ".selectable(true).on_selection_change(..) (TextSelectionEvent); ElementRef::select_all, clear_selection, open_edit_menu",
+      "differs": "no RN equivalent",
+      "absorbs": [
+        "selection"
+      ],
+      "events": [
+        "selectionchange",
+        "selectstart"
+      ],
+      "origin": "rn-desktop",
+      "source": "none for Text in RN or its desktop forks; the shape copies TextInput's onSelectionChange ({ nativeEvent: { selection: { start, end } } })",
+      "item": {
+        "name": "use-text-selection",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "Modal / Overlay",
+      "group": "component",
+      "rn": "Modal (visible, onRequestClose, transparent, animationType) for full-screen layers; none for anchored popups",
+      "api": "<Overlay anchor={ref} placement offset onRequestClose trapFocus restoreFocus>…</Overlay> (and the library's Popover, Tooltip, Menu, Dialog primitives): dismissal on a press outside or Escape, focus trapped and restored, are its own",
+      "web": "createPortal to body and floating positioning (the library's primitive positioner)",
+      "nsh": "overlay() with OverlayPosition / Placement and on_press_outside; nsh_base::dialog, sheet, popover, menu (which trap and restore focus: ElementRef::focus_back)",
+      "differs": "nsh's Overlay places against an anchor and follows it natively; RN's Modal is full-screen only",
+      "absorbs": [
+        "position-fixed",
+        "press-outside",
+        "focus-query"
+      ],
+      "origin": "rn",
+      "source": "react-native core (Modal); anchored placement as the library's popover primitives",
+      "events": [
+        "pointerdown@document",
+        "mousedown@document",
+        "touchstart@document",
+        "click@document"
+      ]
+    },
+    {
+      "name": "Animated",
+      "group": "motion",
+      "rn": "Animated.Value, Animated.timing/spring, Animated.event, LayoutAnimation",
+      "api": "only for values a gesture drives: const x = useAnimatedValue(0); x.setValue(dx) in a pan; <Animated.View style={{ transform: [{ translateX: x }] }}/> (values bind only on Animated components). Transitions and enter/exit motion stay the library's CSS classes (transition-*, motion-*), mapped by rule",
+      "web": "the value written to the element's transform on each pointer event (as the library does now); never a per-frame JS animation loop: settling animations are CSS transitions",
+      "nsh": "animated_value bound to a style, fed by on_pan natively; CSS transitions and motion classes map to the typed transition methods (.transition_*, .duration, .ease_bezier) and Motion presets; animate_layout for size changes",
+      "differs": "nsh runs animations on the UI thread; LayoutAnimation is animate_layout; LayoutAnimation is a no-op in react-native-web",
+      "absorbs": [
+        "inline-style-motion"
+      ],
+      "events": [
+        "transitionend",
+        "animationend"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-animated-value",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "timers",
+      "group": "service",
+      "rn": "the globals setTimeout, setInterval, requestAnimationFrame (as in RN)",
+      "api": "unchanged; cleared in effect cleanups",
+      "web": "the browser's",
+      "nsh": "set_timeout, set_interval, timer, request_animation_frame, next_frame; nsh_core::time::Instant",
+      "differs": "in Rust, timers end with the owner that made them, so the cleanup is often not needed",
+      "absorbs": [
+        "timers"
+      ],
+      "origin": "rn",
+      "source": "react-native core"
+    },
+    {
+      "name": "useWindowDimensions / PixelRatio",
+      "group": "service",
+      "rn": "useWindowDimensions() { width, height, scale, fontScale }, Dimensions, PixelRatio",
+      "api": "const { width, height, scale, fontScale } = useWindowDimensions()",
+      "web": "react-native-web: window resize into a store",
+      "nsh": "window() (its size), pixel_ratio(), font_scale() (TSX windowSize, pixelRatio, fontScale)",
+      "differs": "none of note; a phone layout is better chosen by idiom than by width (Platform below)",
+      "absorbs": [
+        "env"
+      ],
+      "events": [
+        "resize",
+        "orientationchange",
+        "change"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-window-dimensions",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "Platform",
+      "group": "service",
+      "rn": "Platform.OS, Platform.select, Platform.isPad, Platform.constants.interfaceIdiom (react-native-macos: OS 'macos', select key 'macos')",
+      "api": "Platform.OS, Platform.select({ ios, macos, web, default }), useIdiom() returning Platform.constants.interfaceIdiom's values",
+      "web": "react-native-web: Platform.OS 'web', select keys web/default only; the idiom from pointer and hover media queries",
+      "nsh": "os(), idiom(), is_desktop(), platform_name()",
+      "differs": "nsh's idiom is the same notion as interfaceIdiom; coarse-pointer and touch-first checks are the idiom",
+      "absorbs": [],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "platform",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "Appearance / useColorScheme",
+      "group": "service",
+      "rn": "useColorScheme(), Appearance.getColorScheme(), addChangeListener",
+      "api": "const scheme = useColorScheme()",
+      "web": "react-native-web: matchMedia('(prefers-color-scheme: dark)')",
+      "nsh": "dark(); set_color_scheme",
+      "differs": "theme colors switch natively without running anything",
+      "absorbs": [],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-color-scheme",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "AccessibilityInfo",
+      "group": "service",
+      "rn": "AccessibilityInfo.isReduceMotionEnabled (a Promise; changes by addEventListener('reduceMotionChanged')), isScreenReaderEnabled, announceForAccessibility, sendAccessibilityEvent(ref, 'focus') (setAccessibilityFocus is deprecated)",
+      "api": "useReduceMotion() (an addition), AccessibilityInfo.announceForAccessibility('Copied'), AccessibilityInfo.sendAccessibilityEvent(ref, 'focus')",
+      "web": "matchMedia('(prefers-reduced-motion: reduce)'); an aria-live region for announcements (react-native-web's announceForAccessibility is a no-op)",
+      "nsh": "reduce_motion(), screen_reader(), announce_for_accessibility, ElementRef::set_accessibility_focus",
+      "differs": "none of note",
+      "absorbs": [],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "accessibility-info",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "AppState",
+      "group": "service",
+      "rn": "AppState.currentState, addEventListener('change')",
+      "api": "const state = useAppState() // 'active' | 'background' | 'inactive'",
+      "web": "react-native-web: visibilitychange only ('active' | 'background', never 'inactive'); window focus/blur is our extension",
+      "nsh": "lifecycle()",
+      "differs": "none of note",
+      "absorbs": [],
+      "events": [
+        "visibilitychange",
+        "pagehide",
+        "pageshow"
+      ],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "use-app-state",
+        "type": "registry:hook"
+      }
+    },
+    {
+      "name": "Keyboard",
+      "group": "service",
+      "rn": "Keyboard.dismiss(), addListener('keyboardDidShow'), metrics()",
+      "api": "Keyboard.dismiss(); const height = useKeyboardHeight()",
+      "web": "dismiss blurs the active element; visualViewport for the height",
+      "nsh": "dismiss_keyboard(), keyboard_height(), keyboard_duration() (TSX Keyboard.dismiss, keyboardFrame)",
+      "differs": "nsh exposes the height as a signal, not show/hide events",
+      "absorbs": [],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "keyboard",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "Clipboard",
+      "group": "service",
+      "rn": "Clipboard.setString / getString (now @react-native-clipboard/clipboard)",
+      "api": "Clipboard.setString(s) (void, as @react-native-clipboard/clipboard's); await Clipboard.getString(); await Clipboard.write({ text, html, image }) (an addition: the library has no multi-format write)",
+      "web": "navigator.clipboard.writeText / write([new ClipboardItem(..)])",
+      "nsh": "set_clipboard, set_clipboard_item (ClipboardWrite, ClipboardItem), set_clipboard_image, clipboard_string",
+      "differs": "nsh writes several formats at once (text and html); RN core's module was removed",
+      "absorbs": [
+        "clipboard"
+      ],
+      "origin": "rn-community",
+      "source": "@react-native-clipboard/clipboard (setString, getString; was RN core)",
+      "item": {
+        "name": "clipboard",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "Linking",
+      "group": "service",
+      "rn": "Linking.openURL, canOpenURL, getInitialURL",
+      "api": "Linking.openURL(url)",
+      "web": "react-native-web: window.open / location",
+      "nsh": "open_url; app_url, next_url_scheme_open",
+      "differs": "none of note",
+      "absorbs": [],
+      "origin": "rn",
+      "source": "react-native core",
+      "item": {
+        "name": "linking",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "Storage",
+      "group": "service",
+      "rn": "none in core; AsyncStorage (community) mirrors Web Storage asynchronously",
+      "api": "Storage.getItem(k) (null when missing), setItem(k, v), removeItem(k): synchronous, as the Web Storage API",
+      "web": "localStorage",
+      "nsh": "nsh_core::storage::Storage::{get_item, set_item, remove_item}",
+      "differs": "none: nsh's Storage is synchronous, as Web Storage",
+      "absorbs": [
+        "storage"
+      ],
+      "origin": "web",
+      "source": "the Web Storage API (localStorage); AsyncStorage v3 is its asynchronous counterpart",
+      "item": {
+        "name": "storage",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "Image",
+      "group": "component",
+      "rn": "Image: source, onLoad({ nativeEvent: { source: { width, height } } }), onError, resizeMode, Image.getSize, Image.prefetch",
+      "api": "the library's <img> with onLoad/onError, mapped; await Image.getSize(src) (a Promise of { width, height })",
+      "web": "react-native-web: an img with load and error events, naturalWidth/Height",
+      "nsh": "image(src) and its load events; ResizeMode; image_size, prefetch_image",
+      "differs": "event fields named differently (mapped)",
+      "absorbs": [
+        "image-load"
+      ],
+      "events": [
+        "load",
+        "error"
+      ],
+      "origin": "rn",
+      "source": "react-native core"
+    },
+    {
+      "name": "Video / audio",
+      "group": "component",
+      "rn": "none in core (react-native-video)",
+      "api": "<Video source={{ uri }} paused muted onLoad onProgress onEnd ref/>; ref.seek(t)",
+      "web": "the media element and its events",
+      "nsh": "video(url) (VideoInfo, VideoProgress), ElementRef::seek; audio_player",
+      "differs": "no RN core equivalent; no macOS in react-native-video or expo-video",
+      "absorbs": [
+        "media"
+      ],
+      "events": [
+        "loadeddata",
+        "timeupdate",
+        "ended",
+        "play",
+        "pause"
+      ],
+      "origin": "rn-community",
+      "source": "react-native-video v6's stable <Video source paused muted onLoad onProgress onEnd ref.seek> (v7, New Architecture only, moves to useVideoPlayer + VideoView; revisit when it is stable)",
+      "item": {
+        "name": "video",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "Canvas",
+      "group": "component",
+      "rn": "none in core",
+      "api": "<Canvas style><Path path={p} color style=\"stroke\" strokeWidth/><Image image x y width height fit/></Canvas>; ref.makeImageSnapshot()",
+      "web": "<canvas> and its 2D context",
+      "nsh": "canvas(..) (Painter); exporting pixels is a gap",
+      "differs": "Skia's API is declarative drawing nodes; nsh's canvas is an imperative Painter, as the DOM's 2D context. The image editor's drawing code needs rewriting either way",
+      "absorbs": [
+        "canvas"
+      ],
+      "origin": "rn-community",
+      "source": "react-native-skia (formerly @shopify/react-native-skia; <Canvas><Path path color/>…</Canvas>, declarative)",
+      "item": {
+        "name": "canvas",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "files",
+      "group": "service",
+      "rn": "none in core (document picker libraries)",
+      "api": "const result = await getDocumentAsync({ type, multiple }); <div draggedTypes={['fileUrl']} onDrop={(e) => ..}/>",
+      "web": "<input type=file>, drop events, URL.createObjectURL",
+      "nsh": "pick_files, pick_images, .on_file_drop(..) (FileDropEvent), fetch",
+      "differs": "no RN core equivalent",
+      "absorbs": [
+        "network",
+        "url-blob"
+      ],
+      "events": [
+        "drop",
+        "dragover",
+        "dragleave",
+        "dragenter"
+      ],
+      "origin": "rn-community",
+      "source": "expo-document-picker (getDocumentAsync({ type, multiple })); drop: react-native-macos's draggedTypes / onDragEnter / onDrop",
+      "item": {
+        "name": "files",
+        "type": "registry:lib"
+      }
+    },
+    {
+      "name": "Markdown",
+      "group": "component",
+      "rn": "none maintained (react-native-markdown-display is unmaintained)",
+      "api": "agentui's own Markdown component, unchanged on the web, mapped to nsh's TextView by a hand-written counterpart; fenced code is markdown-it's fence rule (code_block is indented code only)",
+      "web": "the library's renderer (streamdown)",
+      "nsh": "nsh_base::text_view (markdown, streaming_caret, render_code_block, render_math, on_link_press, selectable)",
+      "differs": "nsh's TextView has streaming (streaming_caret) but no find (a gap)",
+      "absorbs": [],
+      "origin": "library",
+      "source": "agentui's own (no maintained RN library to copy)",
+      "events": [
+        "beforematch",
+        "revealmatch"
+      ],
+      "item": {
+        "name": "markdown-view",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "CodeView",
+      "group": "component",
+      "rn": "none maintained (react-native-syntax-highlighter is unmaintained and has no line numbers)",
+      "api": "agentui's own code view, unchanged on the web, mapped to nsh_base syntax highlighting by a hand-written counterpart",
+      "web": "shiki to tokens, rendered as spans",
+      "nsh": "nsh_base::editor (syntax highlighting from nsh-base's syntax module, `find`, decorations), or TextView's code blocks",
+      "differs": "no RN equivalent",
+      "absorbs": [],
+      "origin": "library",
+      "source": "agentui's own (no maintained RN library to copy)",
+      "item": {
+        "name": "code-view",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "RichEditor",
+      "group": "component",
+      "rn": "none",
+      "api": "const editor = useEditorBridge({ initialContent, autofocus, editable }); <RichText editor={editor}/>; onChange is () => void: read with useEditorContent(editor, { type }) or await editor.getHTML(); editor.focus(), blur(), setContent()",
+      "web": "Lexical",
+      "nsh": "nsh_base::rich_editor (extensions, suggestion and mention), or nsh_base::editor for plain text",
+      "differs": "TenTap is TipTap/ProseMirror in a WebView, the web implementation is Lexical: copy the bridge's imperative surface only; content JSON does not line up",
+      "absorbs": [],
+      "origin": "rn-community",
+      "source": "@10play/tentap-editor (useEditorBridge + RichText, TipTap based); react-native-pell-rich-editor is the older choice",
+      "item": {
+        "name": "rich-editor",
+        "type": "registry:ui"
+      }
+    },
+    {
+      "name": "PdfView",
+      "group": "component",
+      "origin": "rn-community",
+      "source": "react-native-pdf (<Pdf source onLoadComplete onPageChanged page/>)",
+      "rn": "none in core",
+      "api": "<Pdf source={{ uri }} page onPageChanged onLoadComplete/>",
+      "web": "pdf.js (agentui's pdf-viewer)",
+      "nsh": "none in nsh-base: web_view(url) where the platform renders PDF; a gap",
+      "differs": "no nsh element",
+      "absorbs": [],
+      "item": {
+        "name": "pdf-view",
+        "type": "registry:ui"
+      }
+    }
+  ],
+  "removed": [
+    {
+      "name": "onPressOutside",
+      "class": "smell",
+      "goesTo": "Modal / Overlay",
+      "why": "dismissal on a press outside is the overlay's (RN's Modal onRequestClose, nsh's on_press_outside, base-ui's Popover/Menu): components should not listen to the document"
+    },
+    {
+      "name": "FocusScope",
+      "class": "smell",
+      "goesTo": "Modal / Overlay, and the library's Dialog, Popover, Menu, Tabs, RadioGroup, Toolbar",
+      "why": "focus trapping and restoring belong to dialogs and popovers, roving focus to the composite widgets that have it; queries for focusables go with them"
+    },
+    {
+      "name": "measureText",
+      "class": "smell",
+      "goesTo": "Text props: numberOfLines, onTextLayout",
+      "why": "measuring text to reserve width or detect overflow is what onTextLayout reports"
+    },
+    {
+      "name": "FindInText",
+      "class": "smell",
+      "goesTo": "a find prop of Markdown and CodeView",
+      "why": "text is found where it is rendered: the components that own the text highlight and reveal matches; navigation across messages is the library's own code over them"
+    },
+    {
+      "name": "Library widgets (Command, Calendar, InputOTP, Carousel, Resizable, Chart)",
+      "class": "not primitives",
+      "goesTo": "the shadcn registry's own components, kept as shadcn ships them (cmdk, react-day-picker, input-otp, embla, react-resizable-panels, recharts) and mapped by shadcn pack rules to nsh_base::command, calendar, otp_input, carousel, resizable_panel_group and plot",
+      "why": "agentui is a shadcn registry: users code against these libraries' APIs, and agentui never hand-writes a component shadcn has"
+    }
+  ],
+  "rebuild": [
+    {
+      "name": "Command (cmdk)",
+      "verdict": "shadcn's, mapped by pack rule",
+      "from": "nsh_base::command",
+      "note": "cmdk's Command, Input, List, Item, Group, Empty → Command and its entries"
+    },
+    {
+      "name": "Calendar (react-day-picker)",
+      "verdict": "shadcn's, mapped by pack rule",
+      "from": "nsh_base::calendar",
+      "note": "DayPicker's mode, selected, onSelect, disabled matchers"
+    },
+    {
+      "name": "InputOTP (input-otp)",
+      "verdict": "shadcn's, mapped by pack rule",
+      "from": "nsh_base::otp_input",
+      "note": "OTPInput, its slots"
+    },
+    {
+      "name": "Carousel (embla)",
+      "verdict": "shadcn's, mapped by pack rule",
+      "from": "nsh_base::carousel",
+      "note": "useEmblaCarousel's API and the carousel parts"
+    },
+    {
+      "name": "Resizable (react-resizable-panels)",
+      "verdict": "shadcn's, mapped by pack rule",
+      "from": "nsh_base::resizable_panel_group",
+      "note": "PanelGroup, Panel, PanelResizeHandle; the imperative panel handle is a gap to check"
+    },
+    {
+      "name": "Chart (recharts)",
+      "verdict": "shadcn's, mapped by pack rule",
+      "from": "nsh_base::plot",
+      "note": "recharts' composable charts to Plot, Line, Area, Bar, Pie, Grid, PlotAxis; a partial mapping (recharts is large)"
+    },
+    {
+      "name": "DiffView, Terminal (agentui's diff-block, terminal-viewer)",
+      "verdict": "the library's own code over primitives, generated",
+      "from": "CodeView, Text, FlatList",
+      "note": "not wrapped libraries"
+    },
+    {
+      "name": "PDF (pdf.js)",
+      "verdict": "a primitive (PdfView)",
+      "from": "react-native-pdf's API",
+      "note": "nsh has no PDF element: a gap"
+    }
+  ]
+}

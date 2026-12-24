@@ -1,0 +1,114 @@
+{
+  "source": "src/components/usage-meter.tsx",
+  "status": "partial",
+  "differences": [
+    "The meter renders token-colored segments and supports a details popup."
+  ],
+  "storyScenarios": [
+    {
+      "story": "usage-meter.stories.tsx:Meter",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-values.test.tsx: Meter names the range and preserves caller value text"
+    },
+    {
+      "story": "usage-meter.stories.tsx:Tones",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-details.test.tsx: Tones retains warning and destructive values and theme fills through the breakdown"
+    },
+    {
+      "story": "usage-meter.stories.tsx:Breakdown",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-details.test.tsx: Breakdown retains ordered rows and four proportional category parts"
+    },
+    {
+      "story": "usage-meter.stories.tsx:BreakdownCrowded",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-details.test.tsx: BreakdownCrowded scrolls its rows while keeping title and footer within the window"
+    },
+    {
+      "story": "usage-meter.stories.tsx:BreakdownControlled",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-stories.test.tsx: BreakdownControlled compacts and closes with the updated value"
+    },
+    {
+      "story": "usage-meter.stories.tsx:BreakdownActions",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-stories.test.tsx: BreakdownActions toggles from its words and calls enabled actions"
+    },
+    {
+      "story": "usage-meter.stories.tsx:BreakdownPlain",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-values.test.tsx: BreakdownPlain opens a bar and plain rows and dismisses"
+    },
+    {
+      "story": "usage-meter.stories.tsx:QuotaChip",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-composition.test.tsx: QuotaChip retains the named meter and caller value text"
+    },
+    {
+      "story": "usage-meter.stories.tsx:List",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-values.test.tsx: List provides named ranges across the available row and reset details"
+    },
+    {
+      "story": "usage-meter.stories.tsx:Rings",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-values.test.tsx: Rings keeps two named ranges in a 16 point graphic"
+    },
+    {
+      "story": "usage-meter.stories.tsx:RingsBreakdown",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-values.test.tsx: RingsBreakdown names both values and returns focus after Escape; native progressbar roles expose both ranges, reset details remain visible, and Space reopens the restored trigger."
+    },
+    {
+      "story": "usage-meter.stories.tsx:Quiet",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-details.test.tsx: Quiet uses muted foreground independently of warning and destructive fills"
+    },
+    {
+      "story": "usage-meter.stories.tsx:BarInComposer",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-details.test.tsx: BarInComposer preserves the plan bar size and the smaller quiet context bar"
+    },
+    {
+      "story": "usage-meter.stories.tsx:RingsInComposer",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-composition.test.tsx: RingsInComposer retains both ranges in the compact toolbar graphic"
+    },
+    {
+      "story": "usage-meter.stories.tsx:ListCompact",
+      "status": "test",
+      "evidence": "gallery/tests/usage-meter-compact.test.tsx: ListCompact keeps each reset on its row and aligns the bars"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/usage_meter.rs",
+    "exports": [
+      "UsageMeter",
+      "UsageMeterGraphic",
+      "UsageMeterList",
+      "UsageMeterBreakdown"
+    ],
+    "face": [
+      "UsageMeterBreakdown"
+    ],
+    "evidence": [
+      "crates/agentui/tests/usage_meter.rs",
+      "gallery/tests/usage-meter-stories.test.tsx",
+      "gallery/tests/usage-meter-details.test.tsx",
+      "gallery/tests/usage-meter-values.test.tsx",
+      "gallery/tests/usage-meter-compact.test.tsx",
+      "gallery/tests/usage-meter-composition.test.tsx",
+      "gallery/tests/composer-context-cost.test.tsx",
+      "gallery/tests/composer-toolbar.test.tsx",
+      "gallery/tests/composer-trailing.test.tsx"
+    ],
+    "differences": [
+      "Rings are agentui's SVG through nsh's `svg`; base-ui's Meter is a progress bar with agentui's value text.",
+      "UsageMeterBreakdown: an action's `onClick`/`onCheckedChange` are the `Action(index)`/`ActionCheckedChange(index, checked)` events; `hasChildren` says agentui's `children` are given (a small button); `valueLabel` and `graphicClass` are port-only.",
+      "Its popover is agentui's (304 points, its rows scrolling once it reaches the room it has, its end at a composer's Send); Escape gives the focus back to its trigger (base-ui's finalFocus).",
+      "In a composer's toolbar its bar is agentui's composer's: 22 by 4 points on a muted track inside a hairline."
+    ]
+  }
+}

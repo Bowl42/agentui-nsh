@@ -1,0 +1,17 @@
+{
+  "extends": "./.nsh/tsconfig.json",
+  "compilerOptions": {
+    // Type-check "agentui-nsh/ui" and "agentui-nsh" as the bundle resolves them (nsh.json
+    // "resolve"): the shims that take the ported components from the Rust crate, so a TSX prop
+    // a Rust component lacks fails here. The rest are .nsh/tsconfig.json's paths.
+    "paths": {
+      "agentui-nsh/ui": ["./ui.ts"],
+      "agentui-nsh": ["./components.ts"],
+      "nsh": ["./.nsh/types/nsh/index.d.ts"],
+      "nsh/*": ["./.nsh/types/nsh/*.d.ts"],
+      "*": ["./.nsh/types/*.d.ts"]
+    }
+  },
+  "include": ["./**/*.ts", "./**/*.tsx", "../src/**/*.ts", "../src/**/*.tsx"],
+  "exclude": ["./.nsh", "./out"]
+}

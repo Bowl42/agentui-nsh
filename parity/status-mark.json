@@ -1,0 +1,58 @@
+{
+  "source": "src/components/status-mark.tsx",
+  "status": "partial",
+  "differences": [
+    "A tooltip belongs to the mark. A containing row can receive focus separately (nsh-base 0.8.1 src/tooltip.rs:9-16)."
+  ],
+  "sourceStoryChecks": [
+    {
+      "story": "Default",
+      "coverage": "gallery/tests/status-stories.test.tsx: Default keeps the named connected mark in a 16pt box",
+      "status": "test"
+    },
+    {
+      "story": "Tones",
+      "status": "test",
+      "coverage": "gallery/tests/status-paint.test.tsx plus swift tests/status-pixels.swift: five actual native ink colors and dot/ring/diamond silhouettes in light and dark."
+    },
+    {
+      "story": "Grey",
+      "status": "test",
+      "coverage": "gallery/tests/status-paint.test.tsx plus swift tests/status-pixels.swift: achromatic pixels, equal warning-ring and destructive-diamond ink, stronger than neutral dots in both appearances."
+    },
+    {
+      "story": "Tooltip",
+      "status": "gap",
+      "coverage": "gallery/tests/status-paint.test.tsx checks the containing row and pointer exit. The hint belongs to the descendant trigger (nsh-base 0.8.1 src/tooltip.rs:9-16)."
+    },
+    {
+      "story": "Busy",
+      "status": "test",
+      "coverage": "gallery/tests/status-tones.test.tsx: Busy replaces the dot with a named busy spinner; gallery/tests/status-paint.test.tsx: unchanged native captures 700ms apart under reduced motion in both appearances."
+    },
+    {
+      "story": "InAList",
+      "coverage": "gallery/tests/status-stories.test.tsx: InAList includes each connection status in its actionable row name",
+      "status": "test"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/status_mark.rs",
+    "exports": [
+      "StatusMark"
+    ],
+    "face": [],
+    "evidence": [
+      "crates/agentui/tests/shell.rs",
+      "crates/agentui/tests/rows_shell.rs",
+      "gallery/tests/status-stories.test.tsx",
+      "gallery/tests/status-tones.test.tsx",
+      "gallery/tests/status-paint.test.tsx"
+    ],
+    "differences": [
+      "Busy is the ui Spinner (agentui's), its spin off with reduced motion, not the TSX library's Loading03 icon in a spinning view; it is hidden from accessibility (agentui's aria-hidden), the mark being the named busy image.",
+      "The hint belongs to the mark. Focusing a containing row does not focus its descendant trigger (nsh-base 0.8.1 src/tooltip.rs:9-16)."
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+// Source SearchResults keeps the toolbar field focused while moving and opening flat server results.
+import { test, open, expect } from "nsh/test";
+test("FilesViewer SearchResults: pending flat matches keep typing focus and open the chosen folder", async () => {
+  using app = await open("./fixtures/files-search.tsx", { platform: "macos", width: 900, height: 700 });
+  await app.press("role:button[Filter]");
+  await app.type("id:files-filter", "li");
+  expect(app.texts().join(" ")).toContain("Searching…");
+  await app.wait(400);
+  expect(app.count("role:treeitem")).toBe(2);
+  expect(app.accessibility("role:treeitem[lib]")!.expanded).toBe(undefined);
+  expect(app.accessibility("role:treeitem[lib]")!.selected).toBe(true);
+  expect(app.count("role:button[Filter]")).toBe(0);
+  expect(app.count("role:button[Sort by Name]")).toBe(0);
+  expect(app.texts().join(" ")).toContain("2 of 2 items");
+  await app.keyboard.press("down");
+  expect(app.accessibility("role:treeitem[public]")!.selected).toBe(true);
+  await app.keyboard.press("up");
+  await app.keyboard.press("enter");
+  expect(app.accessibility("id:opened-file")!.name).toBe("src/lib");
+  expect(app.count("id:files-filter")).toBe(0);
+  expect(app.count("role:treeitem[debounce.ts]")).toBe(1);
+  await app.press("role:button[Filter]");
+  await app.type("id:files-filter", "zzz");
+  await app.wait(400);
+  expect(app.texts()).toContain("No matches");
+  await app.keyboard.press("escape");
+  expect(app.count("role:treeitem[utils.ts]")).toBe(1);
+  await app.press("role:button[Back]");
+  expect(app.count("role:treeitem[public]")).toBe(1);
+});

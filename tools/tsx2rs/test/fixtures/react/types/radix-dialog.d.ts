@@ -1,0 +1,10 @@
+import type { ComponentProps, ReactElement } from "react";
+type Part<P = {}> = (props: ComponentProps<"div"> & P) => ReactElement;
+export const Root: (props: { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; children?: import("react").ReactNode }) => ReactElement;
+export const Trigger: Part<{ asChild?: boolean }>;
+export const Portal: (props: { children?: import("react").ReactNode }) => ReactElement;
+export const Close: Part<{ asChild?: boolean }>;
+export const Overlay: Part;
+export const Content: Part;
+export const Title: Part;
+export const Description: Part;

@@ -1,0 +1,73 @@
+{
+  "source": "src/components/plan-card.tsx",
+  "status": "partial",
+  "differences": [
+    "The plan uses Markdown or a body slot. Clamp previews twelve lines by default once the plan reaches twenty-four measured lines."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/plan-card.stories.tsx",
+    "stories": {
+      "Proposed": {
+        "status": "test",
+        "test": "gallery/tests/plan-keyboard.test.tsx: Proposed expands its Markdown above the ordered decision actions",
+        "evidence": "Also asserts the shifted Markdown title is a level-four accessibility heading."
+      },
+      "Accept": {
+        "status": "test",
+        "test": "gallery/tests/plan-keyboard.test.tsx: Accept restores keyboard activation to the decided plan row"
+      },
+      "Revise": {
+        "test": "gallery/tests/plan-card.test.tsx: plan revise and custom actions remain caller owned",
+        "coverage": "Pressing Revise updates caller-owned state and renders the Revised decision.",
+        "status": "test"
+      },
+      "Copy": {
+        "status": "test",
+        "test": "gallery/tests/plan-card.test.tsx: Copy acknowledges original plan Markdown"
+      },
+      "Actions": {
+        "status": "test",
+        "test": "gallery/tests/plan-card.test.tsx: Actions follow copy and invoke the caller once"
+      },
+      "Labels": {
+        "status": "test",
+        "test": "gallery/tests/plan-card.test.tsx: Labels replace proposal title choices and fold controls",
+        "evidence": "Checks default and custom lines · words labels. plan_card.rs tests singular and plural counts."
+      },
+      "Phone": {
+        "status": "test",
+        "test": "gallery/tests/plan-phone.test.tsx: Phone places Implement above Revise with full-width 44 point actions",
+        "evidence": "Headless iOS idiom geometry and acceptance pass; desktop native hosts explicitly skip this fixture. This is not iOS simulator verification."
+      },
+      "Dark": {
+        "status": "test",
+        "test": "gallery/tests/plan-card.test.tsx: Dark keeps the decision footer distinct from the card"
+      },
+      "Decided": {
+        "status": "test",
+        "test": "gallery/tests/plan-card.test.tsx: Decided rejected plan starts as one quiet disclosure"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/plan_card.rs",
+    "exports": [
+      "PlanCard"
+    ],
+    "face": [
+      "PlanCard"
+    ],
+    "evidence": [
+      "gallery/tests/plan-card.test.tsx",
+      "gallery/tests/plan-keyboard.test.tsx",
+      "gallery/tests/plan-phone.test.tsx",
+      "crates/agentui/tests/clamp.rs"
+    ],
+    "differences": [
+      "Labels are flat (status words, copy words, the fold's words); `onAccept`/`onRevise` given are `hasAccept`/`hasRevise`; a text meta is text, an element meta a slot.",
+      "Plans use Rust Markdown with headingOffset 3 or a supplied body slot. The default twelve-line preview folds from twenty-four measured lines.",
+      "The adapter evaluates line and word labels. Clamp supplies the default singular and plural forms, middle dot, chevron, closed fade and sticky reading bar with the localized collapse action."
+    ]
+  }
+}

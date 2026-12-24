@@ -1,0 +1,71 @@
+{
+  "source": "src/components/ui/menubar.tsx",
+  "status": "partial",
+  "differences": [
+    "An in-window toolbar holds the menu triggers. Arrow keys move between closed triggers. Hover and horizontal arrows switch open menus in current trigger order."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/navigation-menus.test.tsx exercises selection, closed traversal and direct hover and Right switching from File to View followed by Right wrapping back to File."
+    },
+    {
+      "story": "WithSubmenu",
+      "status": "test",
+      "evidence": "gallery/tests/direction-menu.test.tsx covers submenu entry and activation with RTL navigation."
+    },
+    {
+      "story": "WithCheckboxes",
+      "status": "not-planned",
+      "evidence": "The WithCheckboxes source play is outside the dedicated menubar fixtures. Shared menu item behavior is covered separately."
+    },
+    {
+      "story": "WithRadio",
+      "status": "not-planned",
+      "evidence": "The WithRadio source play is outside the dedicated menubar fixtures. Shared menu item behavior is covered separately."
+    },
+    {
+      "story": "WithIcons",
+      "status": "not-planned",
+      "evidence": "The WithIcons source play is outside the dedicated menubar fixtures. Shared menu item behavior is covered separately."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/menubar.rs",
+    "exports": [
+      "Menubar",
+      "MenubarCheckboxItem",
+      "MenubarGroup",
+      "MenubarItem",
+      "MenubarLabel",
+      "MenubarMenu",
+      "MenubarRadioGroup",
+      "MenubarRadioItem",
+      "MenubarSeparator",
+      "MenubarShortcut",
+      "MenubarSub",
+      "MenubarSubContent",
+      "MenubarSubTrigger",
+      "MenubarTrigger"
+    ],
+    "face": [
+      "Menubar",
+      "MenubarMenu",
+      "MenubarItem",
+      "MenubarSub",
+      "MenubarSubTrigger"
+    ],
+    "evidence": [
+      "gallery/tests/navigation-menus.test.tsx",
+      "crates/agentui/tests/shell.rs"
+    ],
+    "differences": [
+      "agentui's 14 parts, generated: a 32pt bar (nsh-base's Toolbar) of 24pt MenubarTriggers, each MenubarMenu holding its `trigger` over DropdownMenu. The TSX library had Menubar (`label`), MenubarMenu (`title`) and DropdownMenu's items re-exported.",
+      "The gallery uses the Rust Menubar and places each trigger directly in DropdownMenu. This avoids forwarding a trigger through two nested JS slots (nsh-core 0.8.1 src/core/slots.rs:19-21, 267-273).",
+      "A named toolbar hosts the triggers. Hover and horizontal arrows switch open menus and skip disabled triggers. Submenus own their navigation keys.",
+      "The desktop bar restores trigger focus on dismissal and yields focus to the incoming menu during a switch."
+    ]
+  }
+}

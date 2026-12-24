@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@/*": ["./src/*"],
+      "react": ["./types/react.d.ts"],
+      "react/jsx-runtime": ["./types/react-jsx-runtime.d.ts"],
+      "class-variance-authority": ["./types/class-variance-authority.d.ts"],
+      "clsx": ["./types/clsx.d.ts"],
+      "tailwind-merge": ["./types/tailwind-merge.d.ts"],
+      "lucide-react": ["./types/lucide-react.d.ts"],
+      "@radix-ui/react-slot": ["./types/radix-slot.d.ts"],
+      "@radix-ui/react-dialog": ["./types/radix-dialog.d.ts"],
+      "@radix-ui/react-dropdown-menu": ["./types/radix-dropdown-menu.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

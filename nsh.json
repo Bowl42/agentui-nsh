@@ -1,0 +1,6 @@
+{
+  "name": "agentui-nsh",
+  "version": "0.1.41",
+  "nsh": "=0.8.1",
+  "exports": {}
+}

@@ -1,0 +1,82 @@
+{
+  "source": "src/components/voice-mode.tsx",
+  "status": "partial",
+  "differences": [
+    "The caller supplies the audio state. Native controls report interruption, mute and end requests."
+  ],
+  "storyScenarios": [
+    {
+      "story": "voice-mode.stories.tsx:Listening",
+      "status": "test",
+      "evidence": "gallery/tests/voice-mode-stories.test.tsx: Listening shows a 192 point orb over named captions"
+    },
+    {
+      "story": "voice-mode.stories.tsx:Muted",
+      "status": "test",
+      "evidence": "gallery/tests/voice-mode-stories.test.tsx: Muted toggles its native checked state and status"
+    },
+    {
+      "story": "voice-mode.stories.tsx:Thinking",
+      "status": "test",
+      "evidence": "gallery/tests/voice-pulse.test.tsx: thinking pulses its disc without exposing Interrupt; thinking stays still with reduced motion. Native light/dark captures verify changing disc opacity and stationary rings."
+    },
+    {
+      "story": "voice-mode.stories.tsx:Speaking",
+      "status": "test",
+      "evidence": "gallery/tests/voice-mode-stories.test.tsx: Speaking orb interrupts and End calls the application"
+    },
+    {
+      "story": "voice-mode.stories.tsx:Connecting",
+      "status": "test",
+      "evidence": "gallery/tests/voice-pulse.test.tsx: connecting pulses its disc without exposing Interrupt; connecting stays still with reduced motion. Native light/dark captures verify changing disc opacity and stationary rings."
+    },
+    {
+      "story": "voice-mode.stories.tsx:OnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/voice-mode-phone.test.tsx: OnAPhone uses a 160 point orb (headless iOS only)"
+    },
+    {
+      "story": "voice-mode.stories.tsx:Bar",
+      "status": "test",
+      "evidence": "gallery/tests/voice-mode-stories.test.tsx: Bar is 56 points and retains only the latest caption"
+    },
+    {
+      "story": "voice-mode.stories.tsx:BarOnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/voice-mode-phone.test.tsx: BarOnAPhone hides the status word while it is still heard (headless iOS only)"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/voice_mode.rs",
+    "exports": [
+      "VoiceMode",
+      "VoiceModeOrb",
+      "VoiceModeStatus",
+      "VoiceModeCaptions",
+      "VoiceModeCaption",
+      "VoiceModeControls",
+      "VoiceModeButton",
+      "VoiceModeMute",
+      "VoiceModeEnd"
+    ],
+    "face": [
+      "VoiceMode"
+    ],
+    "evidence": [
+      "gallery/tests/voice-mode-stories.test.tsx",
+      "gallery/tests/voice-pulse.test.tsx",
+      "gallery/tests/voice-mode-phone.test.tsx",
+      "gallery/tests/media-parts.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's voice-mode: its composition (VoiceMode around VoiceModeOrb, VoiceModeStatus, VoiceModeCaptions of VoiceModeCaption, VoiceModeControls of VoiceModeMute and VoiceModeEnd); the TSX library's `captions`, `onEnd` and `children` props are the parts, as the fixture and the page now write them.",
+      "The orb's rings and disc are agentui's views scaled by `--voice-level` (a context of the level VoiceMode's style sets); the disc pulses while thinking or connecting; reduced motion keeps both still.",
+      "`interruptible`: the orb is a button that stops the agent only while the app gives `onInterrupt`, which Rust cannot see; the TSX face sets it.",
+      "Mute is agentui's aria-pressed: the button's selected state (nsh-base's toggled trigger), not the TSX library's checked state; the test reads it so.",
+      "On a phone the bar's status word is agentui's `sr-only`: clipped to a point, still the status screen readers hear; agentui names no orb that cannot interrupt (the TSX library named it by the status).",
+      "Test ids: VoiceModeOrb's disc is `<orb testID>:disc` (the TSX library's stable part id, port-only).",
+      "The bar measures overflow, reveals the latest line end and fades its leading edge. The panel masks its top edge. The theme supplies regular borders because forced colors and increased contrast are unavailable (nsh-core 0.8.1 src/platform.rs:420-481)."
+    ]
+  }
+}

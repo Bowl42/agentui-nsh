@@ -1,0 +1,74 @@
+{
+  "source": "src/components/ui/input-group.tsx",
+  "status": "partial",
+  "differences": [
+    "Add-ons follow child order. The application composes the input, controls and labels."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/input-group.test.tsx checks add-on focus forwarding and the behavior of group padding."
+    },
+    {
+      "story": "Large",
+      "status": "test",
+      "evidence": "gallery/tests/input-group-variants.test.tsx: large input group keeps a 44 point frame around its editable value"
+    },
+    {
+      "story": "States",
+      "status": "test",
+      "evidence": "gallery/tests/input-group.test.tsx: input group disabled editor dims the group but disabled Send does not"
+    },
+    {
+      "story": "WithAddons",
+      "status": "test",
+      "evidence": "gallery/tests/input-group-variants.test.tsx: input addons preserve field metadata and both ends focus the editor"
+    },
+    {
+      "story": "WithButtons",
+      "status": "test",
+      "evidence": "gallery/tests/input-group.test.tsx: input group addon buttons activate by keyboard"
+    },
+    {
+      "story": "WithKbd",
+      "status": "test",
+      "evidence": "gallery/tests/input-group-variants.test.tsx: keycap addons keep shortcuts visible and forward presses to their editors"
+    },
+    {
+      "story": "Textarea",
+      "status": "test",
+      "evidence": "gallery/tests/input-group.test.tsx: input group disabled editor dims the group but disabled Send does not — typing enables Send and its callback runs."
+    },
+    {
+      "story": "CodeEditor",
+      "status": "test",
+      "evidence": "gallery/tests/input-group-variants.test.tsx: code input group keeps header above multiline editor and footer below"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/input_group.rs",
+    "exports": [
+      "InputGroup",
+      "InputGroupAddon",
+      "InputGroupButton",
+      "InputGroupText",
+      "InputGroupInput",
+      "InputGroupTextarea"
+    ],
+    "evidence": [
+      "gallery/tests/input-group.test.tsx",
+      "gallery/tests/input-group-variants.test.tsx",
+      "gallery/tests/button-group-stories.test.tsx",
+      "gallery/tests/spinner-stories.test.tsx",
+      "gallery/tests/agent-launch-stories.test.tsx",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "Generated from agentui's input group: an add-on's press focuses the group's field through crate::text_input's field group (the field joins it where it is made; no DOM query); the group's classes read its field's state (disabled, invalid), its add-ons by `align` (block add-ons stack it) and a textarea.",
+      "Add-ons follow child order. Input insets and margins reflect adjacent parts, with direct Kbd children taking precedence over buttons. Icons scale with the group. Focused rich editors use the quiet border.",
+      "agentui's idiom in the fixtures and pages: the group follows its control's `disabled` and `invalid` (not the TSX group props), block add-ons stack it (no `multiline`), borders and `font-mono` are classes, `type=\"password\"` masks; Labels name fields with `htmlFor`/`id`; the field's description is not associated, and the group's own padding does not focus the field (agentui's add-ons do), each noted in the tests."
+    ]
+  }
+}

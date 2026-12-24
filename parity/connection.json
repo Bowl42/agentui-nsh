@@ -1,0 +1,79 @@
+{
+  "source": "src/components/connection.tsx",
+  "status": "partial",
+  "differences": [
+    "The interactive row includes its status and label in the button surface."
+  ],
+  "storyScenarios": [
+    {
+      "story": "connection.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/connection-details.test.tsx: Default selects a read-only connection with its whole name and recovery notice"
+    },
+    {
+      "story": "connection.stories.tsx:Addresses",
+      "status": "test",
+      "evidence": "gallery/tests/connection-details.test.tsx: Addresses offers expansion only for the clipped address and retains both copy actions"
+    },
+    {
+      "story": "connection.stories.tsx:NoMatch",
+      "status": "test",
+      "evidence": "gallery/tests/connection-stories.test.tsx: NoMatch displays caller words after filtering"
+    },
+    {
+      "story": "connection.stories.tsx:Loading",
+      "status": "test",
+      "evidence": "gallery/tests/connection-stories.test.tsx: Loading announces one loading state without an empty message"
+    },
+    {
+      "story": "connection.stories.tsx:Failed",
+      "status": "test",
+      "evidence": "gallery/tests/connection-stories.test.tsx: Failed displays the reason and retries exactly once"
+    },
+    {
+      "story": "connection.stories.tsx:OnAPhone",
+      "status": "test",
+      "evidence": "gallery/tests/connection-details.test.tsx: OnAPhone places the list above the selected details (headless iOS; native iOS unverified)"
+    },
+    {
+      "story": "connection.stories.tsx:DetailsStates",
+      "status": "test",
+      "evidence": "gallery/tests/connection-stories.test.tsx: DetailsStates distinguishes none, loading and unavailable"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/connection.rs",
+    "exports": [
+      "ConnectionCredential",
+      "ConnectionDetails",
+      "ConnectionDetailsField",
+      "ConnectionDetailsHeader",
+      "ConnectionList",
+      "ConnectionListItem",
+      "ConnectionNotice",
+      "ConnectionStatus",
+      "ConnectionTarget"
+    ],
+    "face": [
+      "ConnectionDetailsField",
+      "ConnectionDetailsHeader",
+      "ConnectionList",
+      "ConnectionNotice",
+      "ConnectionStatus"
+    ],
+    "evidence": [
+      "crates/agentui/tests/shell.rs",
+      "gallery/tests/connection-details.test.tsx",
+      "gallery/tests/connection-stories.test.tsx",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "agentui's API (generated): labels, reasons, errors, empty text, titles and descriptions are slots; the faces pass the TSX library's strings as texts, and `onRetry` given as the list's `hasRetry` (a component cannot tell whether the app handles an event: its Scope only emits, nsh-core 0.8.1 element/once.rs:49-54, and a JS function is no component prop type, only a Callback argument of a class member or module function, element/callback.rs:167-181, 473-489).",
+      "A list item is one button holding its label, its compact status and its reason (agentui's), the selected one on a muted fill; the TSX library's button held the label only, the status below it.",
+      "List and detail loading use a progress bar named by labels.loading with polite live announcements.",
+      "The address's copy is agentui's CopyButton with its own feedback; there is no written/failed line under the address and no `copied`/`copyFailed` labels. Expansion is offered while the address is cut (measured in the theme's mono font by crate::shell::text_cut) or expanded.",
+      "ConnectionNotice takes a `role` (default alert); the details header is a level-2 header; ConnectionCredential's content is children, not only a string."
+    ]
+  }
+}

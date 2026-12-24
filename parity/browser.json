@@ -1,0 +1,147 @@
+{
+  "source": "src/components/browser.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust owns tab and pane layout, pointer gestures, history and preview transitions. The host supplies page content and navigation callbacks."
+  ],
+  "storyReview": {
+    "source": "src/stories/browser.stories.tsx",
+    "stories": {
+      "Pages": {
+        "status": "covered",
+        "test": "gallery/tests/browser-pages.test.tsx: Browser Pages: seven page kinds expose their native viewer controls and facts"
+      },
+      "Navigate": {
+        "status": "covered",
+        "test": "gallery/tests/browser-navigate.test.tsx: Browser Navigate: file history retains tree state and modifier clicks open an adjacent tab"
+      },
+      "CloseTabs": {
+        "status": "covered",
+        "test": "gallery/tests/browser-close.test.tsx: Browser CloseTabs: Delete selects the next tab and closing the last removes the bar"
+      },
+      "Address": {
+        "test": "gallery/tests/browser.test.tsx: Browser Address: typed replacement normalizes rejects unsafe schemes and deduplicates history"
+      },
+      "PinnedTabs": {
+        "status": "gap",
+        "missing": "The implementation handles middle release. The fixture verifies pinned close guards and reordering. Middle-button closure remains unverified."
+      },
+      "LocalAddresses": {
+        "status": "covered",
+        "test": "gallery/tests/browser-integration.test.tsx: Browser LocalAddresses: host forms normalize through address input without navigation to the host"
+      },
+      "Live": {
+        "status": "covered",
+        "test": "gallery/tests/browser-media.test.tsx: Browser Live: two terminal appends reach the emulator without adding history"
+      },
+      "FilesOnly": {
+        "status": "covered",
+        "test": "gallery/tests/browser-integration.test.tsx: Browser FilesOnly: double opening selects the file without creating a page"
+      },
+      "ManyTabs": {
+        "status": "covered",
+        "test": "gallery/tests/browser-many.test.tsx: Browser ManyTabs: selected tabs reveal inside both scrolling edges; Browser ManyTabs phone close target extends fourteen points beyond its icon button"
+      },
+      "Panes": {
+        "status": "gap",
+        "missing": "Rust tests cover pointer reorder, split, resize and merge. Check the per-pane focus and tab names against the source."
+      },
+      "NarrowPanes": {
+        "status": "covered",
+        "test": "gallery/tests/browser-dock.test.tsx: Browser NarrowPanes: native compact switching retains page state across width changes; gallery/tests/browser-dock.native.js verifies one native WebView load across switching."
+      },
+      "MarkImage": {
+        "status": "covered",
+        "test": "gallery/tests/browser-media.test.tsx: Browser MarkImage: one source-coordinate edit returns its page and image dimensions"
+      },
+      "ImageNotMarkable": {
+        "status": "covered",
+        "test": "gallery/tests/browser-media.test.tsx: Browser ImageNotMarkable: zoom remains available without marking even with an app callback"
+      },
+      "PathIds": {
+        "status": "covered",
+        "test": "gallery/tests/browser-dock.test.tsx: Browser PathIds: native dock reorder and split retain opaque panel identifiers"
+      },
+      "DragFiles": {
+        "status": "gap",
+        "missing": "Internal drag gestures work in the Rust browser. System file drops arrive through FileDropEvent (nsh-core 0.8.1 src/element/events.rs:16-53). Exporting browser drag payloads to other apps is a separate interaction."
+      },
+      "OwnToolbar": {
+        "status": "covered",
+        "test": "gallery/tests/browser-integration.test.tsx: Browser OwnToolbar: custom view owns history while hidden native toolbar stays absent"
+      },
+      "NewTab": {
+        "status": "covered",
+        "test": "gallery/tests/browser-new-tab.test.tsx: Browser NewTab: opening focuses the empty address and preserves distinct recent histories; native pointer/keyboard light/dark screenshots verify the initial ring suppression and thin keyboard ring."
+      },
+      "EmptyStart": {
+        "test": "gallery/tests/browser.test.tsx: Browser NewTab and EmptyStart: start actions and suggested pages"
+      },
+      "TabCard": {
+        "status": "covered",
+        "test": "gallery/tests/browser-preview.test.tsx: Browser TabCard: hovering follows the tab and keyboard focus leaves cards closed"
+      },
+      "Empty": {
+        "test": "gallery/tests/browser.test.tsx: Browser Empty: no tab strip or navigation toolbar without pages or start content"
+      },
+      "EmptyWithActions": {
+        "test": "gallery/tests/browser.test.tsx: Browser EmptyWithActions: caller actions remain available without navigation"
+      },
+      "Viewers": {
+        "status": "gap",
+        "missing": "The embedded viewer delegates the download destination to the app."
+      },
+      "ViewerHistory": {
+        "status": "covered",
+        "test": "gallery/tests/browser-viewer-history.test.tsx: Browser ViewerHistory: image navigation restores its selected tile without duplicate title chrome"
+      },
+      "ViewerActions": {
+        "status": "covered",
+        "test": "gallery/tests/browser-viewer-actions.test.tsx: Browser ViewerActions: selected cells files and terminal management reach the caller"
+      },
+      "ViewersOnAPhone": {
+        "status": "covered",
+        "test": "gallery/tests/browser-viewers-phone.test.tsx: Browser ViewersOnAPhone: embedded toolbars fit and back targets retain phone touch room"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/browser.rs",
+    "exports": [
+      "Browser",
+      "BrowserToolbar",
+      "BrowserToolbarButton",
+      "BrowserTabBar",
+      "PageToolbar",
+      "StartPage",
+      "PaneSwitcher",
+      "BrowserPageView",
+      "use_browser",
+      "resolve_web_address",
+      "browser_file_from",
+      "BROWSER_FILE_TYPE"
+    ],
+    "face": [
+      "Browser",
+      "useBrowser"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/browser/model.rs (8 unit tests: state algebra, navigation/history, repeated visits, opaque path IDs, panes split/move/collapse, resolve_web_address, browser_file_from, path_of/address display)",
+      "crates/agentui/src/components/browser/gestures.rs (drop thirds, direction, redundant drops) and files_viewer.rs (middle release, disabled files and folders)",
+      "crates/agentui/tests/viewers.rs (BrowserToolbar & StartPage, BrowserTabBar & PaneSwitcher, BrowserPageView across 6 page kinds, Browser integration including headless pointer reorder, split, resize and cross-pane move)",
+      "gallery/tests/viewer-browser-gestures.test.tsx (held previews, opaque IDs, split, cross-bar insertion, center drop, minimum widths, keyboard, detached bar and adjacent file tabs)",
+      "gallery/tests: browser.test.tsx, browser-browsing, browser-close, browser-new-tab, browser-pinned, browser-many, browser-preview, browser-not-running, browser-pick, browser-dock, browser-dock-later, browser-navigate, browser-integration, browser-pages, browser-media, browser-viewer-actions, browser-viewer-history, browser-viewer-metadata, browser-tabbar-slot, browser-titlebar-appearance, remote-stories, shell-browser-titlebar, shell-phone-browser (browser-viewers-phone runs on iOS only, not yet verified; browser-drag-data tests the TSX helpers browserFileFrom/browserFileType, not the component)"
+    ],
+    "differences": [
+      "Rust responders measure tab cards and pane bounds in surface coordinates. Browser uses an adjustable Pane width handle with a 160pt minimum on either side (nsh-core 0.8.1 src/props.rs:33-151). The handle is hidden in stacked mode.",
+      "Middle release opens an enabled file in a new tab or closes an unpinned tab. A pointer entering with the button already held is ignored (nsh-platform-macos 0.8.1 src/input.rs:1145-1153, 1177-1181, 3268-3279, 3391-3411). The release guard has a Rust unit test. nsh-testing 0.8.1 src/module.rs:1180-1183 and src/agent.rs:1840-1848 provide position and secondary click but no middle-button injection.",
+      "Written by hand from agentui's browser.tsx, split across browser.rs and browser/{model,toolbar,tabs,pages,gestures}.rs.",
+      "Every tab and every history entry stays mounted (hidden styles) so native WebViews, inputs and scroll state survive tab switches, Back/Forward and narrow stacked pane switching; agentui mounts the current entry.",
+      "The tab bar reveals the active tab clear of the 32pt edge fade with ElementRef::measure(); the close button is a sibling after the role:tab view so its 14pt phone hit slop wins over the tab's press target. Tab keyboard shortcuts (Delete/Backspace, Ctrl+Shift+PageUp/PageDown, Ctrl+\\) are announced through the tab's accessibility hint (tabs.rs) (nsh-core 0.8.1 src/props.rs:281-332).",
+      "A flat renderTabBar host pairs with its Browser through external_bar_id. Split panes draw their own bars inside the Browser, returning to the caller host when collapsed.",
+      "Embedded viewers dispatch to the Rust viewers (MediaViewer, PdfViewer, TableViewer, TerminalViewer, CodeViewer, DiffBlock, FilesViewer) with history-only start slots, so non-folder viewers omit duplicate title chrome. FilesViewer emits OpenNewTab on middle or Ctrl/Cmd-click.",
+      "The TSX face keeps caller BrowserPage and ViewerFile objects across state round-trips, routes JSX slots (custom elements, previews, icons, pageActions, pageMenu, notRunningActions, PDF pages, remote surfaces) through renderPart/renderRemoteSurface, wires resolveInspect/writeCopy/reloadTab, and gives terminal pages a terminalRef with ANSI-stripped text."
+    ]
+  }
+}

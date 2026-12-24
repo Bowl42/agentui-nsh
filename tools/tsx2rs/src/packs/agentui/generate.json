@@ -1,0 +1,38 @@
+{
+  "$comment": "What the crate generates. only: React files of which only some components are generated yet; the rest of the file stays the TSX library's until the compiler lowers it. unregistered: components generated for Rust callers but not registered for TSX yet (the gallery keeps the TSX library's).",
+  "only": {
+    "src/components/ui/button.tsx": [
+      "Button"
+    ],
+    "src/components/viewer.tsx": [
+      "Viewer",
+      "ViewerToolbar",
+      "ViewerTool",
+      "ViewerBack",
+      "ViewerForward",
+      "ViewerTools",
+      "ViewerToolGroup",
+      "ViewerAddToChat",
+      "ViewerMenu",
+      "ViewerContent",
+      "ViewerStatusBar",
+      "ViewerActionBar",
+      "ViewerStatusButton",
+      "ViewerStatusText",
+      "ViewerStatusSeparator",
+      "ViewerEditButton",
+      "ViewerEditLabel",
+      "ViewerUnsupported",
+      "ViewerPath",
+      "ViewerDownload",
+      "ViewerStatusValue",
+      "ViewerFacts",
+      "ViewerSiblings",
+      "ViewerFrame",
+      "ViewerZoom",
+      "ViewerFilter",
+      "ViewerFind"
+    ]
+  },
+  "unregistered": {}
+}

@@ -1,0 +1,56 @@
+{
+  "source": "src/components/auth-page.tsx",
+  "status": "partial",
+  "differences": [
+    "Measured width switches the aside layout. The default titlebar height is 40pt."
+  ],
+  "storyScenarios": [
+    {
+      "story": "auth-page.stories.tsx:Wide",
+      "status": "test",
+      "evidence": "gallery/tests/auth-page-stories.test.tsx: Wide divides its measured width and keeps terms at the foot; light/dark native captures inspected."
+    },
+    {
+      "story": "auth-page.stories.tsx:Narrow",
+      "status": "test",
+      "evidence": "gallery/tests/auth-page-stories.test.tsx: Narrow hides the aside and retains the brand and form; light/dark native captures inspected."
+    },
+    {
+      "story": "auth-page.stories.tsx:Titlebar",
+      "status": "test",
+      "evidence": "gallery/tests/auth-titlebar.test.tsx: Titlebar keeps brand and switch below the native drag row"
+    },
+    {
+      "story": "auth-page.stories.tsx:TitlebarNarrow",
+      "status": "test",
+      "evidence": "gallery/tests/auth-titlebar.test.tsx: TitlebarNarrow keeps brand and switch below the native drag row"
+    },
+    {
+      "story": "auth-page.stories.tsx:ErrorAfterSending",
+      "status": "test",
+      "evidence": "gallery/tests/auth-page-stories.test.tsx: ErrorAfterSending retains fields and their height through validation and mode changes. A native window replaces the source onboarding portal; application validation keeps email/password values and the 32pt input after both errors."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/auth_page.rs",
+    "exports": [
+      "AuthPage"
+    ],
+    "face": [
+      "AuthPage"
+    ],
+    "evidence": [
+      "crates/agentui/tests/shell.rs",
+      "gallery/tests/auth-page-stories.test.tsx",
+      "gallery/tests/auth-titlebar.test.tsx"
+    ],
+    "differences": [
+      "agentui's API (generated): `title`, `description`, `brand`, `switchTo` and `terms` are slots; the face wraps a string title or description in a Text and passes `aside.children` as `asideChildren`. The face types an aside title or description as a string, as the TSX library's AuthPageAside did.",
+      "`titlebarHeight` defaults to 40 (agentui's), not 52; the gallery's fixtures give 52.",
+      "Part test ids (`<id>:titlebar`, `:aside`, `:main`, `:top`, `:form`, `:terms`) only with a `testID` (the TSX library used `auth:` without one); the terms row exists only when `terms` is given.",
+      "Wide (768pt and up) is agentui's two-column grid; the top row keeps the brand's place hidden while the aside shows it; the narrow form card has agentui's 1pt foreground/10 ring; the aside's padding is 24pt narrow, 32pt wide.",
+      "The form title is a level-1 header and the aside title a level-2 one; the page fills its box (`min-h-full`, not the TSX library's `min-h-96`)."
+    ]
+  }
+}

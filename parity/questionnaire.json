@@ -1,0 +1,91 @@
+{
+  "source": "src/components/ui/questionnaire.tsx",
+  "status": "partial",
+  "differences": [
+    "Answers are keyed by question. The adapter converts the item data and reports the answer record."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/questionnaire.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire.test.tsx: Questionnaire Default: arrow selection stays, multiple answers submit"
+      },
+      "Validation": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire.test.tsx: Questionnaire Validation: required error, inline Other and optional skip"
+      },
+      "Decline": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire.test.tsx: Questionnaire Decline: required exit stays left and submits nothing"
+      },
+      "Advance": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire.test.tsx: Questionnaire Advance: click advances, number shortcuts do not submit last"
+      },
+      "InDialog": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire.test.tsx: Questionnaire InDialog: opens with named first question"
+      },
+      "DisabledChoice": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire.test.tsx: Questionnaire DisabledChoice: disabled plan cannot be selected"
+      },
+      "InCard": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire-composition.test.tsx: InCard keeps progress in the header and submits both required answers"
+      },
+      "NoDescription": {
+        "status": "test",
+        "test": "gallery/tests/questionnaire-composition.test.tsx: NoDescription has three choices and no single-question progress"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/questionnaire.rs",
+    "exports": [
+      "Questionnaire",
+      "QuestionnaireActions",
+      "QuestionnaireChoice",
+      "QuestionnaireChoiceDescription",
+      "QuestionnaireChoices",
+      "QuestionnaireDecline",
+      "QuestionnaireDescription",
+      "QuestionnaireError",
+      "QuestionnaireInput",
+      "QuestionnaireItem",
+      "QuestionnaireNavigation",
+      "QuestionnaireNext",
+      "QuestionnairePrevious",
+      "QuestionnaireProgress",
+      "QuestionnaireSkip",
+      "QuestionnaireSubmit",
+      "QuestionnaireTitle"
+    ],
+    "face": [
+      "Questionnaire",
+      "QuestionnaireNavigation"
+    ],
+    "evidence": [
+      "crates/agentui/tests/questionnaire.rs",
+      "gallery/tests/questionnaire.test.tsx",
+      "gallery/tests/questionnaire-navigation.test.tsx",
+      "gallery/tests/questionnaire-composition.test.tsx",
+      "gallery/tests/request-question.test.tsx",
+      "gallery/tests/display-notes.test.tsx",
+      "gallery/tests/composer-takeover-questions.test.tsx",
+      "gallery/tests/conversation-display.test.tsx"
+    ],
+    "differences": [
+      "The questions are given in order (`items`: name, required, multiple); agentui's primitive finds them in the DOM. Answers are a list of `{ name, values }`; the TSX face turns them into a record by question, as the TSX library's.",
+      "Every question is made once and hidden while it is not the current one (agentui's `hidden`/`inert` fieldset), so a field keeps its words through Previous.",
+      "Choices are nsh-base's Radio (one answer, one Tab stop for the question's radios) or Checkbox (several) at agentui's look; Other is a row holding a text field, led by the key after the choices before it, which focuses it.",
+      "agentui's advance on a chosen single option (150 ms, then Enter's way) is a timer on the choice's change, not a synthetic key; arrows, the last question and `advance` false do not advance.",
+      "Errors are the primitive's: \"Choose an answer to continue.\" (required) or \"Choose an answer or skip this question.\" (optional, neither answered nor skipped); Next waits on either. `requiredLabel` per item is port-only (the face says the TSX library's `labels.required(name)`).",
+      "Previous, Skip, Next and Submit are components showing where they apply; labels are a `label` prop. QuestionnaireNavigation's Decline shows with `declinable` (the face sets it from `onDecline`); `showProgress` is port-only, the TSX library's.",
+      "Inside an AgentRequest (`request_questionnaire_layout`) the compact layout is agentui's AgentRequestContent's: 14pt title, 13pt rows bleeding 8 points, grey numbers bold once checked, a checkbox after the number.",
+      "iOS is not yet verified."
+    ]
+  }
+}

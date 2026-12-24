@@ -1,0 +1,161 @@
+{
+  "source": "src/components/files-viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust owns file navigation, selection and filtering. Grid mode uses VirtualGrid cells."
+  ],
+  "storyReview": {
+    "source": "src/stories/files-viewer.stories.tsx",
+    "stories": {
+      "List": {
+        "status": "covered",
+        "test": "gallery/tests/files-list.test.tsx: FilesViewer List: nested selection counts changes and traverses parent disclosure"
+      },
+      "Sort": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer Sort: size order reverses while folders remain first"
+      },
+      "Filter": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer Filter: matches open their ancestors and Escape restores the tree"
+      },
+      "Grid": {
+        "status": "covered",
+        "test": "gallery/tests/files-modes.test.tsx: FilesViewer Grid and DisabledTiles: spatial focus skips disabled files and opens the selected file"
+      },
+      "Columns": {
+        "status": "covered",
+        "test": "gallery/tests/files-columns.test.tsx: FilesViewer Columns: folder keys reveal loading and fold ancestors beside the preview"
+      },
+      "Gallery": {
+        "status": "covered",
+        "test": "gallery/tests/files-modes.test.tsx: FilesViewer Gallery: caller preview gives way to file facts and Enter opens"
+      },
+      "GalleryInAFolder": {
+        "status": "covered",
+        "test": "gallery/tests/files-modes.test.tsx: FilesViewer GalleryInAFolder: nested selection shows siblings and Back selects each parent"
+      },
+      "AppOrder": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer AppOrder: descriptions and None restore caller order"
+      },
+      "DescriptionGivesWay": {
+        "status": "covered",
+        "test": "gallery/tests/files-columns.test.tsx: FilesViewer DescriptionGivesWay: description yields width before the filename"
+      },
+      "Groups": {
+        "status": "covered",
+        "test": "gallery/tests/files-groups.test.tsx: FilesViewer Groups: group headings describe rows and restart grid rows across view changes"
+      },
+      "Loading": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer Loading: opening an unloaded folder exposes a disabled loading row"
+      },
+      "OpenFolders": {
+        "status": "covered",
+        "test": "gallery/tests/files-columns.test.tsx: FilesViewer OpenFolders: Enter opens a folder while Right keeps native disclosure"
+      },
+      "SearchResults": {
+        "status": "covered",
+        "test": "gallery/tests/files-search.test.tsx: FilesViewer SearchResults: pending flat matches keep typing focus and open the chosen folder"
+      },
+      "Disabled": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer Disabled: pointer and arrow navigation skip disabled folders"
+      },
+      "LongColumn": {
+        "status": "covered",
+        "test": "gallery/tests/files-columns.test.tsx: FilesViewer LongColumn: End and Home recycle distant folders and keep keyboard focus"
+      },
+      "LongListInView": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer LongListInView: repeated arrows keep selected rows within the padded viewport"
+      },
+      "PickedInViewAcrossViews": {
+        "status": "covered",
+        "test": "gallery/tests/files-reveal.test.tsx: FilesViewer PickedInViewAcrossViews: a distant selected file remains visible across all modes"
+      },
+      "SortTiesByName": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer SortTiesByName: equal sizes and dates stay alphabetical in either direction"
+      },
+      "ColumnsByData": {
+        "status": "covered",
+        "test": "gallery/tests/files-level.test.tsx: FilesViewer ColumnsByData: only supplied metadata columns appear and align with their rows"
+      },
+      "FoldersOnly": {
+        "status": "covered",
+        "test": "gallery/tests/files-stories.test.tsx: FilesViewer FoldersOnly: no empty metadata columns or dash placeholders"
+      },
+      "DisabledTiles": {
+        "status": "covered",
+        "test": "gallery/tests/files-modes.test.tsx: FilesViewer Grid and DisabledTiles: spatial focus skips disabled files and opens the selected file"
+      },
+      "CountLevel": {
+        "status": "covered",
+        "test": "gallery/tests/files-level.test.tsx: FilesViewer CountLevel: nested changes do not affect the top-level item count"
+      },
+      "LevelFilter": {
+        "status": "covered",
+        "test": "gallery/tests/files-level.test.tsx: FilesViewer LevelFilter: a normalized prefix filters only its column and global search takes precedence"
+      },
+      "LevelFilterList": {
+        "status": "covered",
+        "test": "gallery/tests/files-level.test.tsx: FilesViewer LevelFilterList: normalized prefixes filter one level and global search overrides it"
+      },
+      "FlatList": {
+        "status": "covered",
+        "test": "gallery/tests/files-flat.test.tsx: FilesViewer FlatList: click opens loading data and Left Backspace and Enter preserve focus"
+      },
+      "ColumnsResize": {
+        "status": "covered",
+        "test": "gallery/tests/files-columns.test.tsx: FilesViewer ColumnsResize: keyboard steps bounds reset and selection remain independent; gallery/tests/files-resize-cancel.test.tsx: FilesViewer ColumnsResize: cancelled pointer movement restores the original width"
+      },
+      "ColumnWidthsControlled": {
+        "status": "covered",
+        "test": "gallery/tests/files-columns.test.tsx: FilesViewer ColumnWidthsControlled: keyboard requests a width without changing caller-owned geometry"
+      },
+      "NoResizeOutsideColumns": {
+        "status": "covered",
+        "test": "gallery/tests/files-modes.test.tsx: FilesViewer NoResizeOutsideColumns: list grid and gallery have no resize separators"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/files_viewer.rs",
+    "exports": [
+      "FilesViewer"
+    ],
+    "face": [
+      "FilesViewer"
+    ],
+    "evidence": [
+      "crates/agentui/src/viewers/files.rs (unit tests: folders first and the sorts, rows under open folders and filtered, a level's prefix, groups, the index, counts, icons, short forms, labels)",
+      "crates/agentui/tests/viewers.rs (the list: order, facts, a press, the arrows, Enter, folding, a loading row, sorting by a header; the filter and No matches; the grid's Enter; the gallery's arrows; the columns: a folder's column beside, Right into it, a file's preview, a border dragged up to what the others leave)",
+      "gallery/tests/viewer-collections.test.tsx",
+      "gallery/tests/files-flat.test.tsx",
+      "gallery/tests/files-list.test.tsx",
+      "gallery/tests/files-modes.test.tsx",
+      "gallery/tests/files-search.test.tsx",
+      "gallery/tests/files-columns.test.tsx",
+      "gallery/tests/files-resize-cancel.test.tsx",
+      "gallery/tests/files-groups.test.tsx",
+      "gallery/tests/files-level.test.tsx",
+      "gallery/tests/files-reveal.test.tsx",
+      "gallery/tests/files-stories.test.tsx",
+      "gallery/tests/folder-columns.test.tsx",
+      "gallery/tests/viewer-labels.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's files-viewer.tsx (FilesViewer, FilesColumns, FilesGallery, FilePreview pinned to their source hashes); its model is crate::viewers::files. The list is nsh's virtualized list keyed by row, the grid the crate's VirtualGrid, the columns a virtualized list each, kept by folder.",
+      "agentui focuses the picked row by querySelectorAll and a MutationObserver; here each file's element registers by id while it exists, and a row made after a key picked it focuses itself as it is laid out. A press focuses the pressed file (a browser's for an element with a tab stop). A double click is a press's click count, a column border's too: the border takes presses as nsh-base's ResizeHandle does (an empty press handler beside the touch responder, which keeps the drag), and while it has the focus the columns' own keys give way to its arrows (agentui's closest(files-column-resize)).",
+      "In the grid the VirtualGrid's cell takes the press and the focus, its FocusKey picking the file; the tile hears the press going down, for a double click. A list row is made again only when its own row changes (opened, its depth), not with every pick. The list and each column are padded 4 points around their rows (agentui's p-1, the list's content padding, scrolled with them); the list keeps the picked row 8 points in from either edge as it moves (agentui's align auto and scrollPaddingEnd); switching to the list centres it. A number column's sort button is as wide as its name, at its column's end (agentui's inline-flex button). The grid is a listbox (VirtualGrid's role); the gallery's strip brings the shown tile into view, as near as it takes (agentui's scrollIntoView nearest).",
+      "A column's border is 9 points to take it by (agentui's 1px border and its after:-inset-x-1) over the border, the line drawn inside it; dragging sets the column's width live, kept on release, Escape puts it back.",
+      "Group headings are hidden from assistive technology as agentui's (aria-hidden); their files say their group in their description.",
+      "The adapter formats file counts, folder names, status, times and sizes with live arguments. Pending function labels are empty until the asynchronous reply (nsh-core 0.8.1 src/element/callback.rs:227-237,269-294). fileProps is supported from Rust (FileElementProps: accessibility_label, accessibility_description, test_id, style, on_press with preventDefault, on_focus) and TSX (fileAttrs + FilePress/FileFocus events). RTL arrow mapping (logical_key swapping left/right and shift+left/right, inverted resize drag delta, and 180° rotated directional arrows) follows nsh_core::element::layout_rtl(). Opening the filter focuses ViewerFilter via TextInputMethods. A TSX node in a file comes back through renderPart; preview through renderPreview, previews listing the files it shows something for. Port-only automation ids: file-row:<id>, file-tile:<id>, files-header, files-filter, files-preview, files-gallery, files-gallery-path, files-strip, files-columns, files-column, file-column:<id>, files-column-resize, files-size:<id>, files-viewer-group, -name, -changes, -description, -empty, file-status.",
+      "files is a FileList (the app's Vec<ViewerFile> in an Rc, compared by pointer then items; From<Vec<ViewerFile>>): handing it to the viewer and the viewer's memo share it, not copying 10,000 items. Icons' sources carry their natural size (24 points, read once from the markup), so nsh-core no longer parses each icon's SVG per mount. Measured interleaved (release, load 37, median of 5): mount 6.81 to 6.00 (icon sizes) to 5.59 ms against 1.2 ms for nsh's list alone; sorted by size unchanged within noise (4.2 / 4.4 ms).",
+      "Tests changed to assert agentui's, each with a note: files-columns' Columns at agentui's story width (600; at 900 the three columns and the preview fit, so agentui folds none); files-groups reads the headings as text (aria-hidden); files-level's size header ends where the values end (a button as wide as its name); files-stories' LongListInView keeps rows inside agentui's 4-point padding, AppOrder's None is the More menu's radio item. The groups and stories fixtures keep the pick (agentui's selected and onSelect are required) and the app's order (defaultSort null), as agentui's stories."
+    ]
+  }
+}

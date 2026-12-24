@@ -1,0 +1,78 @@
+{
+  "source": "src/components/clamp.tsx",
+  "status": "partial",
+  "differences": [
+    "The fold appears at twice the requested lines. ClampScroll supplies the sticky reading bar. The adapter maps count formatters and inverted ink."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/clamp-stories.test.tsx: Default counts all lines and words and returns to six lines"
+    },
+    {
+      "story": "Surfaces",
+      "status": "test",
+      "evidence": "gallery/tests/bubble-block.test.tsx: Surfaces block bubbles measure fold controls and preserve ink in light/dark"
+    },
+    {
+      "story": "Labels",
+      "status": "test",
+      "evidence": "gallery/tests/clamp-stories.test.tsx: Labels retains functional counts and custom expand collapse words"
+    },
+    {
+      "story": "Controlled",
+      "status": "test",
+      "evidence": "gallery/tests/clamp-stories.test.tsx: Controlled fold reports the requested state to its owner once"
+    },
+    {
+      "story": "FocusInside",
+      "status": "gap",
+      "evidence": "Clamp expands on focus entering its content. Tab traversal to a link already beyond the clip remains unverified."
+    },
+    {
+      "story": "WiderWhenLong",
+      "status": "test",
+      "evidence": "gallery/tests/clamp-layout.test.tsx: WiderWhenLong recounts replaced content and keeps a single footer through width feedback"
+    },
+    {
+      "story": "CutFromTwice",
+      "status": "test",
+      "evidence": "crates/agentui/tests/clamp.rs: cut_only_from_twice_its_lines checks eleven lines shown whole and twelve cut to six."
+    },
+    {
+      "story": "CutAsItMounts",
+      "status": "test",
+      "evidence": "gallery/tests/clamp-layout.test.tsx: CutAsItMounts bounds the first presented content before counting lines"
+    },
+    {
+      "story": "LengthNarrow",
+      "status": "test",
+      "evidence": "gallery/tests/clamp-stories.test.tsx: LengthNarrow moves the complete word count below the clipped first line"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/clamp.rs",
+    "exports": [
+      "Clamp"
+    ],
+    "face": [
+      "Clamp"
+    ],
+    "evidence": [
+      "crates/agentui/tests/clamp.rs",
+      "gallery/tests/clamp-stories.test.tsx",
+      "gallery/tests/clamp-layout.test.tsx",
+      "gallery/tests/find-folds.test.tsx",
+      "gallery/tests/scroller-clamped.test.tsx",
+      "gallery/tests/scroller-content.test.tsx"
+    ],
+    "differences": [
+      "Text content is `text` (its words counted), other content children with `plain` for the count (the TSX library's `text`); the face passes string children as text.",
+      "The adapter formats line and word labels using the measured count and source text. It passes linesLabel and wordsLabel to Rust.",
+      "The adapter passes inverted ink from the surrounding bubble to Clamp.",
+      "ClampScroll supplies viewport geometry for the sticky reading bar and progress. The clipped content stays mounted. The footer appears from twice the requested line count."
+    ]
+  }
+}

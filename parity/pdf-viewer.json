@@ -1,0 +1,43 @@
+{
+  "source": "src/components/pdf-viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "Find uses supplied or extracted page text. Matching inline strings show highlights and custom views use page-level feedback. Native PDF display uses a WebView."
+  ],
+  "storyReview": {
+    "source": "src/stories/pdf-viewer.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "covered",
+        "test": "crates/agentui/tests/viewers.rs: a_pdf_goes_from_page_to_page_fits_and_finds and pdf_viewer_finds_text_in_app_page_content_views"
+      },
+      "Native": {
+        "status": "gap",
+        "missing": "The WebView displays the PDF. Page selection through URL fragments on macOS remains unverified."
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/pdf_viewer.rs",
+    "exports": [
+      "PdfViewer"
+    ],
+    "face": [
+      "PdfViewer"
+    ],
+    "evidence": [
+      "crates/agentui/src/components/pdf_viewer.rs (unit test: matches across pages, the platform viewer's address, an inline PDF's page, labels)",
+      "crates/agentui/tests/viewers.rs (facts, fitted to the width, Next page, the rail, find stepping across pages, Close find)",
+      "gallery/tests/pdf-pages.test.tsx",
+      "gallery/tests/pdf-viewer-stories.test.tsx",
+      "gallery/tests/viewer-labels.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's pdf-viewer.tsx (pinned to its source hash). With only a src: nsh's web view, told the page and zoom by the address (agentui's iframe); an inline data: PDF is an HTML page embedding it (the TSX library's pdfInlineDocument).",
+      "Find marks the page text and inline string content matching the search layer. Opaque page views retain match counts, navigation, a page ring and find context. Arbitrary child text has no range geometry for inline highlights (nsh-core 0.8.1 src/element/element_ref.rs:322-359,637-650).",
+      "The pages: a vertical scroll holding a horizontal one (nsh's scroll views scroll one way (nsh-core-0.8.1 src/element/host.rs:321-322 `scroll()` vertical, :962-963 `Scroll::horizontal`)), each page at its size times the scale, its content at 100% scaled from its top left (agentui's CSS zoom). The rail shows where there are pages and the room is 32rem (agentui's @lg container query). The page across the top third is the page shown.",
+      "The pages' role is a region (nsh has no document role: nsh-core-0.8.1 src/props.rs:33-151, AccessibilityRole). Keys: Cmd or Ctrl+F while the focus is in it; + − 0 on the pages. The adapter formats page and match labels. Pending function labels are empty until the asynchronous reply (nsh-core 0.8.1 src/element/callback.rs:227-237,269-294). A page's JSX content or thumbnail comes back through renderPart. Port-only: onLoad (the platform viewer's), automation ids pdf-pages, pdf-page:<index>, pdf-text:<index>, pdf-find, pdf-page-status, pdf-document, pdf-viewer-rail."
+    ]
+  }
+}

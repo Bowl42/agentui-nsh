@@ -1,0 +1,39 @@
+{
+  "source": "src/components/chip.tsx",
+  "status": "partial",
+  "differences": [
+    "Chip accepts a leading thumbnail and composes ChipDetail and ChipList with child content."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Variants",
+      "status": "test",
+      "evidence": "gallery/tests/chip.test.tsx: chip variants keep 24pt default and 28pt medium heights"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/chip.rs",
+    "exports": [
+      "Chip",
+      "ChipDetail",
+      "ChipList"
+    ],
+    "face": [
+      "Chip"
+    ],
+    "evidence": [
+      "gallery/tests/chip.test.tsx",
+      "gallery/tests/composer-chip-widths.test.tsx",
+      "gallery/tests/markdown-app-links.test.tsx",
+      "gallery/tests/markdown-inline-adornments.test.tsx",
+      "gallery/tests/media-parts.test.tsx",
+      "crates/agentui/tests/ui_primitives.rs"
+    ],
+    "differences": [
+      "Generated from agentui's chip: its cva variants and sizes as enums, ChipDetail and ChipList as parts.",
+      "agentui's composition: an icon and a detail are its children (`<Chip><Icon/>name<ChipDetail>..</ChipDetail></Chip>`); the TSX face places the TSX library's `icon` and `detail` props as those children.",
+      "The thumbnail prop insets the cropped image by 4pt. Icons inherit muted ink, dark mode adds a 15% foreground inset ring and ChipDetail shrinks before the name. Caller-rendered images supply their styling."
+    ]
+  }
+}

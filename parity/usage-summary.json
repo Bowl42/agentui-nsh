@@ -1,0 +1,58 @@
+{
+  "source": "src/components/usage-summary.tsx",
+  "status": "partial",
+  "differences": [
+    "An empty or unknown summary is a disabled button named by the totals."
+  ],
+  "storyScenarios": [
+    {
+      "story": "usage-summary.stories.tsx:Default",
+      "status": "test",
+      "evidence": "gallery/tests/usage-summary-stories.test.tsx: Default keeps units separate and discloses unknown, missing and provenance"
+    },
+    {
+      "story": "usage-summary.stories.tsx:Running",
+      "status": "test",
+      "evidence": "gallery/tests/usage-summary-stories.test.tsx: Running announces partial totals"
+    },
+    {
+      "story": "usage-summary.stories.tsx:Unknown",
+      "status": "test",
+      "evidence": "gallery/tests/usage-summary-stories.test.tsx: Unknown is never zero and has no disclosure action"
+    },
+    {
+      "story": "usage-summary.stories.tsx:Empty",
+      "status": "test",
+      "evidence": "gallery/tests/usage-summary-stories.test.tsx: Empty explicitly says no usage yet"
+    },
+    {
+      "story": "usage-summary.stories.tsx:InATurnsDetails",
+      "status": "test",
+      "evidence": "gallery/tests/usage-summary-stories.test.tsx: InATurnsDetails opens rows with completeness labels"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/usage_summary.rs",
+    "exports": [
+      "UsageSummary",
+      "UsageSummaryRows"
+    ],
+    "face": [
+      "UsageSummary",
+      "UsageSummaryRows"
+    ],
+    "evidence": [
+      "crates/agentui/tests/usage_summary.rs",
+      "crates/agentui/tests/conversation_parts.rs",
+      "gallery/tests/usage-summary-stories.test.tsx",
+      "gallery/tests/viewer-labels.test.tsx"
+    ],
+    "differences": [
+      "The summary is always agentui's button, disabled without details (the TSX library showed static text): a summary that is unknown or empty is a disabled button named by its totals.",
+      "The adapter resolves labels.about in row order. A row list can override the inherited formatter and unnamed rows pass an empty string.",
+      "UsageSummaryRows' `labels` are a PartialUsageSummaryLabels set one by one over the summary's (agentui's `{ ...inherited, ...labels }`; tests/usage_summary.rs).",
+      "A row's explanation is crate::ui::popover with a labelled body, no popover title; its trigger is an extra-small ghost icon button named `labels.about(row)`."
+    ]
+  }
+}

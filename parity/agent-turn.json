@@ -1,0 +1,400 @@
+{
+  "source": "src/components/agent-turn.tsx",
+  "status": "partial",
+  "differences": [
+    "Part records carry text or named slots. Nested attempts use parent ids. At twelve measured lines Clamp previews six lines of a steer with a fade and offers a sticky collapse control while reading."
+  ],
+  "sourceStoryChecks": {
+    "source": "src/stories/agent-turn.stories.tsx",
+    "stories": {
+      "Steered": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: Steered separates before and after work durations"
+      },
+      "SteerOnTheGrid": {
+        "status": "test",
+        "test": "gallery/tests/turn-steering.test.tsx: SteerOnTheGrid caps the steer at nine columns and aligns it with the turn"
+      },
+      "SteerAsUserMessage": {
+        "status": "test",
+        "test": "gallery/tests/turn-steering.test.tsx: SteerAsUserMessage shows eleven lines whole and expands six lines to twelve"
+      },
+      "SteeredTwice": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: SteeredTwice has no empty work segment between consecutive steers"
+      },
+      "SteeredRunning": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: SteeredRunning counts elapsed time from the latest steer"
+      },
+      "Superseded": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: Superseded supports pointer, Enter and Space while mounting only expanded detail",
+        "difference": "Native nested attempts have their own work disclosure, so agentTurnFolds also returns attempt:work to reveal the target."
+      },
+      "SupersededDeferred": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: SupersededDeferred requests once on first expansion and shows loading"
+      },
+      "SupersededFailed": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: SupersededFailed retries the missing attempt and clears its alert"
+      },
+      "Done": {
+        "status": "test",
+        "test": "gallery/tests/turn-failures.test.tsx checks unresolved failures. gallery/tests/turn-merged-edits.test.tsx covers merged edits."
+      },
+      "SoleStep": {
+        "status": "todo",
+        "todo": "Match the source single-action summary without an extra group heading."
+      },
+      "RunOpened": {
+        "status": "test",
+        "test": "gallery/tests/turn-steps-run-opened.test.tsx and gallery/tests/turn-merged-edits.test.tsx cover exploration and merged edits."
+      },
+      "Running": {
+        "status": "todo",
+        "todo": "Show the latest completed action separately from the folded live-run summary."
+      },
+      "RunningLink": {
+        "status": "todo",
+        "todo": "Verify live target activation independently of folding."
+      },
+      "RunningReconnecting": {
+        "status": "test",
+        "test": "gallery/tests/turn-state-stories.test.tsx: RunningReconnecting suspends the command spinner before and after opening detail"
+      },
+      "CommandOpened": {
+        "status": "todo",
+        "todo": "gallery/tests/turn-output-stories.test.tsx checks exact command copying. Verify the last four lines in the open command preview.",
+        "test": "gallery/tests/agent-turn.test.tsx: tool output opens with its last lines and reveals earlier output",
+        "coverage": "The last-output view exposes an earlier-lines action that reveals the complete output."
+      },
+      "CommandActions": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: CommandActions copies the exact command and expands independently"
+      },
+      "ExploredOpened": {
+        "status": "todo",
+        "todo": "Verify repeated reads collapse to a single basename row in the exploration subgroup.",
+        "tests": [
+          "gallery/tests/turn-exploration.test.tsx: consecutive exploration opens six native rows beneath one summary",
+          "gallery/tests/turn-merged-edits.test.tsx: merged edits keep one row and expand sorted diff hunks"
+        ]
+      },
+      "EditDiffAll": {
+        "status": "test",
+        "test": "gallery/tests/turn-merged-edits.test.tsx: merged edits keep one row and expand sorted diff hunks"
+      },
+      "DescribeCommand": {
+        "status": "todo",
+        "todo": "Extend the helper tests to the source shell quoting, pipeline and script cases.",
+        "test": "gallery/tests/agent-turn.test.tsx: turn source helper preserves shell intent",
+        "coverage": "Read, search and ordinary run intent are checked with fictional commands."
+      },
+      "TextBetweenRuns": {
+        "status": "todo",
+        "todo": "Assert paragraph spacing between independently folded runs."
+      },
+      "Moments": {
+        "status": "todo",
+        "todo": "Reproduce the sequence of changing live actions and reasoning moments."
+      },
+      "Streamed": {
+        "status": "test",
+        "test": "gallery/tests/turn-stream-retention.test.tsx: Streamed retains an opened run through appended actions and completion"
+      },
+      "StreamedInScroller": {
+        "status": "test",
+        "test": "gallery/tests/turn-stream-scroller.test.tsx: StreamedInScroller folds untouched work without moving the final answer"
+      },
+      "WaitingStoppedFailed": {
+        "status": "test",
+        "test": "gallery/tests/turn-state-stories.test.tsx: WaitingStoppedFailed retains action details and terminal duration labels"
+      },
+      "Phone": {
+        "status": "todo",
+        "todo": "Validate phone idiom sizes and hidden optional work metadata on a native mobile run."
+      },
+      "StepsCollapsed": {
+        "status": "test",
+        "test": "gallery/tests/turn-failures.test.tsx: StepsCollapsed exposes unresolved failures on the closed work title",
+        "coverage": "The work title keeps its own accessible name and a failure description; a separate medium-weight badge aligns to the trailing edge and title center, disappears on opening and returns on closing."
+      },
+      "StepsOpened": {
+        "status": "test",
+        "test": "gallery/tests/turn-steps.test.tsx: StepsOpened keeps collapsed exploration and twelve-point paragraph gaps",
+        "coverage": "A pure exploration run renders its read/list disclosure directly, and intervening prose plus the final answer sit 12pt after their preceding summary; opened work has no trailing failure badge."
+      },
+      "StepsRunning": {
+        "status": "test",
+        "test": "gallery/tests/turn-steps.test.tsx: StepsRunning keeps the live command in a closed run and retains its fold through completion",
+        "coverage": "The 47s work label, collapsed exploration and spinner-bearing live command remain visible without an individual tool row; an immutable completion preserves the closed run and replaces live text with the failure summary."
+      },
+      "StepsFailedOpened": {
+        "status": "test",
+        "test": "gallery/tests/turn-steps.test.tsx: StepsFailedOpened retains the kind icon, command label, tail tones and hover duration",
+        "coverage": "The expanded failed call preserves Exit 1 and its kind icon, a 32pt sans command label with copying, 86-earlier-lines disclosure, +4 −2 edit count, hover-only 12s duration, and three plain tail lines followed by a faint tally."
+      },
+      "StepsRunOpened": {
+        "status": "test",
+        "test": "gallery/tests/turn-steps-run-opened.test.tsx: StepsRunOpened shows the expanded exploration and custom web action in source order",
+        "coverage": "The open run summarizes two files, a command and the custom web kind. Its open exploration subgroup exposes reads and a listing in order; closing that subgroup keeps the web action, and closing the run preserves the answer."
+      },
+      "StepsKinds": {
+        "status": "test",
+        "test": "gallery/tests/turn-steps-kinds.test.tsx: StepsKinds keeps each verb, file basename, custom title and outcome in source order",
+        "coverage": "Eight standalone steps retain source-order wording, file basenames, full directory targets, custom web text, +4 −2 edit counts, Exit 1 and the live spinner."
+      },
+      "ResolvedFailure": {
+        "status": "test",
+        "test": "gallery/tests/turn-failures.test.tsx: ResolvedFailure excludes the successful retry but keeps the failed row outcome"
+      },
+      "RunSummaryCapped": {
+        "status": "test",
+        "test": "gallery/tests/turn-failures.test.tsx: RunSummaryCapped keeps failures after omitted action totals"
+      },
+      "RunSummaryOtherActions": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: RunSummaryOtherActions overrides only omitted-action wording"
+      },
+      "ThinkingLine": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: ThinkingLine cleans streamed Markdown without discarding meaningful punctuation"
+      },
+      "Thinking": {
+        "status": "todo",
+        "todo": "Assert exactly one thinking spinner and no repeated Thinking text."
+      },
+      "Thought": {
+        "status": "test",
+        "test": "gallery/tests/turn-thought.test.tsx: Thought has no redundant work header and opens two aligned paragraphs with a hairline",
+        "coverage": "Completed reasoning shows its 12s duration without a work header; native disclosure opens and closes plain paragraphs with an 8pt gap, aligned text and a 1pt icon-column rule. Source reasoning uses plain paragraphs rather than Markdown."
+      },
+      "Pending": {
+        "status": "test",
+        "test": "gallery/tests/turn-state-stories.test.tsx: Pending advances elapsed time each second while between steps"
+      },
+      "Reconnecting": {
+        "status": "test",
+        "test": "gallery/tests/turn-state-stories.test.tsx: Reconnecting replaces the between-step spinner and transitions to disconnected",
+        "additionalTests": [
+          "gallery/tests/turn-reconnecting-paint.test.tsx: Reconnecting shimmers until offline and respects reduced motion false",
+          "gallery/tests/turn-reconnecting-paint.test.tsx: Reconnecting shimmers until offline and respects reduced motion true"
+        ],
+        "coverage": "A polite live group announces retry counts and offline state without a pending spinner. Native screenshot bytes change while retrying, remain stable with reduced motion, and stop changing offline; the shared Trace shader preserves glyph alpha."
+      },
+      "Starting": {
+        "status": "todo",
+        "todo": "Assert the initial pending row matches source title spacing."
+      },
+      "Decided": {
+        "status": "test",
+        "test": "gallery/tests/turn-state-stories.test.tsx: Decided excludes decisions from command totals and toggles retained request details",
+        "coverage": "Allowed and denied titles have identical native text ink; decisions are excluded from command totals, disclose and close their request details, and remain visible after work folds."
+      },
+      "NoAnswer": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: NoAnswer keeps a lone command visible without a run summary"
+      },
+      "Search": {
+        "status": "test",
+        "tests": [
+          "gallery/tests/turn-search-groups.test.tsx: Search reveals exploration and redirects a merged edit to its visible first row",
+          "gallery/tests/turn-search-groups.test.tsx: Search fold keys include exploration and merged-edit ancestors but exclude the answer"
+        ],
+        "coverage": "Native handle opens work, run and exploration ancestors; second edits reveal the merged first row and both hunks. Intermediate prose and the final answer remain visible."
+      },
+      "SubagentsRunning": {
+        "status": "test",
+        "test": "gallery/tests/turn-subagents.test.tsx: SubagentsRunning aligns named progress with each live title"
+      },
+      "SubagentsOpened": {
+        "status": "test",
+        "test": "gallery/tests/turn-subagents.test.tsx: SubagentsOpened lists nested work without a duplicate heading or progress"
+      },
+      "SubagentsDone": {
+        "status": "test",
+        "test": "gallery/tests/turn-attempts.test.tsx: SubagentsDone retains both answers below the closed custom-kind run"
+      },
+      "SubagentsDoneOpened": {
+        "status": "test",
+        "test": "gallery/tests/turn-subagents.test.tsx: SubagentsDoneOpened preserves nested result through parent run disclosure"
+      },
+      "SubagentLongResult": {
+        "status": "test",
+        "test": "gallery/tests/turn-rich-result.test.tsx: SubagentLongResult folds rich paragraphs at six lines and expands the whole report"
+      },
+      "SubagentOutcomes": {
+        "status": "test",
+        "test": "gallery/tests/turn-subagents.test.tsx: SubagentOutcomes replaces automatic metadata and keeps empty steps inert"
+      },
+      "SubagentsPhone": {
+        "status": "test",
+        "test": "gallery/tests/turn-subagents-phone.test.tsx: SubagentsPhone uses touch rows and smaller progress within the phone width"
+      },
+      "NoDuration": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: NoDuration omits duration punctuation from the work title"
+      },
+      "Labels": {
+        "status": "todo",
+        "todo": "Exercise all function-valued turn labels with native fixtures."
+      },
+      "MediaKeptShapes": {
+        "status": "test",
+        "test": "gallery/tests/turn-kept-media.test.tsx: MediaKeptShapes keeps single cards at their own widths and collections on a full row"
+      },
+      "MediaSideBySide": {
+        "status": "test",
+        "test": "gallery/tests/turn-kept-media.test.tsx: MediaSideBySide keeps two portrait cards adjacent without squaring their pictures"
+      },
+      "Media": {
+        "status": "test",
+        "test": "gallery/tests/turn-kept-media.test.tsx: Media keeps answer image and video visible while tool media occurs once through both folds"
+      },
+      "KeptWhenFolded": {
+        "status": "test",
+        "test": "gallery/tests/turn-kept-media.test.tsx: KeptWhenFolded preserves decision before media once across both fold levels"
+      },
+      "KeptWhileRunning": {
+        "status": "test",
+        "test": "gallery/tests/turn-kept-media.test.tsx: KeptWhileRunning retains the earlier decision once beside a collapsed run and names the live command"
+      },
+      "KeptUnderWay": {
+        "status": "test",
+        "test": "gallery/tests/turn-kept-media.test.tsx: KeptUnderWay retains an unfinished nested agent once after its outer turn ends"
+      },
+      "Footer": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stories.test.tsx: Footer aligns the icon and final fact with its message column; Footer uses 40 point touch targets while retaining 16 point icon alignment (touch platform assertions run headless)."
+      },
+      "FooterDetails": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stories.test.tsx: FooterDetails keeps the time hint separate from the details card. Verifies isolated hover tint, cached input, 11pt/500 section labels, inset keys, edge-to-edge rule, Escape and Enter reopening."
+      },
+      "FooterCopied": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stories.test.tsx: FooterCopied keeps its hovered acknowledgement visible after copying. The same controlled tooltip remains open while the action label and icon update; clipboard content is checked."
+      },
+      "FooterRetry": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stories.test.tsx: FooterRetry invokes only the alternative with a plain compact hint"
+      },
+      "FooterMore": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stories.test.tsx: FooterMore exposes its icon action and compact actionable menu"
+      },
+      "FooterOnHover": {
+        "status": "test",
+        "test": "gallery/tests/footer-stories.test.tsx: FooterOnHover keeps facts and space while keyboard focus reveals actions. Computed action opacity changes from zero to one while the 32pt footer and following message retain their positions."
+      },
+      "FooterStopped": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stopped.test.tsx: FooterStopped reveals complete actions and stopped facts without a bare work title"
+      },
+      "EndsInPlace": {
+        "status": "test",
+        "test": "gallery/tests/turn-footer-stopped.test.tsx: EndsInPlace preserves both answer instances when stopped"
+      },
+      "FooterPhone": {
+        "status": "test",
+        "test": "gallery/tests/footer-stories.test.tsx: FooterPhone compact width retains three 40-point actions and the final fact. Checks Copy, Retry, More and time targets, plus absence of optional branch/retry-menu and model text."
+      },
+      "Conversation": {
+        "status": "test",
+        "test": "gallery/tests/turn-state-stories.test.tsx: Conversation restores reader-selected work and run folds after remount"
+      },
+      "RunCapped": {
+        "status": "todo",
+        "todo": "Verify viewport-relative height, independent scrolling and live row placement for RunCapped."
+      },
+      "RunCappedRunning": {
+        "status": "todo",
+        "todo": "Verify viewport-relative height, independent scrolling and live row placement for RunCappedRunning."
+      },
+      "ExploredCapped": {
+        "status": "todo",
+        "todo": "Verify viewport-relative height, independent scrolling and live row placement for ExploredCapped."
+      },
+      "CommandOutputTruncated": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: CommandOutputTruncated puts the missing-start note before expanded output"
+      },
+      "CommandOutputTruncatedEnd": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: CommandOutputTruncatedEnd keeps the missing-end note after output"
+      },
+      "CommandNoOutput": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: CommandNoOutput labels only the completed empty command"
+      },
+      "CommandOutputLoading": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: CommandOutputLoading announces fetching without an empty-output message"
+      },
+      "CommandOutputFollows": {
+        "status": "todo",
+        "todo": "Verify that an upward gesture releases the output tail during streaming."
+      },
+      "StepsLoading": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: StepsLoading exposes three skeleton rows and a duration title"
+      },
+      "StepsDeferred": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: StepsDeferred requests no work until the closed trigger opens"
+      },
+      "StepsLoadFailed": {
+        "status": "test",
+        "test": "gallery/tests/turn-output-stories.test.tsx: StepsLoadFailed exposes the alert and invokes Retry once"
+      },
+      "FoldKeepsItsPlace": {
+        "status": "todo",
+        "todo": "Verify offscreen keyboard folding and nested manual folding preserve the host reading anchor.",
+        "test": "gallery/tests/agent-turn.test.tsx: automatic folding above the viewport restores the host reading anchor",
+        "coverage": "Automatic closure with an offscreen trigger preserves answer position through awaited host callbacks.",
+        "additionalTests": [
+          "gallery/tests/agent-turn.test.tsx: manual folding keeps a visible work trigger in place while reading"
+        ]
+      }
+    }
+  },
+  "designReview2": {
+    "summary": "Work/run disclosures use 13pt regular muted text and right/down chevrons. Steered gallery answer now uses Markdown, retaining 16/28 body metrics; caller-provided JSX remains caller-styled.",
+    "test": "gallery/tests/turn-typography.test.tsx: turn summaries use muted regular 13pt and steered answers use 28pt lines",
+    "verification": "Headless and macOS layout/spanStyle assertions pass; light/dark screenshots inspected."
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/agent_turn.rs",
+    "exports": [
+      "AgentTurn"
+    ],
+    "face": [
+      "AgentTurn"
+    ],
+    "evidence": [
+      "crates/agentui/tests/conversation.rs",
+      "crates/agentui/src/conversation/turn.rs",
+      "gallery/tests/agent-turn.test.tsx",
+      "gallery/tests/turn-steps.test.tsx",
+      "gallery/tests/turn-output-stories.test.tsx",
+      "gallery/tests/turn-attempts.test.tsx",
+      "gallery/tests/turn-state-stories.test.tsx",
+      "gallery/tests/turn-failures.test.tsx",
+      "gallery/tests/turn-kept-media.test.tsx",
+      "gallery/tests/turn-subagents.test.tsx",
+      "gallery/tests/event-turn-stories.test.tsx",
+      "crates/agentui/tests/clamp.rs"
+    ],
+    "differences": [
+      "Parts are records (conversation::turn::AgentTurnPart): a field agentui takes as an element is text, or a slot `render_slot` makes by part and field; an attempt's parts follow it, naming it in `attempt`. The face turns the TSX library's parts into these.",
+      "The gallery adapter converts kind labels to count tables, evaluates outputTone per line and flattens nested attempts into records keyed by parent. Rust renders the resulting parts.",
+      "`onBeforeFold` given is `hostFolds`: a fold is a `Fold` request the face awaits the host's capture for, then makes with `applyFold`; `onAfterFold` follows it.",
+      "A media slot's cards size by the TSX library's media context, which the face provides from the Rust turn's column width (`MediaColumn`) and reports back (`reportMediaWidth`).",
+      "A subagent's turn in a call's details reads the face's details context (`nestedDetails`); its folds are its own, not the outer turn's.",
+      "Steers use Clamp with the localized steer title and length labels. Event parts use their id for find and persist disclosure under `<id>:event`. Changing an event disclosure pins the running work segment open."
+    ]
+  }
+}

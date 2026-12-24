@@ -1,0 +1,117 @@
+{
+  "source": "src/components/folder-picker.tsx",
+  "status": "partial",
+  "differences": [
+    "The picker uses native file listings. Creation and selection policy are caller supplied."
+  ],
+  "storyReview": {
+    "source": "src/stories/folder-picker.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "covered",
+        "test": "gallery/tests/folder-columns.test.tsx: FolderPicker Default: lazy columns keep Enter separate from Choose and Cancel"
+      },
+      "Places": {
+        "status": "covered",
+        "test": "gallery/tests/folder-columns.test.tsx: FolderPicker Places: caller current place changes root and clears the path"
+      },
+      "NewFolder": {
+        "status": "covered",
+        "test": "gallery/tests/folder-columns.test.tsx: FolderPicker NewFolder: create updates caller data and collision errors preserve the draft"
+      },
+      "FilesDimmed": {
+        "status": "covered",
+        "test": "gallery/tests/folder-embedded.test.tsx: FolderPicker FilesDimmed: disabled file cannot select and arrow focus stops on last folder"
+      },
+      "TypedPath": {
+        "status": "covered",
+        "test": "gallery/tests/folder-picker-stories.test.tsx: FolderPicker TypedPath: submit selects a loaded folder and Escape restores its path"
+      },
+      "Phone": {
+        "status": "covered",
+        "test": "gallery/tests/folder-phone.test.tsx: FolderPicker Phone: single-level navigation restores the parent on Backspace; FolderPicker Phone: Places reset navigation and a controlled choice reopens at its folder"
+      },
+      "Embedded": {
+        "status": "covered",
+        "test": "gallery/tests/folder-embedded.test.tsx: FolderPicker Embedded: caller validation announces status and disables choosing"
+      },
+      "EmbeddedAutoFocus": {
+        "status": "covered",
+        "test": "gallery/tests/folder-embedded.test.tsx: FolderPicker EmbeddedAutoFocus: newly shown panel accepts keyboard input immediately"
+      },
+      "SlowMachine": {
+        "status": "covered",
+        "test": "gallery/tests/folder-slow.test.tsx: FolderPicker SlowMachine: newer intent aborts stale loads and opening reuses the prefetched request"
+      },
+      "TypePath": {
+        "status": "covered",
+        "test": "gallery/tests/folder-completion.test.tsx: FolderPicker TypePath: complete cycle accept and discard path suffixes"
+      },
+      "TypePathPhone": {
+        "status": "covered",
+        "test": "gallery/tests/folder-phone.test.tsx: FolderPicker TypePathPhone: Tab completion filters a level and breadcrumb returns to the root"
+      },
+      "FilesDimmedPhone": {
+        "status": "covered",
+        "test": "gallery/tests/folder-phone.test.tsx: FolderPicker FilesDimmedPhone: disabled files stay inert while keyboard traversal skips them"
+      },
+      "TypePathUnloaded": {
+        "status": "covered",
+        "test": "gallery/tests/folder-delayed.test.tsx: FolderPicker TypePathUnloaded: a pending parent loads once then completes the typed suffix"
+      },
+      "PhoneTypedPath": {
+        "status": "covered",
+        "test": "gallery/tests/folder-phone.test.tsx: FolderPicker PhoneTypedPath: Choose takes the typed folder instead of its parent"
+      },
+      "PhoneTypedNothing": {
+        "status": "covered",
+        "test": "gallery/tests/folder-phone.test.tsx: FolderPicker PhoneTypedNothing: an unknown path never chooses its parent"
+      },
+      "PhoneLoading": {
+        "status": "covered",
+        "test": "gallery/tests/folder-delayed.test.tsx: FolderPicker PhoneLoading: loaded children receive keyboard focus and Backspace restores the parent"
+      },
+      "ColumnsResize": {
+        "status": "covered",
+        "test": "gallery/tests/folder-columns.test.tsx: FolderPicker ColumnsResize: keyboard changes the real column width"
+      },
+      "TouchPage": {
+        "status": "covered",
+        "test": "gallery/tests/folder-phone.test.tsx: FolderPicker TouchPage: keyboard bounds retain header actions and avoid input autofocus"
+      },
+      "Loading": {
+        "status": "test",
+        "test": "gallery/tests/folder-loading.test.tsx: FolderPicker Loading keeps a 28 point path above the loading body"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/folder_picker.rs",
+    "exports": [
+      "FolderPicker",
+      "FolderPickerPanel"
+    ],
+    "face": [
+      "FolderPicker",
+      "FolderPickerPanel"
+    ],
+    "evidence": [
+      "crates/agentui/tests/folder_picker.rs",
+      "gallery/tests/folder-picker-stories.test.tsx",
+      "gallery/tests/folder-loading.test.tsx",
+      "gallery/tests/project-folder-story.test.tsx",
+      "gallery/tests/folder-columns.test.tsx",
+      "gallery/tests/folder-completion.test.tsx",
+      "gallery/tests/folder-delayed.test.tsx",
+      "gallery/tests/folder-embedded.test.tsx",
+      "gallery/tests/folder-phone.test.tsx",
+      "gallery/tests/folder-slow.test.tsx"
+    ],
+    "differences": [
+      "FolderPicker uses the shared file browser in crate::viewers::file. FilesViewer is also ported. The gallery adapter maps listing data and callbacks.",
+      "`onCreateFolder` and `canChoose` given are flags; Choose on a touch-first screen is in the page's header.",
+      "Tests read agentui's behaviour where the TSX library's differed, each with a note: a typed name completes by the folder's name (`~/D` is `~/Documents`), a place's path is its id by default (`recent`), End widens a column to what the others leave, a resting pointer asks after 150 ms."
+    ]
+  }
+}

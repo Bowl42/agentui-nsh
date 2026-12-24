@@ -1,0 +1,45 @@
+{
+  "source": "src/components/ui/pagination.tsx",
+  "status": "partial",
+  "differences": [
+    "Native pagination marks the current page and keeps Previous and Next in compact mode."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/pagination-stories.test.tsx covers numbered navigation. The active page sets current and selected (nsh-base 0.8.1 src/pagination.rs:398-399)."
+    },
+    {
+      "story": "Interactive",
+      "status": "test",
+      "evidence": "gallery/tests/structured.test.tsx: pagination updates controlled page and keeps boundaries disabled"
+    },
+    {
+      "story": "Simple",
+      "status": "gap",
+      "evidence": "Compact mode keeps Previous and Next and hides numbered pages (nsh-base 0.8.1 src/pagination.rs:143-172, 523-550)."
+    },
+    {
+      "story": "WithSelect",
+      "status": "test",
+      "evidence": "gallery/tests/pagination-stories.test.tsx: pagination page-size select changes by keyboard independently of compact navigation"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/pagination.rs",
+    "exports": [
+      "Pagination"
+    ],
+    "evidence": [
+      "gallery/tests/pagination-stories.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's pagination parts on crate::pager (nsh-base's pagination's places, items and keyboard, each place's content made once), in the TSX library's single-component shape (api.json `native: \"pagination\"`): `page`, `totalPages`, `visiblePages`, `compact`, `disabled`, `onChange` (`page`).",
+      "agentui's look: each item is PaginationLink's `buttonVariants` (ghost; outline on the current page, as `selected:`), a page `size=\"icon\"`, Previous and Next `size=\"default\"` with an arrow icon and their `text` (agentui's `previousText`/`nextText`, shown from `sm`), an ellipsis PaginationEllipsis's icon.",
+      "agentui's names: the navigation is \"pagination\" without `accessibilityLabel`, Previous and Next \"Go to previous page\" and \"Go to next page\" (the TSX library: \"Pagination\", \"Previous\", \"Next\"); pagination-stories asserts them. The TSX `labels` prop is not taken (`previousText`/`nextText` are the visible words).",
+      "Page controls expose the Link role. Compact mode places the caller’s children between Previous and Next, matching WithSelect."
+    ]
+  }
+}

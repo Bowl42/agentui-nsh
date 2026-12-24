@@ -1,0 +1,44 @@
+{
+  "source": "src/components/field-dialog.tsx",
+  "status": "partial",
+  "differences": [
+    "The form controls submission. The opening focus policy depends on the input modality."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/composer-dialogs.test.tsx covers basic desktop interaction; source geometry assertions and mobile scenarios remain unverified."
+    },
+    {
+      "story": "field-dialog.stories.tsx:TouchPhone",
+      "status": "test",
+      "evidence": "gallery/tests/field-phone.test.tsx: TouchPhone opens without field focus and saves from its header (headless iOS; native iOS not verified)."
+    },
+    {
+      "story": "field-dialog.stories.tsx:TouchTabletKeyboard",
+      "status": "test",
+      "evidence": "gallery/tests/field-tablet-keyboard.test.tsx: TouchTabletKeyboard centers the field dialog above the keyboard. Headless pad idiom with a 400pt keyboard-frame stand-in; native iOS unverified."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/field_dialog.rs",
+    "exports": [
+      "FieldDialog"
+    ],
+    "face": [
+      "FieldDialog"
+    ],
+    "evidence": [
+      "crates/agentui/tests/field_dialog.rs",
+      "gallery/tests/field-phone.test.tsx",
+      "gallery/tests/field-tablet-keyboard.test.tsx"
+    ],
+    "differences": [
+      "Its fields are its children (the TSX library's are a function of the form's submit, which the face calls).",
+      "`keyboard` and `idiom` (port-only) are what the app's JS sees of the on-screen keyboard and the platform (a test's stand-ins reach JS alone): the dialog is centred above the keyboard, and the idiom given to its subtree (crate::platform).",
+      "The TSX library's `initialFocus` is not taken: agentui focuses the form's first field with a mouse, none on a touch-first screen."
+    ]
+  }
+}

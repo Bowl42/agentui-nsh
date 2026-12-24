@@ -1,0 +1,104 @@
+{
+  "source": "src/components/ui/select.tsx",
+  "status": "partial",
+  "differences": [
+    "Select consumes item data. Phone presentation follows the device idiom."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select keyboard chooses an enabled option and restores trigger focus; placeholder is trigger text rather than a selectable empty option."
+    },
+    {
+      "story": "Phone",
+      "status": "test",
+      "evidence": "gallery/tests/select-phone.test.tsx: phone select uses full width choices and reports selection (headless phone; iOS device unverified)."
+    },
+    {
+      "story": "PhoneLongNames",
+      "status": "test",
+      "evidence": "gallery/tests/select-variants.test.tsx: phone select wraps long choices within the sheet insets (headless iOS; physical iOS remains unverified)"
+    },
+    {
+      "story": "EscapeCloses",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select Escape cancels and field help and disabled options are accessible"
+    },
+    {
+      "story": "WithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/select-variants.test.tsx: select icon rows keep labels and update the selected value"
+    },
+    {
+      "story": "WithGroups",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select Escape cancels and field help and disabled options are accessible — Models heading is shown; grouped choice is selected in the nesting test."
+    },
+    {
+      "story": "Sizes",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select sizes preserve desktop trigger heights and independent values"
+    },
+    {
+      "story": "Multiple",
+      "status": "not-planned",
+      "evidence": "The port uses Combobox for multiple selection."
+    },
+    {
+      "story": "WithField",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select Escape cancels and field help and disabled options are accessible — Model is named and described by its Field."
+    },
+    {
+      "story": "Invalid",
+      "status": "test",
+      "evidence": "gallery/tests/select-variants.test.tsx: invalid select exposes its field name and associated error"
+    },
+    {
+      "story": "Disabled",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select Escape cancels and field help and disabled options are accessible — Disabled model refuses input."
+    },
+    {
+      "story": "InDialog",
+      "status": "test",
+      "evidence": "gallery/tests/select.test.tsx: select chooses grouped items inside a dialog without closing the dialog"
+    },
+    {
+      "story": "FromASheetToTheTrigger",
+      "status": "gap",
+      "evidence": "The native presentation follows the device idiom. A viewport-only resize on desktop keeps the popup presentation."
+    },
+    {
+      "story": "LongOptionsShortWindow",
+      "status": "test",
+      "evidence": "gallery/tests/select-short-window.test.tsx: short desktop select keeps selection and boundaries visible at reader size 12 (also 14, 16 and 18). setTheme changes real text and line-height tokens; spanStyle verifies the rendered font size before checking popup containment, selected-row visibility and Home/End navigation. OS accessibility fontScale itself is not injected."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/select.rs",
+    "exports": [
+      "Select"
+    ],
+    "evidence": [
+      "gallery/tests/select.test.tsx",
+      "gallery/tests/select-variants.test.tsx",
+      "gallery/tests/select-short-window.test.tsx",
+      "gallery/tests/select-phone.test.tsx",
+      "gallery/tests/pagination-stories.test.tsx",
+      "gallery/tests/model-picker-field-layout.test.tsx",
+      "gallery/tests/input-stories.test.tsx",
+      "gallery/tests/table-stories.test.tsx",
+      "gallery/tests/button-group-stories.test.tsx",
+      "gallery/tests/composer-context-menu.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's select parts on nsh-base's select, in the TSX library's single-component shape (api.json `native: \"select\"`): `items`, `value`/`defaultValue`, `open`/`defaultOpen`, `placeholder`, `disabled`, `invalid`, `size`, `onChange`, `onOpenChange`.",
+      "agentui's look: the trigger is SelectTrigger's (as wide as its content, `w-fit`; 32 or 28 points by `size` on every idiom; the placeholder's muted ink), the popup SelectContent's (below the trigger, 4 points off, never over it), each row SelectItem's (44 points on a phone, agentui's phone-sheet row) with the chosen row's tick, a group's header SelectLabel's.",
+      "agentui's naming: a Label's `htmlFor` names it (its `id`, crate::label); a field's description or error is not associated (plain HTML), where the TSX library's field context described it; the fixtures use Labels and the tests assert no description.",
+      "Rows accept composed icons. The host takes `testID` and the caller supplies labels."
+    ]
+  }
+}

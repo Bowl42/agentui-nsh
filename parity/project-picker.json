@@ -1,0 +1,93 @@
+{
+  "source": "src/components/agent-app/project-picker.tsx",
+  "status": "ported",
+  "differences": [
+    "ProjectPicker uses a searchable native list and focuses search on open."
+  ],
+  "storyScenarios": [
+    {
+      "story": "project-picker:Footer",
+      "status": "test",
+      "evidence": "gallery/tests/project-folder-story.test.tsx: ProjectPicker Footer chooses a nested folder and appends its project"
+    },
+    {
+      "story": "project-picker:Groups",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-stories.test.tsx: ProjectPicker Groups filters place names and disables unavailable destinations"
+    },
+    {
+      "story": "project-picker:OneGroup",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-stories.test.tsx: ProjectPicker OneGroup opens a flat list and accepts immediate keyboard search"
+    },
+    {
+      "story": "project-picker:Remote",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-remote.test.tsx: Remote picker loads a page at the end and keeps caller-filtered results and the selected name verifies 20→40 automatic pagination, no eager request on open, seven server results including a nonmatching name, no none row during search, empty state and Add query handoff."
+    },
+    {
+      "story": "project-picker:Selected",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-stories.test.tsx: ProjectPicker Selected names a supplied project outside the result set"
+    },
+    {
+      "story": "project-picker:ChosenLook",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-stories.test.tsx: ProjectPicker ChosenLook emphasizes the chosen name while both paths stay muted; the subtle check is also compared in light/dark native captures"
+    },
+    {
+      "story": "project-picker:Controlled",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-upgrade.test.tsx: ProjectPicker Controlled opens from the app, searches, selects and closes with Escape"
+    },
+    {
+      "story": "project-picker:Details",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-upgrade.test.tsx: ProjectPicker Details announces the path before trailing bounded detail"
+    },
+    {
+      "story": "project-picker:NoNone",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-upgrade.test.tsx: ProjectPicker NoNone keeps the placeholder but offers only projects"
+    },
+    {
+      "story": "project-picker:NoNoneGroups",
+      "status": "test",
+      "evidence": "gallery/tests/project-picker-upgrade.test.tsx: ProjectPicker NoNoneGroups removes none from every place"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/project_picker.rs",
+    "exports": [
+      "ComposerContext",
+      "ComposerContextButton",
+      "ProjectName",
+      "ProjectPicker"
+    ],
+    "face": [
+      "ComposerContext",
+      "ProjectPicker"
+    ],
+    "evidence": [
+      "crates/agentui/tests/shell.rs",
+      "gallery/tests/project-picker-stories.test.tsx",
+      "gallery/tests/project-picker-remote.test.tsx",
+      "gallery/tests/project-picker-upgrade.test.tsx",
+      "gallery/tests/project-folder-story.test.tsx",
+      "gallery/tests/shell-new-chat.test.tsx",
+      "gallery/tests/shell-workflow-stories.test.tsx",
+      "gallery/tests/shell.test.tsx"
+    ],
+    "differences": [
+      "The popup is crate::ui::popover holding nsh-base's Command (search over a virtualized list), unfiltered: the picker filters as agentui does; not built on ComposerSelect. The search takes focus as it opens on every idiom (the TSX library focused the list on touch).",
+      "Handlers given are flags: `addable` (onAddProject), `remote` (onQueryChange), `more` (onLoadMore); events give objects. The face sets the flags and unwraps the events (shell-face.tsx).",
+      "The next page is asked once per last row drawn; there is no Load more button and no `loadMore` label.",
+      "\"No project\" and \"Add project…\" are options of the list (named \"… on <place>\" with several places); without headings the add row is apart at the foot. An option is named by its name then its path, without the TSX library's \" · \"; the tick's test id is `project-tick:<id>`.",
+      "A project's `detail` is text; a node detail is `renderDetail` (the face maps a function `detail` and its `detailLabel`).",
+      "ComposerContext takes its picker as a `picker` renderer and the app's pills as children (agentui's), a line between each, `more` saying children are given; the face builds both from the TSX library's picker props.",
+      "ComposerContextButton and the ghost picker are agentui's context pill: 28pt, 12pt words, 14pt icon; 36pt with 14pt words on touch (the TSX library's ui Button at 13pt, 44pt on touch); no `iconEnd`, the caller places its chevron.",
+      "ProjectName is registered: a project's name with its folder icon, a keyboard stop with its path as tooltip and in its name."
+    ]
+  }
+}

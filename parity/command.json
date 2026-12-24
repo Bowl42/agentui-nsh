@@ -1,0 +1,91 @@
+{
+  "source": "src/components/ui/command.tsx",
+  "status": "partial",
+  "differences": [
+    "The command palette restores the highlight across remounts and supports Home and End. The active option projects focus (nsh-base 0.8.1 src/command.rs:1220-1256)."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/command.test.tsx: command filters selects a stable id and recovers from empty results. Covers filtering, stable-id Enter selection, no-results recovery and disabled-row skipping; search-bar token colors are not asserted."
+    },
+    {
+      "story": "Dialog",
+      "status": "test",
+      "evidence": "gallery/tests/command.test.tsx: command dialog Escape dismisses and restores its trigger"
+    },
+    {
+      "story": "ControlledValue",
+      "status": "gap",
+      "evidence": "gallery/tests/command-controlled.test.tsx: controlled command follows caller selection and wraps highlight into view. The highlighted row projects focus without a selected state (nsh-base 0.8.1 src/command.rs:1220-1256). Home and End are covered in crates/agentui/tests/command.rs."
+    },
+    {
+      "story": "ControlledShowMore",
+      "status": "gap",
+      "evidence": "gallery/tests/command-controlled.test.tsx: paged command replaces Show more and keeps boundary keyboard navigation. The highlighted row projects focus without a selected state (nsh-base 0.8.1 src/command.rs:1220-1256). Home and End are covered in crates/agentui/tests/command.rs."
+    },
+    {
+      "story": "ControlledArrowDown",
+      "status": "gap",
+      "evidence": "gallery/tests/command-controlled.test.tsx: controlled command ArrowDown keeps every highlighted row visible. The highlighted row projects focus without a selected state (nsh-base 0.8.1 src/command.rs:1220-1256). Home and End are covered in crates/agentui/tests/command.rs."
+    },
+    {
+      "story": "RemountControlled",
+      "status": "gap",
+      "evidence": "gallery/tests/command-controlled.test.tsx: controlled command restores the highlighted value across remount. The highlighted row projects focus without a selected state (nsh-base 0.8.1 src/command.rs:1220-1256). Home and End are covered in crates/agentui/tests/command.rs."
+    },
+    {
+      "story": "RemountUncontrolled",
+      "status": "gap",
+      "evidence": "gallery/tests/command-controlled.test.tsx: uncontrolled command restores the highlighted value across remount. The highlighted row projects focus without a selected state (nsh-base 0.8.1 src/command.rs:1220-1256). Home and End are covered in crates/agentui/tests/command.rs."
+    },
+    {
+      "story": "ActiveDescendantReloaded",
+      "status": "gap",
+      "evidence": "gallery/tests/command-controlled.test.tsx: command replacement items retain the caller highlighted row. The highlighted row projects focus without a selected state (nsh-base 0.8.1 src/command.rs:1220-1256). Home and End are covered in crates/agentui/tests/command.rs."
+    },
+    {
+      "story": "DialogFixed",
+      "status": "test",
+      "evidence": "gallery/tests/command-dialog.test.tsx: fixed command palette retains its viewport through filtering and closes on Escape"
+    },
+    {
+      "story": "DialogWide",
+      "status": "test",
+      "evidence": "gallery/tests/command-dialog.test.tsx: wide command palette stays centered and fills its fixed height after filtering"
+    },
+    {
+      "story": "DialogWidePhone",
+      "status": "test",
+      "evidence": "gallery/tests/command-dialog.test.tsx: phone command palette stays inset with aligned icon and text columns"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/command.rs",
+    "exports": [
+      "Command",
+      "CommandDialog"
+    ],
+    "face": [
+      "Command",
+      "CommandDialog"
+    ],
+    "evidence": [
+      "crates/agentui/tests/command.rs",
+      "gallery/tests/command.test.tsx",
+      "gallery/tests/command-controlled.test.tsx",
+      "gallery/tests/command-dialog.test.tsx"
+    ],
+    "differences": [
+      "agentui's cmdk parts are nsh-base's Command: rows as data (`items`: id, label, keywords, group, shortcut, disabled, checked) filtered natively in a virtualized list; a row's children are `renderItem` (the shortcut and the tick follow it), a group's heading `renderGroup`; a separator stands between every two groups shown (agentui's where the caller puts one), hidden while there is a query as cmdk's.",
+      "The ref restores the highlighted value after replacement or remount. Highlight projects focus instead of marking the option selected (nsh-base 0.8.1 src/command.rs:1220-1256).",
+      "Home and End in the search field go to the first and last row and, without `loop` (cmdk's default), Up and Down stop at the ends; the TSX face sets `loop` (the TSX library always went round).",
+      "Standalone Escape emits Cancel with the query intact. Escape in CommandDialog closes the dialog immediately.",
+      "CommandDialog's `keyboard` is port-only (a test's stand-in gives the keyboard to JS alone); the face opens it from the start when the app sets no `open` (the TSX library's) and gives `onOpenChange` `{ open }`.",
+      "`loading` (a spinner at the bar's end, no empty state) and `label`/`placeholder`/`emptyLabel` are port-only, the TSX library's.",
+      "iOS is not yet verified."
+    ]
+  }
+}

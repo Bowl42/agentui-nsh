@@ -1,0 +1,55 @@
+{
+  "source": "src/components/message-outline.tsx",
+  "status": "partial",
+  "differences": [
+    "Markdown headings register with the outline. Multiple outlines can share the enclosing scroller or use explicit geometry."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Beside",
+      "status": "test",
+      "evidence": "gallery/tests/markdown-outline.test.tsx: Beside discovers Markdown headings and tracks heading jumps and manual scrolling light/dark. Covers measured registration, active section, previous/next navigation, stable IDs after prepend and removal after replacement; the wrapper owns its scroll viewport."
+    },
+    {
+      "story": "Narrow",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: outline Narrow opens and closes its native popup"
+    },
+    {
+      "story": "NarrowNoPill",
+      "status": "test",
+      "evidence": "gallery/tests/message-outline-stories.test.tsx: NarrowNoPill hides heading navigation while keeping the end jump. The host supplies side=pill from its layout."
+    },
+    {
+      "story": "Short",
+      "status": "test",
+      "evidence": "gallery/tests/conversation-nav.test.tsx: outline Beside jumps and Short hides navigation"
+    },
+    {
+      "story": "Many",
+      "status": "test",
+      "evidence": "crates/agentui/tests/message_outline.rs: many_outlines_share_the_scroller_around_them and a_pill_pick_jumps_in_the_shared_scroller."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/message_outline.rs",
+    "exports": [
+      "MessageOutline"
+    ],
+    "face": [
+      "MessageOutline"
+    ],
+    "evidence": [
+      "crates/agentui/tests/message_outline.rs",
+      "gallery/tests/message-outline-stories.test.tsx",
+      "gallery/tests/markdown-outline.test.tsx",
+      "gallery/tests/conversation-nav.test.tsx"
+    ],
+    "differences": [
+      "Explicit geometry runs the Rust outline in agentui's look (its nav, pill tab and FloatingButton end); onOpen/onEnd given are openable/endable flags, function labels end and position are said by the face.",
+      "With children it observes them itself: descendant Rust Markdowns report their headings and refs (MarkdownOutlineRegistry), and it measures them. Inside a scroller (a MessageScroller, or another outline's scroll) it follows that one, as agentui's follows its scroll parent: many answers share one scroll (agentui's Many), one with fewer than two headings measures nothing, and a long one measures again as it scrolls; the nav beside it is held at the view's top as agentui's `sticky top-0` (a layout offset, not a transform: an implementation choice, so its frame, and with it where presses land, moves with it; nsh-core-0.8.1 src/core/measure.rs:734-766 builds a view's hit extent from its children's frames), its own height rather than the row's stretched one, so it travels the message's whole height. With no scroller around (agentui's page), it wraps its children in a scroll of its own (`<id>:scroll`).",
+      "iOS is not yet verified."
+    ]
+  }
+}

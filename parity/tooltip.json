@@ -1,0 +1,78 @@
+{
+  "source": "src/components/ui/tooltip.tsx",
+  "status": "partial",
+  "differences": [
+    "A tooltip attaches directly to a trigger. Its content mounts on demand. Search marks inherit the inverted text ink."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "gap",
+      "evidence": "gallery/tests/tooltip.test.tsx: Keyboard focus can open a hint and Escape can dismiss it (nsh-base 0.8.1 src/tooltip.rs:9-16). The gallery checks hover and the closed state of the named icon and link after Tab in this fixture."
+    },
+    {
+      "story": "Sides",
+      "status": "test",
+      "evidence": "gallery/tests/tooltip.test.tsx: tooltip sides show their hint after hover"
+    },
+    {
+      "story": "IconButton",
+      "status": "gap",
+      "evidence": "gallery/tests/tooltip.test.tsx: Keyboard focus can open a hint and Escape can dismiss it (nsh-base 0.8.1 src/tooltip.rs:9-16). The gallery checks hover and the closed state of the named icon and link after Tab in this fixture."
+    },
+    {
+      "story": "LongContent",
+      "status": "test",
+      "evidence": "gallery/tests/tooltip.test.tsx: long tooltip wraps within its maximum width"
+    },
+    {
+      "story": "Disabled",
+      "status": "test",
+      "evidence": "gallery/tests/tooltip.test.tsx: disabled tooltip trigger refuses input while its wrapper shows the reason"
+    },
+    {
+      "story": "WithKeyboardShortcut",
+      "status": "test",
+      "evidence": "gallery/tests/tooltip-rich.test.tsx: tooltip shortcut appears beside its label on hover"
+    },
+    {
+      "story": "OnLink",
+      "status": "gap",
+      "evidence": "gallery/tests/tooltip.test.tsx: Keyboard focus can open a hint and Escape can dismiss it (nsh-base 0.8.1 src/tooltip.rs:9-16). The gallery checks hover and the closed state of the named icon and link after Tab in this fixture."
+    },
+    {
+      "story": "FormattedContent",
+      "status": "test",
+      "evidence": "gallery/tests/tooltip-rich.test.tsx: formatted tooltip preserves title weight and faded inverse detail in light; formatted tooltip preserves title weight and faded inverse detail in dark"
+    },
+    {
+      "story": "InvertedText",
+      "status": "test",
+      "evidence": "gallery/tests/tooltip-rich.test.tsx: inverted tooltip search marks inherit the surface ink in light; inverted tooltip search marks inherit the surface ink in dark"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/tooltip.rs",
+    "exports": [
+      "Tooltip"
+    ],
+    "face": [
+      "Tooltip"
+    ],
+    "evidence": [
+      "gallery/tests/tooltip.test.tsx",
+      "gallery/tests/tooltip-rich.test.tsx",
+      "gallery/tests/icon-button-tooltip.test.tsx",
+      "crates/agentui/tests/popups.rs",
+      "crates/agentui/tests/rows.rs"
+    ],
+    "differences": [
+      "Generated from agentui's TooltipContent (its look, side, align, sideOffset) under the TSX library's API (tools/tsx2rs/src/packs/agentui/api.json): one Tooltip given as its trigger's `tooltip`, nsh's own shape, with no Root, Trigger or Provider and no anchor context. 1,000 buttons with tooltips mount in about 44 ms against 80 ms with agentui's parts (tests/rows.rs).",
+      "Its content is made only while it shows; `open` controls it, `disabled` hides it, `delay` defaults to agentui's TooltipProvider's 0, `OpenChange` reports the core's asks.",
+      "The TSX face maps `content` and string children to its children and `placement` to agentui's `side`.",
+      "Tooltip text and SearchMark share inverted ink. crates/agentui/tests/popups.rs and gallery/tests/tooltip-rich.test.tsx cover this combination.",
+      "The tooltip fades and scales on open and close. Disabling it or opening a menu hides it immediately."
+    ]
+  }
+}

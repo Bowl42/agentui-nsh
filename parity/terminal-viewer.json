@@ -1,0 +1,49 @@
+{
+  "source": "src/components/terminal-viewer.tsx",
+  "status": "partial",
+  "differences": [
+    "Rust renders selectable ANSI output using the terminal themes. The caller owns session and action callbacks."
+  ],
+  "storyReview": {
+    "source": "src/stories/terminal-viewer.stories.tsx",
+    "stories": {
+      "Default": {
+        "status": "covered",
+        "test": "gallery/tests/terminal-sessions.test.tsx and crates/agentui/tests/viewers.rs exercise tabs, output and session actions."
+      },
+      "Colors": {
+        "status": "covered",
+        "test": "crates/agentui/src/viewers/ansi.rs: sgr_colors_weights_and_resets and extended_colors_and_other_escapes. The Rust renderer uses the agentui terminal palettes."
+      },
+      "Live": {
+        "status": "covered",
+        "test": "gallery/tests/terminal-live.test.tsx: TerminalViewer Live: appended output follows the last line"
+      }
+    }
+  },
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/components/terminal_viewer.rs",
+    "exports": [
+      "TerminalViewer"
+    ],
+    "face": [
+      "TerminalViewer"
+    ],
+    "evidence": [
+      "crates/agentui/tests/viewers.rs (tabs, output without escapes, Stop, Send output to chat, New terminal; a long line scrolling sideways; → and ← scrolling it and back, Home, Page Down and End; lines selected across by a drag after a sideways scroll, as plain text; as wide as a line of combining marks, emoji and a tab draws)",
+      "crates/agentui/tests/rows_viewers.rs",
+      "gallery/tests/terminal-sessions.test.tsx",
+      "gallery/tests/terminal-live.test.tsx",
+      "gallery/tests/viewer-collections.test.tsx",
+      "gallery/tests/browser-viewer-metadata.test.tsx",
+      "gallery/tests/viewer-labels.test.tsx"
+    ],
+    "differences": [
+      "Written by hand from agentui's terminal-viewer.tsx (pinned to its source hash). Output is agentui's: ANSI colors from agentui's terminal themes (crate::viewers::ansi), lines on nsh's virtualized list following the end (crate::viewers::follow), not nsh-base's Terminal. TSX's port-only `terminalRef` is TerminalViewerMethods (text()), handed on by the face (terminal-sessions).",
+      "agentui's output is a `pre` that scrolls both ways; nsh's scroll views scroll one way (nsh-core-0.8.1 src/element/host.rs:321-322 `scroll()` vertical, :962-963 `Scroll::horizontal`), so the virtualized lines sit in a horizontal scroll as wide as the widest line (each line measured once by the platform's text engine, nsh-core-0.8.1 src/element/ambient.rs:611-616 `measure_text`: combining marks, emoji and tabs as they draw), and the list's own vertical scroll indicator is at the content's end edge. The output takes the focus (agentui's tabIndex 0): while it has it, the arrows (40 points), Page Up and Down, Space and Shift+Space, Home and End scroll it, a browser's keys for a focused scroller (bound in the app's keymap, which comes before a native default: nsh-platform-macos-0.8.1 src/keyboard.rs:14-22). Its text selects and copies as agentui's `pre` does, plain (the ANSI codes parsed out); the virtualized list keeps the rows a selection ends in rendered (nsh-core-0.8.1 src/selection.rs:1036-1039).",
+      "Callbacks given are flags a TSX face sets (`hasStop`, `hasNew`, ...); a session's callbacks take the session the event carries.",
+      "The adapter renders the active session status node in the frame facts slot and returns the original session to action handlers. Port-only automation ids: terminal-emulator, terminal-output-scroll, terminal-output-content."
+    ]
+  }
+}

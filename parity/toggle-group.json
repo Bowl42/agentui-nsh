@@ -1,0 +1,79 @@
+{
+  "source": "src/components/ui/toggle-group.tsx",
+  "status": "partial",
+  "differences": [
+    "The group controls selection and orientation. Icons are child content."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-group-stories.test.tsx: toggle group has one tab stop and wraps arrows without losing multiple selection"
+    },
+    {
+      "story": "Outline",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-joined.test.tsx: outline toggles release the previous selection in dark"
+    },
+    {
+      "story": "OutlineWithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-joined.test.tsx: outline icon toggles inherit small size and share adjoining edges"
+    },
+    {
+      "story": "Sizes",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-group-stories.test.tsx: grouped toggle sizes use 28 32 and 36 point controls"
+    },
+    {
+      "story": "WithSpacing",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-joined.test.tsx: spaced outline toggles retain eight points between independent outlines"
+    },
+    {
+      "story": "WithIcons",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-reactions.test.tsx: reaction toggles keep independent pressed states in light; dark. Native captures verify selected filled silhouettes and unselected outlines."
+    },
+    {
+      "story": "Sort",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-group-stories.test.tsx: sort group keeps exactly one value while arrows only move focus"
+    },
+    {
+      "story": "Vertical",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-group-stories.test.tsx: vertical toggle group moves focus with Down and Up"
+    },
+    {
+      "story": "VerticalOutline",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-joined.test.tsx: vertical outline toggles join equal-width rows without gaps"
+    },
+    {
+      "story": "FontWeightSelector",
+      "status": "test",
+      "evidence": "gallery/tests/toggle-group-stories.test.tsx: font weight selection updates sample and cannot deselect the current weight"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/toggle_group.rs",
+    "exports": [
+      "ToggleGroup",
+      "ToggleGroupItem"
+    ],
+    "evidence": [
+      "gallery/tests/toggle-group-stories.test.tsx",
+      "gallery/tests/toggle-joined.test.tsx",
+      "gallery/tests/toggle-reactions.test.tsx",
+      "gallery/tests/card-compositions.test.tsx",
+      "crates/agentui/tests/fields.rs"
+    ],
+    "differences": [
+      "Generated from agentui's toggle group on nsh-base's toggle group (its keys and single tab stop): base-ui's group value, a list (`value`/`defaultValue`/`onValueChange`, `multiple`), `orientation`, `variant`, `size`, `spacing` (default 2), `disabled`; each item agentui's Toggle pressed while the value holds its `value`.",
+      "Spacing uses 4pt steps. At zero spacing items share outline borders, round exposed corners and inset leading and trailing icons.",
+      "agentui's idiom in the fixtures, pages and examples: the group holds the pressed values and items carry `value`; joined groups say `spacing={0}` (agentui's default is 2, the TSX library's 0); `orientation` for `axis`; icons are children (the TSX `icon` and `fillIconWhenPressed` are not agentui's)."
+    ]
+  }
+}

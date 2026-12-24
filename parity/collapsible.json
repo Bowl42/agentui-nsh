@@ -1,0 +1,64 @@
+{
+  "source": "src/components/ui/collapsible.tsx",
+  "status": "partial",
+  "differences": [
+    "Native reveal animates a controlled or locally owned disclosure."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Basic",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: collapsible keyboard toggles expanded state and content"
+    },
+    {
+      "story": "FileTree",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: collapsible nested tree and settings remain operable — opening agents then tools reveals the file."
+    },
+    {
+      "story": "Settings",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: collapsible nested tree and settings remain operable — editing Bottom start appends to the existing value."
+    },
+    {
+      "story": "GrowsWhenOpen",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: collapsible grows after opening initially open and controlled — uncontrolled content grows to eight unclipped rows."
+    },
+    {
+      "story": "GrowsWhenOpenAtFirst",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: collapsible grows after opening initially open and controlled — initially open content grows without clipping."
+    },
+    {
+      "story": "GrowsWhenOpenStill",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: reduced motion collapsible grows without clipping and closes"
+    },
+    {
+      "story": "GrowsWhenOpenControlled",
+      "status": "test",
+      "evidence": "gallery/tests/collapsible.test.tsx: collapsible grows after opening initially open and controlled — controlled opening and closing updates expanded state."
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/collapsible.rs",
+    "exports": [
+      "Collapsible",
+      "CollapsibleTrigger",
+      "CollapsibleContent"
+    ],
+    "evidence": [
+      "gallery/tests/collapsible.test.tsx",
+      "gallery/tests/bubble-stories.test.tsx",
+      "gallery/tests/bubble.test.tsx",
+      "gallery/tests/display.test.tsx",
+      "gallery/tests/sidebar.test.tsx"
+    ],
+    "differences": [
+      "Generated from agentui's collapsible on nsh-base's collapsible (api.json `native: \"collapsible\"`): Collapsible keeps the open state (`open`/`defaultOpen`, `onOpenChange` reporting `open`, a context of one per Collapsible), CollapsibleTrigger is base-ui's Trigger (a button holding its children, expanded while open, `disabled`), CollapsibleContent nsh-base's collapsible revealed in height while open.",
+      "agentui's trigger is an unstyled button (agentui styles it through `render`), where the TSX library's was a ghost Button with a chevron; `onOpenChange` reports an event with `open`, as nsh's events do (the fixtures read `e.open`)."
+    ]
+  }
+}

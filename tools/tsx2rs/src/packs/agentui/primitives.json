@@ -1,0 +1,337 @@
+{
+  "$comment": "agentui's code that reimplements a platform component (kind c): by file (every declaration) or by declaration, and the component primitive (src/core/primitives.json) it moves behind. Libraries: a declaration that uses a name imported from the module is part of that library's integration and moves behind the primitive. A reimplementation with fate \"library\" stays the library's own code, written over primitives, and is generated. Libraries mapped to \"(registry: \u2026)\" are used by shadcn's registry components and mapped by the shadcn pack's rules. `registry`: the shadcn registry's ui files, handled by pack rules and outside the lint; `own` lists the library's own registry:ui items (not in shadcn's catalogue), whose pack rules are hand-written nsh counterparts. `reclassify` moves declarations to another kind.",
+  "reimplementations": [
+    {
+      "file": "src/lib/message-scroller-primitive.tsx",
+      "primitive": "FlatList",
+      "what": "a chat scroller: follows the end, keeps the position on prepend, loads earlier, restores the anchor"
+    },
+    {
+      "file": "src/components/ui/message-scroller.tsx",
+      "primitive": "FlatList",
+      "what": "the message scroller's parts over the primitive above"
+    },
+    {
+      "file": "src/hooks/use-follow-end.ts",
+      "primitive": "ScrollView",
+      "what": "follow the end of a growing scroller"
+    },
+    {
+      "file": "src/components/virtual-list.tsx",
+      "primitive": "FlatList",
+      "what": "@tanstack/react-virtual wrapper"
+    },
+    {
+      "file": "src/components/virtual-grid.tsx",
+      "primitive": "FlatList",
+      "what": "a virtualised grid"
+    },
+    {
+      "file": "src/components/ui/scroll-area.tsx",
+      "primitive": "ScrollView",
+      "what": "custom scrollbars"
+    },
+    {
+      "file": "src/components/clamp.tsx",
+      "primitive": "Text props: numberOfLines, onTextLayout, selectable",
+      "what": "measure whether text overflows its lines"
+    },
+    {
+      "file": "src/components/long-text.tsx",
+      "primitive": "Text props: numberOfLines, onTextLayout, selectable",
+      "what": "show more of a long text"
+    },
+    {
+      "file": "src/hooks/use-overflow.ts",
+      "primitive": "Text props: numberOfLines, onTextLayout, selectable",
+      "what": "content larger than its box"
+    },
+    {
+      "file": "src/components/markdown.tsx",
+      "primitive": "Markdown",
+      "what": "streamdown rendering, its code blocks, math, mermaid"
+    },
+    {
+      "file": "src/components/ui/code-block.tsx",
+      "primitive": "CodeView",
+      "what": "highlighted code with line numbers, cut and wrap"
+    },
+    {
+      "file": "src/components/code-viewer.tsx",
+      "primitive": "CodeView",
+      "what": "a code file view with find"
+    },
+    {
+      "file": "src/hooks/use-highlighted-code.ts",
+      "primitive": "CodeView",
+      "what": "shiki tokens"
+    },
+    {
+      "file": "src/lib/highlighter.tsx",
+      "primitive": "CodeView",
+      "what": "shiki setup"
+    },
+    {
+      "file": "src/components/conversation-find.tsx",
+      "primitive": "rebuilt over Markdown and CodeView's find",
+      "what": "find in the conversation: text walk and CSS highlights",
+      "fate": "library"
+    },
+    {
+      "file": "src/components/search-highlight.tsx",
+      "primitive": "rebuilt over Markdown and CodeView's find",
+      "what": "marks of a query in text",
+      "fate": "library"
+    },
+    {
+      "file": "src/components/terminal-viewer.tsx",
+      "primitive": "rebuilt from CodeView, Text and FlatList",
+      "what": "a terminal's output (nsh_base::terminal)",
+      "fate": "library"
+    },
+    {
+      "file": "src/components/diff-block.tsx",
+      "primitive": "rebuilt from CodeView, Text and FlatList",
+      "what": "a diff (nsh_base::diff_view)",
+      "fate": "library"
+    },
+    {
+      "file": "src/components/pdf-viewer.tsx",
+      "primitive": "PdfView",
+      "what": "a PDF (a web view; no nsh-base element: a gap)"
+    },
+    {
+      "file": "src/hooks/use-shimmer-pause.ts",
+      "primitive": "Animated",
+      "what": "pausing CSS shimmer animations off screen: native animations stop with their view"
+    }
+  ],
+  "libraries": {
+    "lexical": "RichEditor",
+    "@lexical/": "RichEditor",
+    "shiki": "CodeView",
+    "shiki/": "CodeView",
+    "streamdown": "Markdown",
+    "@streamdown/": "Markdown",
+    "cmdk": "(registry: shadcn pack rule)",
+    "@tanstack/react-virtual": "FlatList",
+    "embla-carousel-react": "(registry: shadcn pack rule)",
+    "recharts": "(registry: shadcn pack rule)",
+    "react-day-picker": "(registry: shadcn pack rule)",
+    "input-otp": "(registry: shadcn pack rule)",
+    "react-resizable-panels": "(registry: shadcn pack rule)",
+    "uqr": "(pure: a Rust crate)",
+    "date-fns": "(pure: a Rust crate)"
+  },
+  "domHooks": [
+    "useLexicalComposerContext",
+    "useLexicalIsTextContentEmpty",
+    "useLexicalNodeSelection",
+    "useVirtualizer",
+    "useIsCodeFenceIncomplete",
+    "useCommandState",
+    "useOverflow",
+    "useVisualViewport",
+    "useFullScreen"
+  ],
+  "registry": {
+    "include": [
+      "src/components/ui/",
+      "src/lib/message-scroller-primitive.tsx"
+    ],
+    "own": [
+      "src/components/ui/attachment.tsx",
+      "src/components/ui/bubble.tsx",
+      "src/components/ui/code-block.tsx",
+      "src/components/ui/marker.tsx",
+      "src/components/ui/message.tsx",
+      "src/components/ui/message-scroller.tsx",
+      "src/lib/message-scroller-primitive.tsx",
+      "src/components/ui/questionnaire.tsx",
+      "src/components/ui/toast.tsx",
+      "src/components/ui/trace.tsx"
+    ],
+    "ownNote": "toast and questionnaire are counted as agentui's own: shadcn's catalogue has sonner, and questionnaire comes from @shadcn/react; confirm against `pnpm upstream`"
+  },
+  "reclassify": [
+    {
+      "file": "src/components/selection-actions.tsx",
+      "decls": [
+        "selectionMarkdown",
+        "regionOf",
+        "field"
+      ],
+      "kind": "b",
+      "primitive": "useTextSelection",
+      "why": "turning the selection into text and markdown is the selection primitive's job"
+    }
+  ],
+  "cssLogic": [
+    {
+      "name": "container queries",
+      "pattern": "@container|@(max-|min-)?(xs|sm|md|lg|xl|[0-9]xl)(/[a-z-]+)?:",
+      "nsh": "the container's on_layout width in a signal (pre-paint: same commit), then style_when",
+      "compiler": "class rule: an on_layout on the @container element, a style_when per query"
+    },
+    {
+      "name": "has-*",
+      "pattern": "has-",
+      "nsh": "a condition on the prop that renders the child",
+      "compiler": "class rule, resolved in the component (the child is its own); has- on children passed in: the parent's prop"
+    },
+    {
+      "name": "data-* variants",
+      "pattern": "data-\\[[a-z-]+(=[^\\]]*)?\\]:|data-(open|closed|disabled|active|pressed|checked|selected|horizontal|vertical|highlighted|popup-open|inset):",
+      "nsh": "nsh's class parser keeps data-* (`.app_class`), typed: the element's states or style_when on the state signal",
+      "compiler": "class rule"
+    },
+    {
+      "name": "env(safe-area-*)",
+      "pattern": "env\\(safe-area",
+      "nsh": "env() insets in padding and margin natively; .p_safe_area(), safe_area()",
+      "compiler": "typed method"
+    },
+    {
+      "name": "--agent-app-inset-bottom",
+      "pattern": "--agent-app-inset-bottom",
+      "nsh": "a context providing the inset (a signal) to descendants",
+      "compiler": "rule: a CSS variable set by an ancestor and read below is a context the setter provides"
+    },
+    {
+      "name": "--agent-app-titlebar-top / -end",
+      "pattern": "--agent-app-titlebar-(top|end)",
+      "nsh": "title_bar() (top, left, right) on the desktops, through the same context",
+      "compiler": "as above"
+    },
+    {
+      "name": "--dialog-safe-top",
+      "pattern": "--dialog-safe-top",
+      "nsh": "safe_area() in the dialog, or nsh_base::dialog's own insets",
+      "compiler": "as above"
+    },
+    {
+      "name": "--dialog-keyboard",
+      "pattern": "--dialog-keyboard",
+      "nsh": "keyboard_height()",
+      "compiler": "as above"
+    },
+    {
+      "name": "in-data-keyboard:",
+      "pattern": "in-data-\\[?keyboard",
+      "nsh": "keyboard_height() > 0 (a signal), or the context above",
+      "compiler": "class rule"
+    },
+    {
+      "name": "pointer-coarse:",
+      "pattern": "pointer-coarse|pointer:\\s*coarse",
+      "nsh": "idiom() phone or pad (no pointer media query in nsh)",
+      "compiler": "class rule"
+    },
+    {
+      "name": "popover=\"manual\"",
+      "pattern": "popover=\"manual\"|popover: \"manual\"|popover=\\{",
+      "nsh": "overlay(): a layer above everything, placed by the app",
+      "compiler": "element rule"
+    },
+    {
+      "name": "inert",
+      "pattern": "\\binert\\b",
+      "nsh": "no element inert in nsh: pointer_events(None) + hidden from accessibility + not focusable on the subtree (a gap: one flag)",
+      "compiler": "element rule over three props"
+    },
+    {
+      "name": "hidden=\"until-found\" + beforematch",
+      "pattern": "until-found|beforematch",
+      "nsh": "no equivalent: find in a collapsed region must open it from the component's own find (Markdown/CodeView find)",
+      "compiler": "rule: the region's open state follows the find's matches"
+    },
+    {
+      "name": "CSS Highlight API",
+      "pattern": "CSS\\.highlights|new Highlight\\(",
+      "nsh": "Editor decorations (ranges); for TextView and text a gap",
+      "compiler": "primitive (useTextSelection / the find of Markdown and CodeView)"
+    },
+    {
+      "name": "scroll-driven animations",
+      "pattern": "animation-timeline|scroll-timeline|view-timeline|timeline-",
+      "nsh": "scroll_value: an animated value driven by the scroll, natively",
+      "compiler": "rule: the timeline's keyframes bound to scroll_value"
+    },
+    {
+      "name": "font-kerning: none",
+      "pattern": "font-kerning|kerning",
+      "nsh": "no kerning control in nsh's typed text styles: the platform's default kerning (a visual difference, small)",
+      "compiler": "dropped with a note"
+    },
+    {
+      "name": "motion-* classes",
+      "pattern": "motion-(fade|hover|pop|size|slide)",
+      "nsh": "the typed transition methods with agentui's motion tokens; Motion presets for enter and exit",
+      "compiler": "agentui pack utilities"
+    },
+    {
+      "name": "transition-* / duration-*",
+      "pattern": "transition-|duration-",
+      "nsh": ".transition_*(), .duration(..), .ease_bezier(..)",
+      "compiler": "typed methods"
+    }
+  ],
+  "measurement": [
+    {
+      "site": "composer: one line or two, cutting toolbar groups, the panel's height",
+      "web": "a synchronous measure in useLayoutEffect, then ResizeObserver; with a passive effect a key typed between commit and effect is lost on Firefox and WebKit (a correctness bug)",
+      "nsh": "on_layout / on_text_layout of the field and groups: the listeners run in the same turn, before the batch is applied; the input is native, so no key is lost",
+      "verdict": "same behaviour, if the cutting settles within the engine's 8 layout rounds per frame"
+    },
+    {
+      "site": "popup placement",
+      "web": "the primitive positioner measures synchronously (base-ui does)",
+      "nsh": "overlay() and nsh-base popovers place against their anchor natively",
+      "verdict": "same behaviour (no measuring in the library)"
+    },
+    {
+      "site": "picture-in-picture FLIP and gesture reads",
+      "web": "FLIP: read the old box, apply, read the new box, invert, all before paint; gestures read boxes on pointer events",
+      "nsh": "animate_layout animates a layout change natively (no FLIP code); on_pan gives positions; the window box is only ElementRef::measure, a future",
+      "verdict": "FLIP: same result by another route; a gesture that needs the box in window coordinates at its start reads it one frame late: a known difference"
+    },
+    {
+      "site": "clamp (overflow of text lines)",
+      "web": "line-clamp + a synchronous scrollHeight/clientHeight compare",
+      "nsh": "text().number_of_lines(n).on_text_layout(..): the lines laid out, in the same turn",
+      "verdict": "same behaviour"
+    },
+    {
+      "site": "message-scroller: scroll compensation, follow-end",
+      "web": "measure the anchor before and after a change, scroll by the difference before paint",
+      "nsh": "virtual_list keeps visible rows in place on prepend and follows the end (follow_end / maintainVisibleContentPosition) natively",
+      "verdict": "same behaviour, by nsh's list (the library's compensation code goes)"
+    },
+    {
+      "site": "agent-app panel widths",
+      "web": "panel sizes read synchronously to lay out siblings",
+      "nsh": "on_layout of the panels into signals, same turn; nsh_base::resizable_panel_group for the split",
+      "verdict": "same behaviour, within the 8 rounds"
+    }
+  ],
+  "gaps": [
+    {
+      "name": "IME composition",
+      "web": "isComposing checks in key handlers (Enter to send, arrows in pickers); compositionstart/end",
+      "nsh": "input's on_composition_change ({ composing, text }); whether keymap and on_key_down skip keys during composition is to verify",
+      "primitive": "TextInput props: onCompositionChange, and key handlers that skip while composing"
+    },
+    {
+      "name": "last input was touch (hold-to-talk)",
+      "web": "the pointerType of the last pointerdown decides hold-to-talk vs click-to-talk, independent of the idiom (a touch laptop)",
+      "nsh": "InputModality has Keyboard and Pointer only, and PressEvent carries no pointer type (position, page_position, modifiers, clicks): a gap; PointerType exists for pointer events (whether responder and press events carry it is to verify)",
+      "primitive": "Pressable's event with pointerType (as react-native-web's and the DOM's)"
+    },
+    {
+      "name": "accessibility verification",
+      "web": "axe in Storybook (names, roles, ARIA consistency, contrast)",
+      "nsh": "nsh_testing exposes each node's accessibility (role, label), accessibility_state, described_by, controls, level, orientation; there is no axe-like rule set",
+      "primitive": "an audit in the library's nsh tests: every pressable has a name and a role, states match props, described_by and controls point at nodes that exist, inputs have labels; contrast is checked on the theme, once"
+    }
+  ]
+}

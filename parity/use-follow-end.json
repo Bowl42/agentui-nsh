@@ -1,0 +1,27 @@
+{
+  "source": "src/hooks/use-follow-end.ts",
+  "status": "partial",
+  "differences": [
+    "FollowEndController tracks the anchor, threshold and reader intent from native geometry and input events."
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/follow_end.rs",
+    "exports": [
+      "FollowEndController"
+    ],
+    "face": [
+      "useFollowEnd"
+    ],
+    "evidence": [
+      "crates/agentui/tests/helpers.rs",
+      "gallery/tests/follow-intent.test.tsx",
+      "gallery/tests/message-scroller.test.tsx"
+    ],
+    "differences": [
+      "`FollowEndController` holds agentui's whole hook in Rust: the anchor, the threshold, wheel/key/drag intent and the scroll target. The `useFollowEnd` face is a thin JS adapter (an `atEnd` signal and `ScrollRef.scrollTo`): a native module function cannot return a signal to JS synchronously (nsh-core-0.8.1 src/element/accessor.rs:141-168, a Signal returned outside a function with `cx` is an error; with `cx` it is a Promise).",
+      "Wired to a Scroll's ref, onScroll, onWheel, onKeyDown, onScrollDragStart/End and the viewport's and content's layout instead of a DOM ref and observers; keyed row frames (`onItemLayout`) keep the reading anchor across prepends and height changes.",
+      "Rust components use their own following (MessageScroller's held end, `viewers::follow`), not this hook. iOS is not yet verified."
+    ]
+  }
+}

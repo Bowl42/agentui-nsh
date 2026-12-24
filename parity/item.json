@@ -1,0 +1,139 @@
+{
+  "source": "src/components/ui/item.tsx",
+  "status": "partial",
+  "differences": [
+    "ItemMeta uses measured column widths. Hidden columns retain their mounted content. The adapter derives pressability from onPress."
+  ],
+  "storyScenarios": [
+    {
+      "story": "Default",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item default action receives Tab and Enter without focusing the passive row"
+    },
+    {
+      "story": "Outline",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item outline action receives Tab and Enter without focusing the passive row"
+    },
+    {
+      "story": "Muted",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item muted action receives Tab and Enter without focusing the passive row"
+    },
+    {
+      "story": "Small",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item sm action receives Tab and Enter without focusing the passive row"
+    },
+    {
+      "story": "ExtraSmall",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item xs action receives Tab and Enter without focusing the passive row"
+    },
+    {
+      "story": "AsLink",
+      "status": "test",
+      "evidence": "gallery/tests/item.test.tsx: item keyboard visits row link then sibling action then button"
+    },
+    {
+      "story": "AsButton",
+      "status": "test",
+      "evidence": "gallery/tests/item.test.tsx: item row acts and disabled row refuses presses"
+    },
+    {
+      "story": "Group",
+      "status": "gap",
+      "evidence": "ItemGroup exposes a list and passive items use groups (nsh-core 0.8.1 src/props.rs:33-151). Shared icon, title and action alignment needs a geometry assertion."
+    },
+    {
+      "story": "Numbered",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item numbered rows align all twelve marks and title starts"
+    },
+    {
+      "story": "WithSeparator",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item separator spans its group without becoming an accessibility element"
+    },
+    {
+      "story": "HeaderAndFooter",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item header and footer span the content width above and below the body"
+    },
+    {
+      "story": "WithImage",
+      "status": "test",
+      "evidence": "gallery/tests/item-long.test.tsx: item image media preserves forty thirty-two and twenty-four point sizes"
+    },
+    {
+      "story": "RowsWithActions",
+      "status": "test",
+      "evidence": "gallery/tests/item.test.tsx: item link covers the row and trailing actions remain siblings"
+    },
+    {
+      "story": "Current",
+      "status": "test",
+      "evidence": "gallery/tests/item.test.tsx: item selected row exposes state and keeps a distinct background"
+    },
+    {
+      "story": "Columns",
+      "status": "test",
+      "evidence": "gallery/tests/item-columns.test.tsx: item columns share intrinsic widths across sections and keep sixteen point gaps"
+    },
+    {
+      "story": "ColumnsNarrowing",
+      "status": "test",
+      "evidence": "gallery/tests/item-columns.test.tsx: item container breakpoints remove columns without leaving holes"
+    },
+    {
+      "story": "ColumnsLongTitle",
+      "status": "test",
+      "evidence": "gallery/tests/item-long.test.tsx: item split long title stays within content and before metadata"
+    },
+    {
+      "story": "Compact",
+      "status": "test",
+      "evidence": "gallery/tests/item-variants.test.tsx: item compact group has thirty-two point rows without inter-row gaps"
+    },
+    {
+      "story": "LongTitle",
+      "status": "test",
+      "evidence": "gallery/tests/item-long.test.tsx: item plain and linked long titles stay on one line within their columns"
+    }
+  ],
+  "rust": {
+    "status": "ported",
+    "file": "crates/agentui/src/ui/item.rs",
+    "exports": [
+      "Item",
+      "ItemGroup",
+      "ItemGroupLabel",
+      "ItemContent",
+      "ItemTitle",
+      "ItemDescription",
+      "ItemMedia",
+      "ItemMeta",
+      "ItemActions",
+      "ItemHeader",
+      "ItemFooter",
+      "ItemSeparator",
+      "ItemLink"
+    ],
+    "face": [
+      "Item",
+      "ItemTitle"
+    ],
+    "evidence": [
+      "gallery/tests/item.test.tsx",
+      "gallery/tests/item-columns.test.tsx",
+      "gallery/tests/item-long.test.tsx",
+      "gallery/tests/item-variants.test.tsx",
+      "gallery/tests/parity-base.test.tsx"
+    ],
+    "differences": [
+      "Pressable is a prop (`pressable`), set by the TSX face from onPress; ItemTitle takes a plain title as `text`, set by the TSX face from string children.",
+      "A hidden ItemMeta column (hideBelow) and a phoneOnly ItemDescription off phones are display: none rather than unmounted: a component's root that renders nothing still takes a place and a gap in its row.",
+      "Column widths keep a maximum per column (O(1) per report) instead of copying every width on each report and scanning them all per meta (O(n²))."
+    ]
+  }
+}
